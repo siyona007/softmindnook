@@ -591,11 +591,10 @@
           </div>
 
           <div class="flex items-center gap-1.5 bg-[#FDEAE3]/80 px-3 py-1.5 rounded-[12px]">
-            <span class="text-[11px] text-[#8C7D75]">Stimmung:</span>
-            <select id="fullNoteMoodSelect" onchange="handleFullNoteMetaChange()"
-              class="bg-transparent text-xs font-medium text-[#3C2A21] focus:outline-none">
-              <option value="">Keine Stimmung</option>
-            </select>
+            <span class="text-[11px] text-[#8C7D75]">Stimmungen:</span>
+            <div id="fullNoteMoodChips" class="flex flex-wrap items-center gap-1">
+              <!-- Mehrfachauswahl der Stimmungen in der Vollbild-Notiz -->
+            </div>
           </div>
 
           <span id="fullNoteUpdatedAt" class="text-xs text-[#8C7D75] sm:ml-auto">
@@ -872,13 +871,18 @@
     const MOOD_OPTIONS = [
       'Ruhig & geerdet',
       'Dankbar & warm',
-      'Motiviert & klar',
+      'Motiviert',
+      'Interessiert',
+      'Erfolgreich',
       'Kreativ & inspiriert',
       'Glücklich & leicht',
       'Nachdenklich',
       'Müde & sanft',
       'Überfordert',
       'Traurig & weich',
+      'Wütend',
+      'Leer',
+      'Hoffnungslos',
       'Aufgeregt'
     ];
 
@@ -892,7 +896,7 @@
     let selectedNewAreaColor = '#FDEAE3';
     let activeNoteId = null;
     let activeFolderContextId = null;
-    let selectedQuickMood = MOOD_OPTIONS[0];
+    let selectedQuickMoods = [MOOD_OPTIONS[0]];
     let renameTarget = null;
     let autoSaveDebounceTimer = null;
 
@@ -934,6 +938,16 @@
         isDefault: true
       }
     ];
+
+    function parseMoodList(moodValue) {
+      if (Array.isArray(moodValue)) return moodValue.filter(Boolean);
+      if (!moodValue || typeof moodValue !== 'string') return [];
+      return moodValue.split(' · ').map(s => s.trim()).filter(Boolean);
+    }
+
+    function serializeMoodList(moodArray) {
+      return Array.isArray(moodArray) ? moodArray.filter(Boolean).join(' · ') : '';
+    }
 
     function getAreasStorageKey() {
       return currentUser ? `softmindnook_areas_${currentUser.id}` : 'softmindnook_areas_guest';
@@ -1174,6 +1188,7 @@
       ]);
 
       if (foldersRes.error || notesRes.error) {
+        const errText = (foldersRes.error || notesRes.error).message || '';
         const backup = loadLocalBackup();
         if (backup && (backup.folders?.length || backup.notes?.length)) {
           folders = backup.folders || [];
@@ -1187,13 +1202,44 @@
           ];
           saveLocalBackup();
         }
-        setSyncStatus('local');
+        setSyncStatus('local', errText);
+        showToast('Hinweis: Bitte führe einmalig den SQL-Tabellen-Code in Supabase aus, damit alles im Account liegt.');
         renderAll();
         return;
       }
 
       const dbFolders = foldersRes.data || [];
       const dbNotes = notesRes.data || [];
+      const backup = loadLocalBackup();
+
+      // Falls im Account noch nichts liegt, aber lokal bereits Ordner/Notizen angelegt wurden -> automatisch in den Account hochladen!
+      if (dbFolders.length === 0 && dbNotes.length === 0 && backup && (backup.folders?.length || backup.notes?.length)) {
+        folders = backup.folders || [];
+        notes = backup.notes || [];
+        if (folders.length > 0) {
+          await supabaseClient.from('folders').upsert(
+            folders.map(f => ({ id: f.id, user_id: currentUser.id, name: f.name }))
+          );
+        }
+        if (notes.length > 0) {
+          await supabaseClient.from('notes').upsert(
+            notes.map(n => ({
+              id: n.id,
+              user_id: currentUser.id,
+              folder_id: n.folderId || null,
+              category: n.area || 'Notizen & Planner',
+              title: n.title || '',
+              content: n.content || '',
+              mood: n.mood || '',
+              updated_at: n.updatedAt || new Date().toISOString()
+            }))
+          );
+        }
+        setSyncStatus('synced');
+        renderAll();
+        showToast('Lokale Einträge wurden in deinen Account übertragen ✓');
+        return;
+      }
 
       if (dbFolders.length === 0 && dbNotes.length === 0) {
         await seedStarterDataForNewUser();
@@ -1796,16 +1842,51 @@
         folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
       folderSelect.value = note.folderId || '';
 
-      const moodSelect = document.getElementById('fullNoteMoodSelect');
-      moodSelect.innerHTML = `<option value="">Keine Stimmung</option>` +
-        MOOD_OPTIONS.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-      moodSelect.value = note.mood || '';
+      renderFullNoteMoodChips(note);
 
       document.getElementById('fullNoteTitleInput').value = note.title || '';
       document.getElementById('fullNoteEditor').innerHTML = note.content || '';
 
       updateBreadcrumbAndTimestamp(note);
       renderSidebarTree();
+    }
+
+    function renderFullNoteMoodChips(note) {
+      const container = document.getElementById('fullNoteMoodChips');
+      if (!container || !note) return;
+      const activeMoods = parseMoodList(note.mood);
+
+      container.innerHTML = MOOD_OPTIONS.map(mood => {
+        const isSelected = activeMoods.includes(mood);
+        return `
+          <button type="button" onclick="toggleFullNoteMood('${escapeHtml(mood)}')"
+            class="nook-transition px-2 py-0.5 rounded-full text-[11px] font-medium ${
+              isSelected
+                ? 'bg-[#3C2A21] text-white'
+                : 'bg-white/80 hover:bg-white text-[#594338]'
+            }">
+            ${escapeHtml(mood)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function toggleFullNoteMood(mood) {
+      if (!activeNoteId) return;
+      const note = notes.find(n => n.id === activeNoteId);
+      if (!note) return;
+
+      const currentMoods = parseMoodList(note.mood);
+      const updatedMoods = currentMoods.includes(mood)
+        ? currentMoods.filter(m => m !== mood)
+        : [...currentMoods, mood];
+
+      note.mood = serializeMoodList(updatedMoods);
+      note.updatedAt = new Date().toISOString();
+
+      renderFullNoteMoodChips(note);
+      updateBreadcrumbAndTimestamp(note);
+      await upsertNoteToSupabase(note);
     }
 
     function updateBreadcrumbAndTimestamp(note) {
@@ -1849,10 +1930,8 @@
       if (!note) return;
 
       const newFolderId = document.getElementById('fullNoteFolderSelect').value || null;
-      const newMood = document.getElementById('fullNoteMoodSelect').value || '';
 
       note.folderId = newFolderId;
-      note.mood = newMood;
       if (newFolderId) {
         const targetFolder = folders.find(f => f.id === newFolderId);
         if (targetFolder) {
@@ -1963,9 +2042,9 @@
       if (!container) return;
 
       container.innerHTML = MOOD_OPTIONS.map(mood => {
-        const isSelected = mood === selectedQuickMood;
+        const isSelected = selectedQuickMoods.includes(mood);
         return `
-          <button type="button" onclick="selectQuickMood('${escapeHtml(mood)}')"
+          <button type="button" onclick="toggleQuickMood('${escapeHtml(mood)}')"
             class="nook-transition px-3 py-1.5 rounded-full text-xs font-medium ${
               isSelected
                 ? 'bg-[#3C2A21] text-white shadow-sm'
@@ -1977,8 +2056,12 @@
       }).join('');
     }
 
-    function selectQuickMood(mood) {
-      selectedQuickMood = mood;
+    function toggleQuickMood(mood) {
+      if (selectedQuickMoods.includes(mood)) {
+        selectedQuickMoods = selectedQuickMoods.filter(m => m !== mood);
+      } else {
+        selectedQuickMoods = [...selectedQuickMoods, mood];
+      }
       renderQuickMoodButtons();
     }
 
@@ -2013,7 +2096,7 @@
         area: targetFolder ? (targetFolder.area || inferAreaFromFolderName(targetFolder.name)) : 'Notizen & Planner',
         title: rawTitle || `Tagebuch – ${todayLabel}`,
         content: htmlParagraphs,
-        mood: selectedQuickMood || '',
+        mood: serializeMoodList(selectedQuickMoods),
         updatedAt: new Date().toISOString()
       };
 
@@ -2356,17 +2439,24 @@
     }
 
     function setupPwaAssets() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      // Transparentes Favicon für Browser-Tabs (ohne quadratischen Hintergrund)
+      const favCanvas = document.createElement('canvas');
+      favCanvas.width = 256;
+      favCanvas.height = 256;
+      const favCtx = favCanvas.getContext('2d');
 
-      ctx.fillStyle = '#FAF9F7';
-      ctx.fillRect(0, 0, 512, 512);
+      // App-Icon für Homescreen / PWA
+      const appCanvas = document.createElement('canvas');
+      appCanvas.width = 512;
+      appCanvas.height = 512;
+      const appCtx = appCanvas.getContext('2d');
+      if (!favCtx || !appCtx) return;
+
+      appCtx.fillStyle = '#FAF9F7';
+      appCtx.fillRect(0, 0, 512, 512);
 
       const svgMarkup = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="420" height="336" viewBox="0 0 120 96">
+        <svg xmlns="http://www.w3.org/2000/svg" width="460" height="368" viewBox="0 0 120 96">
           <path d="M26 74C16.6112 74 9 66.3888 9 57C9 48.6275 15.0533 41.6667 23.0245 40.2576C25.8306 30.9293 34.4773 24.132 44.7 24.132C53.8726 24.132 61.7611 29.5922 65.3025 37.45C67.8022 36.1825 70.6276 35.465 73.6 35.465C83.6148 35.465 91.733 43.5832 91.733 53.598C91.733 54.7924 91.6175 55.96 91.3971 57.0904C96.8128 58.9807 100.8 64.125 100.8 70.1688C100.8 77.9145 94.5208 84.1938 86.775 84.1938H28.2667C23.2593 84.1938 19.2 80.1345 19.2 75.1271" fill="#E3DCEB"/>
           <g transform="rotate(-6.5 60 52)">
             <rect x="34" y="19" width="46" height="63" rx="10.5" fill="#ECC1B8"/>
@@ -2391,14 +2481,21 @@
       const url = URL.createObjectURL(svgBlob);
 
       img.onload = () => {
-        ctx.drawImage(img, 46, 88, 420, 336);
+        // Transparentes Favicon ohne Hintergrundkasten
+        favCtx.clearRect(0, 0, 256, 256);
+        favCtx.drawImage(img, 4, 26, 248, 198);
+
+        // App-Icon für Homescreen
+        appCtx.drawImage(img, 46, 88, 420, 336);
         URL.revokeObjectURL(url);
 
-        const pngDataUrl = canvas.toDataURL('image/png');
+        const transparentFaviconUrl = favCanvas.toDataURL('image/png');
+        const appPngDataUrl = appCanvas.toDataURL('image/png');
+
         const faviconEl = document.getElementById('dynamicFavicon');
         const appleEl = document.getElementById('dynamicAppleIcon');
-        if (faviconEl) faviconEl.href = pngDataUrl;
-        if (appleEl) appleEl.href = pngDataUrl;
+        if (faviconEl) faviconEl.href = transparentFaviconUrl;
+        if (appleEl) appleEl.href = appPngDataUrl;
 
         const manifest = {
           name: 'softmindnook – kleine Auszeiten für den Kopf',
@@ -2410,7 +2507,7 @@
           theme_color: '#FAF9F7',
           icons: [
             {
-              src: pngDataUrl,
+              src: appPngDataUrl,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any maskable'
