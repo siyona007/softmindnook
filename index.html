@@ -400,95 +400,19 @@
 
       <!-- DIE 4 BEREICHSKARTEN -->
       <section class="mt-8 sm:mt-10" aria-label="Bereiche">
-        <div class="flex items-center justify-between mb-3.5">
-          <h2 class="font-urbanist-500 text-lg text-[#3C2A21]">Deine Bereiche</h2>
-          <span class="text-xs text-[#8C7D75]">Klicke auf einen Bereich oder öffne links deine Ordner</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div>
+            <h2 class="font-urbanist-500 text-lg text-[#3C2A21]">Deine Bereiche</h2>
+            <span class="text-xs text-[#8C7D75]">Klicke auf einen Bereich oder öffne links deine Ordner</span>
+          </div>
+          <button type="button" onclick="openAreaModal()"
+            class="nook-transition px-3.5 py-2 rounded-[13px] bg-[#EAE6F3] hover:bg-[#DFD9EC] text-[#3C2A21] text-xs font-medium flex items-center gap-1.5">
+            <span>+ Bereich hinzufügen</span>
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
-          <!-- 1. Notizen & Planner -->
-          <button onclick="focusAreaFolder('Notizen & Planner')"
-            class="nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#FDEAE3] focus:outline-none">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/80 text-[#3C2A21]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/75 text-[#3C2A21]">Tagebuch</span>
-            </div>
-            <h3 class="font-urbanist-500 text-[18px] text-[#3C2A21] mt-4">Notizen &amp; Planner</h3>
-            <p class="text-xs text-[#594338] mt-1 leading-relaxed">
-              Tagebucheinträge, Gedanken, Wochenfokus &amp; kleine Reflexionen.
-            </p>
-            <div class="mt-4 pt-3 border-t border-[#3C2A21]/10 flex items-center justify-between text-xs text-[#594338]">
-              <span id="count-Notizen & Planner">0 Einträge</span>
-              <span>Ordner öffnen →</span>
-            </div>
-          </button>
-
-          <!-- 2. Studium & Lernwelt -->
-          <button onclick="focusAreaFolder('Studium & Lernwelt')"
-            class="nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#EAE6F3] focus:outline-none">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/80 text-[#3C2A21]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/75 text-[#594338]">Fokus</span>
-            </div>
-            <h3 class="font-urbanist-500 text-[18px] text-[#3C2A21] mt-4">Studium &amp; Lernwelt</h3>
-            <p class="text-xs text-[#594338] mt-1 leading-relaxed">
-              Vorlesungsnotizen, Lernpläne, Zusammenfassungen &amp; Prüfungen.
-            </p>
-            <div class="mt-4 pt-3 border-t border-[#3C2A21]/10 flex items-center justify-between text-xs text-[#594338]">
-              <span id="count-Studium & Lernwelt">0 Einträge</span>
-              <span>Ordner öffnen →</span>
-            </div>
-          </button>
-
-          <!-- 3. Finanzen & Orga -->
-          <button onclick="focusAreaFolder('Finanzen & Orga')"
-            class="nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#F3F2F0] focus:outline-none">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/85 text-[#3C2A21]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/80 text-[#594338]">Alltag</span>
-            </div>
-            <h3 class="font-urbanist-500 text-[18px] text-[#3C2A21] mt-4">Finanzen &amp; Orga</h3>
-            <p class="text-xs text-[#594338] mt-1 leading-relaxed">
-              Monatsübersicht, Rechnungen, Checklisten &amp; wichtige Termine.
-            </p>
-            <div class="mt-4 pt-3 border-t border-[#3C2A21]/10 flex items-center justify-between text-xs text-[#594338]">
-              <span id="count-Finanzen & Orga">0 Einträge</span>
-              <span>Ordner öffnen →</span>
-            </div>
-          </button>
-
-          <!-- 4. Projekte & Kreatives -->
-          <button onclick="focusAreaFolder('Projekte & Kreatives')"
-            class="nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#F7EFE9] focus:outline-none">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/80 text-[#3C2A21]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-                </svg>
-              </span>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/75 text-[#594338]">Ideen</span>
-            </div>
-            <h3 class="font-urbanist-500 text-[18px] text-[#3C2A21] mt-4">Projekte &amp; Kreatives</h3>
-            <p class="text-xs text-[#594338] mt-1 leading-relaxed">
-              Designideen, kleine Auszeiten, Moodboards &amp; Herzensprojekte.
-            </p>
-            <div class="mt-4 pt-3 border-t border-[#3C2A21]/10 flex items-center justify-between text-xs text-[#594338]">
-              <span id="count-Projekte & Kreatives">0 Einträge</span>
-              <span>Ordner öffnen →</span>
-            </div>
-          </button>
+        <div id="areasGridContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
+          <!-- Wird dynamisch mit deinen Standard- und eigenen Bereichen gerendert -->
         </div>
       </section>
 
@@ -526,8 +450,8 @@
           <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex items-center gap-2">
               <label for="quickJournalFolder" class="text-xs text-[#594338]">Speichern in:</label>
-              <select id="quickJournalFolder" class="text-xs bg-white/90 text-[#3C2A21] px-3 py-2 rounded-[12px] focus:outline-none border border-[#EAE6E1]">
-                <!-- Dynamisch mit allen Ordnern befüllt -->
+              <select id="quickJournalFolder" class="min-w-[155px] text-xs bg-white/90 text-[#3C2A21] px-3 py-2 rounded-[12px] focus:outline-none border border-[#EAE6E1]">
+                <option value="">Ohne Ordner</option>
               </select>
             </div>
 
@@ -672,6 +596,27 @@
             class="nook-transition px-2.5 py-1 rounded-[9px] bg-[#EAE6F3]/70 hover:bg-[#EAE6F3] text-xs font-medium text-[#3C2A21]">
             ☑ Checkliste
           </button>
+
+          <!-- Pastell-Textmarker Leiste -->
+          <div class="flex items-center gap-1 ml-1 pl-2 border-l border-[#EAE6E1]" title="Text mit Pastellfarbe markieren">
+            <span class="text-[11px] text-[#8C7D75] mr-0.5">Marker:</span>
+            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#FAD2E1')" title="Pastell Pink"
+              class="nook-transition w-5 h-5 rounded-full bg-[#FAD2E1] border border-[#3C2A21]/15 hover:scale-110"></button>
+            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#CFE4FA')" title="Pastell Blau"
+              class="nook-transition w-5 h-5 rounded-full bg-[#CFE4FA] border border-[#3C2A21]/15 hover:scale-110"></button>
+            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#FFF0B3')" title="Pastell Gelb"
+              class="nook-transition w-5 h-5 rounded-full bg-[#FFF0B3] border border-[#3C2A21]/15 hover:scale-110"></button>
+            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#D4F0DC')" title="Pastell Grün"
+              class="nook-transition w-5 h-5 rounded-full bg-[#D4F0DC] border border-[#3C2A21]/15 hover:scale-110"></button>
+            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#E5D9F8')" title="Pastell Lila"
+              class="nook-transition w-5 h-5 rounded-full bg-[#E5D9F8] border border-[#3C2A21]/15 hover:scale-110"></button>
+            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#FAD4D4')" title="Pastell Rot"
+              class="nook-transition w-5 h-5 rounded-full bg-[#FAD4D4] border border-[#3C2A21]/15 hover:scale-110"></button>
+            <button type="button" onmousedown="event.preventDefault(); removePastelHighlight()" title="Markierung entfernen"
+              class="nook-transition px-1.5 py-0.5 rounded-[7px] hover:bg-[#F3F2F0] text-[10px] text-[#8C7D75]">
+              ✕
+            </button>
+          </div>
         </div>
 
         <!-- Großer bearbeitbarer Titel in Urbanist Medium 500 -->
@@ -772,15 +717,81 @@
         <div>
           <label for="newFolderArea" class="block text-xs text-[#8C7D75] mb-1">Passender Bereich</label>
           <select id="newFolderArea" class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none">
-            <option value="Notizen & Planner">Notizen &amp; Planner</option>
-            <option value="Studium & Lernwelt">Studium &amp; Lernwelt</option>
-            <option value="Finanzen & Orga">Finanzen &amp; Orga</option>
-            <option value="Projekte & Kreatives">Projekte &amp; Kreatives</option>
+            <!-- Dynamisch mit allen Bereichen befüllt -->
           </select>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeFolderModal()" class="px-4 py-2 rounded-[13px] bg-[#F3F2F0] text-xs font-medium text-[#3C2A21]">Abbrechen</button>
           <button type="submit" class="px-5 py-2 rounded-[13px] bg-[#3C2A21] text-white text-xs font-medium">Erstellen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: NEUEN BEREICH AUF DER STARTSEITE HINZUFÜGEN
+       ================================================================= -->
+  <div id="areaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/30 backdrop-blur-[2px] p-4">
+    <div class="bg-[#FCFBF9] border border-[#EAE6E1] rounded-[24px] max-w-md w-full p-6 shadow-sm">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EAE6E1]">
+        <h3 class="font-urbanist-500 text-xl text-[#3C2A21]">Neuen Bereich hinzufügen</h3>
+        <button onclick="closeAreaModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E1] flex items-center justify-center text-[#3C2A21]">✕</button>
+      </div>
+      <form onsubmit="handleAreaSubmit(event)" class="mt-4 space-y-4">
+        <div>
+          <label for="newAreaTitle" class="block text-xs text-[#8C7D75] mb-1">Name des Bereichs</label>
+          <input id="newAreaTitle" type="text" required placeholder="z. B. Gesundheit & Selfcare, Reisen..."
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
+        </div>
+        <div>
+          <label for="newAreaTag" class="block text-xs text-[#8C7D75] mb-1">Kleines Etikett (oben rechts)</label>
+          <input id="newAreaTag" type="text" maxlength="16" placeholder="z. B. Balance, Planung, Wissen..."
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
+        </div>
+        <div>
+          <label for="newAreaDescription" class="block text-xs text-[#8C7D75] mb-1">Kurze Beschreibung</label>
+          <input id="newAreaDescription" type="text" placeholder="Wofür möchtest du diesen Bereich nutzen?"
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#8C7D75] mb-1.5">Kartenfarbe</label>
+          <div class="grid grid-cols-4 gap-2" id="areaColorPicker">
+            <button type="button" onclick="selectAreaColor('#FDEAE3')" data-color="#FDEAE3" class="area-color-btn h-9 rounded-[12px] bg-[#FDEAE3] ring-2 ring-[#3C2A21] text-[11px] font-medium text-[#3C2A21]">Pfirsich</button>
+            <button type="button" onclick="selectAreaColor('#EAE6F3')" data-color="#EAE6F3" class="area-color-btn h-9 rounded-[12px] bg-[#EAE6F3] text-[11px] font-medium text-[#3C2A21]">Lavendel</button>
+            <button type="button" onclick="selectAreaColor('#F3F2F0')" data-color="#F3F2F0" class="area-color-btn h-9 rounded-[12px] bg-[#F3F2F0] text-[11px] font-medium text-[#3C2A21]">Softgrau</button>
+            <button type="button" onclick="selectAreaColor('#F7EFE9')" data-color="#F7EFE9" class="area-color-btn h-9 rounded-[12px] bg-[#F7EFE9] text-[11px] font-medium text-[#3C2A21]">Sand</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <input id="newAreaCreateFolder" type="checkbox" checked class="rounded accent-[#3C2A21]" />
+          <label for="newAreaCreateFolder" class="text-xs text-[#594338]">Gleichzeitig passenden Ordner im Menü links anlegen</label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAreaModal()" class="px-4 py-2 rounded-[13px] bg-[#F3F2F0] text-xs font-medium text-[#3C2A21]">Abbrechen</button>
+          <button type="submit" class="px-5 py-2 rounded-[13px] bg-[#3C2A21] text-white text-xs font-medium">Bereich hinzufügen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: ORDNER / NOTIZ UMBENENNEN
+       ================================================================= -->
+  <div id="renameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/30 backdrop-blur-[2px] p-4">
+    <div class="bg-[#FCFBF9] border border-[#EAE6E1] rounded-[24px] max-w-md w-full p-6 shadow-sm">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EAE6E1]">
+        <h3 id="renameModalTitle" class="font-urbanist-500 text-xl text-[#3C2A21]">Umbenennen</h3>
+        <button onclick="closeRenameModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E1] flex items-center justify-center text-[#3C2A21]">✕</button>
+      </div>
+      <form onsubmit="handleRenameSubmit(event)" class="mt-4 space-y-4">
+        <div>
+          <label for="renameInput" class="block text-xs text-[#8C7D75] mb-1">Neuer Name</label>
+          <input id="renameInput" type="text" required
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRenameModal()" class="px-4 py-2 rounded-[13px] bg-[#F3F2F0] text-xs font-medium text-[#3C2A21]">Abbrechen</button>
+          <button type="submit" class="px-5 py-2 rounded-[13px] bg-[#3C2A21] text-white text-xs font-medium">Speichern</button>
         </div>
       </form>
     </div>
@@ -850,11 +861,77 @@
     let currentUser = null;
     let folders = [];
     let notes = [];
+    let customAreas = [];
+    let selectedNewAreaColor = '#FDEAE3';
     let activeNoteId = null;
     let activeFolderContextId = null;
     let selectedQuickMood = MOOD_OPTIONS[0];
     let renameTarget = null;
     let autoSaveDebounceTimer = null;
+
+    const DEFAULT_AREAS = [
+      {
+        id: 'area-diary',
+        title: 'Notizen & Planner',
+        tag: 'Tagebuch',
+        description: 'Tagebucheinträge, Gedanken, Wochenfokus & kleine Reflexionen.',
+        bg: '#FDEAE3',
+        icon: 'book',
+        isDefault: true
+      },
+      {
+        id: 'area-uni',
+        title: 'Studium & Lernwelt',
+        tag: 'Fokus',
+        description: 'Vorlesungsnotizen, Lernpläne, Zusammenfassungen & Prüfungen.',
+        bg: '#EAE6F3',
+        icon: 'cap',
+        isDefault: true
+      },
+      {
+        id: 'area-finance',
+        title: 'Finanzen & Orga',
+        tag: 'Alltag',
+        description: 'Monatsübersicht, Rechnungen, Checklisten & wichtige Termine.',
+        bg: '#F3F2F0',
+        icon: 'doc',
+        isDefault: true
+      },
+      {
+        id: 'area-creative',
+        title: 'Projekte & Kreatives',
+        tag: 'Ideen',
+        description: 'Designideen, kleine Auszeiten, Moodboards & Herzensprojekte.',
+        bg: '#F7EFE9',
+        icon: 'sparkle',
+        isDefault: true
+      }
+    ];
+
+    function getAreasStorageKey() {
+      return currentUser ? `softmindnook_areas_${currentUser.id}` : 'softmindnook_areas_guest';
+    }
+
+    function loadCustomAreas() {
+      try {
+        const raw = localStorage.getItem(getAreasStorageKey());
+        customAreas = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        customAreas = [];
+      }
+    }
+
+    function saveCustomAreas() {
+      try {
+        localStorage.setItem(getAreasStorageKey(), JSON.stringify(customAreas));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function getAllAreas() {
+      return [...DEFAULT_AREAS, ...customAreas];
+    }
 
     function showAuthMessage(message, isError = true) {
       const box = document.getElementById('authMessageBox');
@@ -913,8 +990,18 @@
       ]);
 
       if (foldersRes.error || notesRes.error) {
-        console.error(foldersRes.error || notesRes.error);
+        console.error('Supabase Sync Hinweis:', foldersRes.error || notesRes.error);
+        // Falls Tabellen noch nicht angelegt wurden oder offline: Starter-Ordner trotzdem bereitstellen
+        if (folders.length === 0) {
+          folders = [
+            { id: 'f-diary-local', name: 'Notizen & Planner', area: 'Notizen & Planner', isOpen: true },
+            { id: 'f-uni-local', name: 'Studium & Lernwelt', area: 'Studium & Lernwelt', isOpen: true },
+            { id: 'f-orga-local', name: 'Finanzen & Orga', area: 'Finanzen & Orga', isOpen: true },
+            { id: 'f-creative-local', name: 'Projekte & Kreatives', area: 'Projekte & Kreatives', isOpen: true }
+          ];
+        }
         setSyncStatus('error');
+        renderAll();
         return;
       }
 
@@ -1132,11 +1219,13 @@
     }
     async function enterWorkspace(user) {
       currentUser = user;
+      loadCustomAreas();
       document.getElementById('userEmailDisplay').textContent = user.email || 'Angemeldet';
       updateUserGreetingDisplay(user);
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('mainAppWrapper').classList.remove('hidden');
 
+      renderAll();
       await syncFromSupabase();
     }
 
@@ -1231,6 +1320,8 @@
 
     function inferAreaFromFolderName(name) {
       const lower = (name || '').toLowerCase();
+      const matchedCustom = getAllAreas().find(a => a.title.toLowerCase() === lower);
+      if (matchedCustom) return matchedCustom.title;
       if (lower.includes('studium') || lower.includes('lern')) return 'Studium & Lernwelt';
       if (lower.includes('finanz') || lower.includes('orga')) return 'Finanzen & Orga';
       if (lower.includes('projekt') || lower.includes('kreativ')) return 'Projekte & Kreatives';
@@ -1257,9 +1348,32 @@
         updated_at: new Date().toISOString()
       };
 
-      await supabaseClient.from('folders').insert(starterFolders);
-      await supabaseClient.from('notes').insert([starterNote]);
-      await syncFromSupabase();
+      // Lokal sofort setzen, damit sie direkt sichtbar sind
+      folders = starterFolders.map(f => ({
+        id: f.id,
+        name: f.name,
+        area: f.name,
+        isOpen: true
+      }));
+      notes = [{
+        id: starterNote.id,
+        folderId: starterNote.folder_id,
+        area: starterNote.category,
+        title: starterNote.title,
+        content: starterNote.content,
+        mood: starterNote.mood,
+        updatedAt: starterNote.updated_at
+      }];
+      renderAll();
+
+      const { error: fErr } = await supabaseClient.from('folders').insert(starterFolders);
+      const { error: nErr } = await supabaseClient.from('notes').insert([starterNote]);
+      if (fErr || nErr) {
+        console.error(fErr || nErr);
+        setSyncStatus('error');
+        return;
+      }
+      setSyncStatus('synced');
     }
 
     async function upsertFolderToSupabase(folderObj) {
@@ -1361,8 +1475,20 @@
     }
 
     // Bereichskarte auf Startseite -> passenden Ordner aufklappen & Fokus setzen
-    function focusAreaFolder(areaName) {
-      const matchingFolder = folders.find(f => f.name.toLowerCase() === areaName.toLowerCase() || f.area === areaName);
+    async function focusAreaFolder(areaName) {
+      let matchingFolder = folders.find(f => f.name.toLowerCase() === areaName.toLowerCase() || f.area === areaName);
+      if (!matchingFolder && currentUser) {
+        matchingFolder = {
+          id: 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: areaName,
+          area: areaName,
+          isOpen: true
+        };
+        folders.push(matchingFolder);
+        renderAll();
+        await upsertFolderToSupabase(matchingFolder);
+      }
+
       if (matchingFolder) {
         matchingFolder.isOpen = true;
         activeFolderContextId = matchingFolder.id;
@@ -1609,63 +1735,87 @@
       handleFullNoteEdit();
     }
 
-    // =================================================================
-    // NEUE NOTIZ / TAGEBUCHEINTRAG / ORDNER ANLEGEN & LÖSCHEN
-    // =================================================================
-    async function createNewNote(folderId = null, defaultArea = 'Notizen & Planner') {
-      if (!currentUser) return;
-
-      const targetFolder = folderId ? folders.find(f => f.id === folderId) : null;
-      if (targetFolder) {
-        targetFolder.isOpen = true;
+    function applyPastelHighlight(hexColor) {
+      const editor = document.getElementById('fullNoteEditor');
+      editor.focus();
+      document.execCommand('styleWithCSS', false, true);
+      if (!document.execCommand('hiliteColor', false, hexColor)) {
+        document.execCommand('backColor', false, hexColor);
       }
+      handleFullNoteEdit();
+    }
+
+    function removePastelHighlight() {
+      const editor = document.getElementById('fullNoteEditor');
+      editor.focus();
+      document.execCommand('styleWithCSS', false, true);
+      if (!document.execCommand('hiliteColor', false, 'transparent')) {
+        document.execCommand('backColor', false, 'transparent');
+      }
+      handleFullNoteEdit();
+    }
+
+    // =================================================================
+    // NEUE NOTIZ / TAGEBUCHEINTRAG / ORDNER & BEREICHE ANLEGEN
+    // =================================================================
+    async function createNewNote(folderId = null, areaOverride = null) {
+      const targetFolder = folderId ? folders.find(f => f.id === folderId) : null;
+      const areaName = areaOverride || (targetFolder ? (targetFolder.area || inferAreaFromFolderName(targetFolder.name)) : 'Notizen & Planner');
+      const nowIso = new Date().toISOString();
 
       const newNote = {
         id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         folderId: targetFolder ? targetFolder.id : null,
-        area: targetFolder ? (targetFolder.area || inferAreaFromFolderName(targetFolder.name)) : defaultArea,
-        mood: '',
-        title: 'Neue Notiz',
+        area: areaName,
+        title: '',
         content: '',
-        updatedAt: new Date().toISOString()
+        mood: '',
+        updatedAt: nowIso
       };
 
+      if (targetFolder) {
+        targetFolder.isOpen = true;
+      }
+
       notes.unshift(newNote);
-      renderAll();
       openNoteFull(newNote.id);
+      setTimeout(() => {
+        const titleInput = document.getElementById('fullNoteTitleInput');
+        if (titleInput) titleInput.focus();
+      }, 60);
+
       await upsertNoteToSupabase(newNote);
     }
 
     async function deleteActiveNote() {
-      if (!activeNoteId || !currentUser) return;
-      const idToDelete = activeNoteId;
-
-      notes = notes.filter(n => n.id !== idToDelete);
+      if (!activeNoteId) return;
+      const noteIdToDelete = activeNoteId;
+      notes = notes.filter(n => n.id !== noteIdToDelete);
       goHome();
       showToast('Notiz gelöscht');
 
-      const { error } = await supabaseClient
-        .from('notes')
-        .delete()
-        .eq('id', idToDelete)
-        .eq('user_id', currentUser.id);
-
-      if (error) {
-        console.error(error);
-        showToast('Fehler beim Löschen in der Cloud');
+      if (currentUser) {
+        setSyncStatus('saving');
+        const { error } = await supabaseClient
+          .from('notes')
+          .delete()
+          .eq('id', noteIdToDelete)
+          .eq('user_id', currentUser.id);
+        setSyncStatus(error ? 'error' : 'synced');
       }
     }
 
     function renderQuickMoodButtons() {
       const container = document.getElementById('quickMoodGroup');
       if (!container) return;
+
       container.innerHTML = MOOD_OPTIONS.map(mood => {
         const isSelected = mood === selectedQuickMood;
         return `
           <button type="button" onclick="selectQuickMood('${escapeHtml(mood)}')"
-            class="nook-transition px-3 py-1.5 rounded-full text-xs ${
+            class="nook-transition px-3 py-1.5 rounded-full text-xs font-medium ${
               isSelected
-                ? 'bg-[#3C2A21] text-white font-medium shadow-sm'
+                ? 'bg-[#3C2A21] text-white shadow-sm'
                 : 'bg-white/85 hover:bg-white text-[#594338]'
             }">
             ${escapeHtml(mood)}
@@ -1680,84 +1830,89 @@
     }
 
     async function saveQuickJournal() {
-      if (!currentUser) return;
-
       const titleInput = document.getElementById('quickJournalTitle');
       const bodyInput = document.getElementById('quickJournalBody');
       const folderSelect = document.getElementById('quickJournalFolder');
 
-      const rawTitle = titleInput.value.trim();
-      const rawBody = bodyInput.value.trim();
+      const rawTitle = (titleInput?.value || '').trim();
+      const rawBody = (bodyInput?.value || '').trim();
 
       if (!rawTitle && !rawBody) {
-        showToast('Bitte gib einen Titel oder Text ein.');
+        showToast('Bitte schreibe erst einen kurzen Gedanken auf');
         return;
       }
 
+      const folderId = folderSelect?.value || null;
+      const targetFolder = folderId ? folders.find(f => f.id === folderId) : null;
       const todayLabel = new Date().toLocaleDateString('de-DE', {
         day: '2-digit',
         month: 'long',
         year: 'numeric'
       });
 
-      const selectedFolderId = folderSelect.value || null;
-      const targetFolder = selectedFolderId ? folders.find(f => f.id === selectedFolderId) : null;
+      const htmlParagraphs = rawBody
+        ? rawBody.split(/\n+/).map(line => `<p>${escapeHtml(line)}</p>`).join('')
+        : '';
+
+      const newEntry = {
+        id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        folderId: targetFolder ? targetFolder.id : null,
+        area: targetFolder ? (targetFolder.area || inferAreaFromFolderName(targetFolder.name)) : 'Notizen & Planner',
+        title: rawTitle || `Tagebuch – ${todayLabel}`,
+        content: htmlParagraphs,
+        mood: selectedQuickMood || '',
+        updatedAt: new Date().toISOString()
+      };
+
       if (targetFolder) {
         targetFolder.isOpen = true;
       }
 
-      const formattedHtml = rawBody
-        .split('\n')
-        .map(line => line.trim() ? `<p>${escapeHtml(line)}</p>` : '<p><br></p>')
-        .join('');
-
-      const newEntry = {
-        id: 'j-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        folderId: selectedFolderId,
-        area: targetFolder ? (targetFolder.area || 'Notizen & Planner') : 'Notizen & Planner',
-        mood: selectedQuickMood,
-        title: rawTitle || `Tagebuch – ${todayLabel}`,
-        content: formattedHtml,
-        updatedAt: new Date().toISOString()
-      };
-
       notes.unshift(newEntry);
-      titleInput.value = '';
-      bodyInput.value = '';
+      if (titleInput) titleInput.value = '';
+      if (bodyInput) bodyInput.value = '';
 
       renderAll();
       showToast('Tagebucheintrag gespeichert ✨');
       await upsertNoteToSupabase(newEntry);
     }
 
-    // Ordner Modal
+    // Ordner-Modal Steuerung
     function openFolderModal() {
       const modal = document.getElementById('folderModal');
-      document.getElementById('newFolderName').value = '';
+      const nameInput = document.getElementById('newFolderName');
+      const areaSelect = document.getElementById('newFolderArea');
+      if (!modal || !nameInput || !areaSelect) return;
+
+      areaSelect.innerHTML = getAllAreas()
+        .map(a => `<option value="${escapeHtml(a.title)}">${escapeHtml(a.title)}</option>`)
+        .join('');
+
+      nameInput.value = '';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => document.getElementById('newFolderName').focus(), 50);
+      setTimeout(() => nameInput.focus(), 50);
     }
 
     function closeFolderModal() {
       const modal = document.getElementById('folderModal');
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
     async function handleFolderSubmit(e) {
       e.preventDefault();
-      if (!currentUser) return;
-
       const nameInput = document.getElementById('newFolderName');
       const areaSelect = document.getElementById('newFolderArea');
-      const name = nameInput.value.trim();
+      const name = (nameInput?.value || '').trim();
+      const area = areaSelect?.value || 'Notizen & Planner';
       if (!name) return;
 
       const newFolder = {
         id: 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         name,
-        area: areaSelect.value,
+        area,
         isOpen: true
       };
 
@@ -1770,50 +1925,137 @@
     }
 
     async function deleteFolder(folderId) {
-      if (!currentUser) return;
       const folder = folders.find(f => f.id === folderId);
       if (!folder) return;
 
       folders = folders.filter(f => f.id !== folderId);
-      const affectedNotes = notes.filter(n => n.folderId === folderId);
-      affectedNotes.forEach(n => { n.folderId = null; });
+      notes.forEach(n => {
+        if (n.folderId === folderId) {
+          n.folderId = null;
+        }
+      });
 
-      if (activeNoteId) {
-        const currentNote = notes.find(n => n.id === activeNoteId);
-        if (currentNote) updateBreadcrumbAndTimestamp(currentNote);
+      if (activeFolderContextId === folderId) {
+        activeFolderContextId = null;
       }
 
       renderAll();
       showToast(`Ordner „${folder.name}“ entfernt`);
 
-      await supabaseClient
-        .from('folders')
-        .delete()
-        .eq('id', folderId)
-        .eq('user_id', currentUser.id);
+      if (currentUser) {
+        setSyncStatus('saving');
+        await supabaseClient
+          .from('notes')
+          .update({ folder_id: null })
+          .eq('folder_id', folderId)
+          .eq('user_id', currentUser.id);
 
-      for (const n of affectedNotes) {
-        await upsertNoteToSupabase(n);
+        const { error } = await supabaseClient
+          .from('folders')
+          .delete()
+          .eq('id', folderId)
+          .eq('user_id', currentUser.id);
+        setSyncStatus(error ? 'error' : 'synced');
       }
     }
 
-    // Umbenennen Modal
+    // Bereiche auf Startseite hinzufügen / entfernen
+    function openAreaModal() {
+      const modal = document.getElementById('areaModal');
+      if (!modal) return;
+      document.getElementById('newAreaTitle').value = '';
+      document.getElementById('newAreaTag').value = '';
+      document.getElementById('newAreaDescription').value = '';
+      selectAreaColor('#FDEAE3');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('newAreaTitle').focus(), 50);
+    }
+
+    function closeAreaModal() {
+      const modal = document.getElementById('areaModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectAreaColor(colorHex) {
+      selectedNewAreaColor = colorHex;
+      document.querySelectorAll('.area-color-btn').forEach(btn => {
+        if (btn.dataset.color === colorHex) {
+          btn.classList.add('ring-2', 'ring-[#3C2A21]');
+        } else {
+          btn.classList.remove('ring-2', 'ring-[#3C2A21]');
+        }
+      });
+    }
+
+    async function handleAreaSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('newAreaTitle').value.trim();
+      const tag = document.getElementById('newAreaTag').value.trim() || 'Bereich';
+      const description = document.getElementById('newAreaDescription').value.trim() || 'Eigener Bereich für Notizen, Gedanken und Pläne.';
+      const shouldCreateFolder = document.getElementById('newAreaCreateFolder').checked;
+
+      if (!title) return;
+
+      const newArea = {
+        id: 'area-' + Date.now(),
+        title,
+        tag,
+        description,
+        bg: selectedNewAreaColor || '#FDEAE3',
+        icon: 'sparkle',
+        isDefault: false
+      };
+
+      customAreas.push(newArea);
+      saveCustomAreas();
+      closeAreaModal();
+
+      if (shouldCreateFolder && !folders.some(f => f.name.toLowerCase() === title.toLowerCase())) {
+        const newFolder = {
+          id: 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: title,
+          area: title,
+          isOpen: true
+        };
+        folders.push(newFolder);
+        renderAll();
+        await upsertFolderToSupabase(newFolder);
+      } else {
+        renderAll();
+      }
+
+      showToast(`Bereich „${title}“ hinzugefügt ✨`);
+    }
+
+    function deleteCustomArea(event, areaId) {
+      event.stopPropagation();
+      customAreas = customAreas.filter(a => a.id !== areaId);
+      saveCustomAreas();
+      renderAreasGrid();
+      showToast('Bereich entfernt');
+    }
+
+    // Umbenennen-Modal
     function openRenameModal(type, id) {
       renameTarget = { type, id };
       const modal = document.getElementById('renameModal');
-      const input = document.getElementById('renameInput');
       const titleEl = document.getElementById('renameModalTitle');
+      const input = document.getElementById('renameInput');
+      if (!modal || !input) return;
 
       if (type === 'folder') {
-        const f = folders.find(item => item.id === id);
-        if (!f) return;
+        const folder = folders.find(f => f.id === id);
+        if (!folder) return;
         titleEl.textContent = 'Ordner umbenennen';
-        input.value = f.name;
+        input.value = folder.name;
       } else {
-        const n = notes.find(item => item.id === id);
-        if (!n) return;
+        const note = notes.find(n => n.id === id);
+        if (!note) return;
         titleEl.textContent = 'Notiz umbenennen';
-        input.value = n.title || '';
+        input.value = note.title || '';
       }
 
       modal.classList.remove('hidden');
@@ -1825,16 +2067,15 @@
     }
 
     function closeRenameModal() {
-      renameTarget = null;
       const modal = document.getElementById('renameModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      renameTarget = null;
     }
 
     async function handleRenameSubmit(e) {
       e.preventDefault();
-      if (!renameTarget || !currentUser) return;
-
+      if (!renameTarget) return;
       const newName = document.getElementById('renameInput').value.trim();
       if (!newName) return;
 
@@ -1842,14 +2083,11 @@
         const folder = folders.find(f => f.id === renameTarget.id);
         if (folder) {
           folder.name = newName;
+          folder.area = inferAreaFromFolderName(newName);
           closeRenameModal();
           renderAll();
-          if (activeNoteId) {
-            const activeNote = notes.find(n => n.id === activeNoteId);
-            if (activeNote) updateBreadcrumbAndTimestamp(activeNote);
-          }
-          showToast('Ordner umbenannt');
           await upsertFolderToSupabase(folder);
+          showToast('Ordner umbenannt');
         }
       } else {
         const note = notes.find(n => n.id === renameTarget.id);
@@ -1858,37 +2096,79 @@
           note.updatedAt = new Date().toISOString();
           closeRenameModal();
           renderAll();
-          showToast('Notiz umbenannt');
           await upsertNoteToSupabase(note);
+          showToast('Notiz umbenannt');
         }
       }
     }
 
-    function updateAreaCounts() {
-      const areas = [
-        'Notizen & Planner',
-        'Studium & Lernwelt',
-        'Finanzen & Orga',
-        'Projekte & Kreatives'
-      ];
+    function getAreaIconSvg(iconType) {
+      if (iconType === 'book') {
+        return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>`;
+      }
+      if (iconType === 'cap') {
+        return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>`;
+      }
+      if (iconType === 'doc') {
+        return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" /></svg>`;
+      }
+      return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>`;
+    }
 
-      areas.forEach(area => {
-        const countEl = document.getElementById(`count-${area}`);
-        if (!countEl) return;
+    function renderAreasGrid() {
+      const container = document.getElementById('areasGridContainer');
+      if (!container) return;
+
+      const allAreas = getAllAreas();
+      container.innerHTML = allAreas.map(area => {
         const count = notes.filter(n => {
           const folder = folders.find(f => f.id === n.folderId);
-          return (folder && (folder.name === area || folder.area === area)) || n.area === area;
+          return (
+            (folder && (folder.name.toLowerCase() === area.title.toLowerCase() || folder.area === area.title)) ||
+            n.area === area.title
+          );
         }).length;
-        countEl.textContent = count === 1 ? '1 Eintrag' : `${count} Einträge`;
-      });
+        const countLabel = count === 1 ? '1 Eintrag' : `${count} Einträge`;
+
+        return `
+          <div onclick="focusAreaFolder('${escapeHtml(area.title)}')" role="button" tabindex="0"
+            style="background-color: ${escapeHtml(area.bg || '#FDEAE3')}"
+            class="group nook-transition nook-card-hover text-left rounded-[20px] p-5 cursor-pointer focus:outline-none relative">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/80 text-[#3C2A21]">
+                ${getAreaIconSvg(area.icon)}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/75 text-[#3C2A21]">
+                  ${escapeHtml(area.tag || 'Bereich')}
+                </span>
+                ${!area.isDefault ? `
+                  <button type="button" onclick="deleteCustomArea(event, '${area.id}')" title="Bereich entfernen"
+                    class="w-6 h-6 rounded-full bg-white/75 hover:bg-white text-[#594338] text-[11px] flex items-center justify-center">
+                    ✕
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+            <h3 class="font-urbanist-500 text-[18px] text-[#3C2A21] mt-4">${escapeHtml(area.title)}</h3>
+            <p class="text-xs text-[#594338] mt-1 leading-relaxed">
+              ${escapeHtml(area.description)}
+            </p>
+            <div class="mt-4 pt-3 border-t border-[#3C2A21]/10 flex items-center justify-between text-xs text-[#594338]">
+              <span>${countLabel}</span>
+              <span>Ordner öffnen →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderAll() {
+      renderAreasGrid();
       renderSidebarTree();
       renderQuickMoodButtons();
       renderQuickJournalFolderOptions();
       renderRecentNotes();
-      updateAreaCounts();
     }
 
     // =================================================================
@@ -2008,6 +2288,8 @@
       setupPwaAssets();
       updateDateDisplays();
       renderQuickMoodButtons();
+      renderQuickJournalFolderOptions();
+      renderAreasGrid();
 
       const { data } = await supabaseClient.auth.getSession();
       if (data && data.session && data.session.user) {
@@ -2029,11 +2311,20 @@
       const select = document.getElementById('quickJournalFolder');
       if (!select) return;
       const currentVal = select.value;
+
+      if (folders.length === 0) {
+        select.innerHTML = `<option value="">Ohne Ordner (allgemein)</option>`;
+        return;
+      }
+
       select.innerHTML =
         folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('') +
         `<option value="">Ohne Ordner</option>`;
+
       if (currentVal && folders.some(f => f.id === currentVal)) {
         select.value = currentVal;
+      } else if (folders.length > 0) {
+        select.value = folders[0].id;
       }
     }
 
