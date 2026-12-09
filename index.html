@@ -382,7 +382,7 @@
             </div>
             <div class="bg-[#FDEAE3] rounded-[16px] px-4 py-3">
               <span class="block text-[11px] text-[#8C7D75]">Status</span>
-              <span id="totalCountDisplay" class="block text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5">Bereit ✓</span>
+              <button type="button" onclick="showSyncDiagnostic()" id="totalCountDisplay" class="block text-left text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5 hover:underline">Bereit ✓</button>
             </div>
           </div>
         </div>
@@ -899,6 +899,7 @@
     let selectedQuickMoods = [MOOD_OPTIONS[0]];
     let renameTarget = null;
     let autoSaveDebounceTimer = null;
+    let lastSupabaseErrorDetail = '';
 
     const DEFAULT_AREAS = [
       {
@@ -1141,19 +1142,31 @@
       return error && error.message ? error.message : 'Ein unbekannter Fehler ist aufgetreten.';
     }
 
-    function setSyncStatus(state) {
+    function setSyncStatus(state, errorDetail = '') {
       const badge = document.getElementById('saveStatusBadge');
       const totalEl = document.getElementById('totalCountDisplay');
+      if (errorDetail) {
+        lastSupabaseErrorDetail = errorDetail;
+      }
       if (state === 'saving') {
-        if (badge) badge.textContent = 'Speichert...';
+        if (badge) badge.textContent = 'Speichert im Account...';
         if (totalEl) totalEl.textContent = 'Speichert...';
       } else if (state === 'local') {
-        if (badge) badge.textContent = 'Lokal gesichert ✓';
-        if (totalEl) totalEl.textContent = 'Lokal gesichert ✓';
+        if (badge) badge.textContent = 'Nur lokal (Info klicken)';
+        if (totalEl) totalEl.textContent = 'Nur lokal (Info klicken)';
       } else {
-        if (badge) badge.textContent = 'Gespeichert ✓';
-        if (totalEl) totalEl.textContent = 'Synchronisiert ✓';
+        lastSupabaseErrorDetail = '';
+        if (badge) badge.textContent = 'Im Account gespeichert ✓';
+        if (totalEl) totalEl.textContent = 'Im Account gespeichert ✓';
       }
+    }
+
+    function showSyncDiagnostic() {
+      if (!lastSupabaseErrorDetail) {
+        showToast('Alles ist direkt mit deinem Supabase-Account verbunden ✓');
+        return;
+      }
+      showToast('Supabase-Hinweis: ' + lastSupabaseErrorDetail);
     }
 
     function getLocalBackupKey() {
@@ -1605,7 +1618,12 @@
         user_id: currentUser.id,
         name: folderObj.name
       });
-      setSyncStatus(error ? 'local' : 'synced');
+      if (error) {
+        console.error('Supabase folder error:', error);
+        setSyncStatus('local', error.message);
+      } else {
+        setSyncStatus('synced');
+      }
     }
 
     async function upsertNoteToSupabase(noteObj) {
@@ -1622,7 +1640,12 @@
         mood: noteObj.mood || '',
         updated_at: noteObj.updatedAt || new Date().toISOString()
       });
-      setSyncStatus(error ? 'local' : 'synced');
+      if (error) {
+        console.error('Supabase note error:', error);
+        setSyncStatus('local', error.message);
+      } else {
+        setSyncStatus('synced');
+      }
     }
 
     function updateDateDisplays() {
