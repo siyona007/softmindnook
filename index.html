@@ -122,7 +122,7 @@
           </button>
         </div>
 
-        <!-- E-Mail-Bestätigungsbox (erscheint nach Registrierung oder bei unbestätigtem Login) -->
+        <!-- E-Mail-Bestätigungsbox -->
         <div id="emailConfirmBox" class="hidden mb-5 rounded-[18px] bg-[#EAE6F3] p-4 text-xs text-[#3C2A21] space-y-2.5">
           <p class="font-urbanist-500 text-sm text-[#3C2A21]">Fast geschafft! ✨</p>
           <p class="leading-relaxed text-[#594338]">
@@ -167,12 +167,10 @@
               <button type="button" onclick="togglePasswordVisibility()" id="togglePasswordBtn" aria-label="Passwort anzeigen oder verbergen"
                 title="Passwort anzeigen / verbergen"
                 class="nook-transition absolute right-2 z-10 w-8 h-8 flex items-center justify-center rounded-[10px] bg-white/90 hover:bg-white text-[#3C2A21] shadow-[0_1px_2px_rgba(60,42,33,0.08)] focus:outline-none">
-                <!-- Auge offen (Passwort anzeigen) -->
                 <svg id="eyeIconOpen" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C2A21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block">
                   <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
-                <!-- Auge durchgestrichen (Passwort verbergen) -->
                 <svg id="eyeIconClosed" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C2A21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
                   <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
                   <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
@@ -212,28 +210,20 @@
       <button onclick="goHome()" class="flex items-center gap-3 text-left group w-full focus:outline-none" title="Zurück zur Startseite">
         <div class="w-13 h-11 flex-shrink-0 nook-transition group-hover:scale-105">
           <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-12 h-10">
-            <!-- Lavendelfarbene Wolke -->
             <path d="M26 74C16.6112 74 9 66.3888 9 57C9 48.6275 15.0533 41.6667 23.0245 40.2576C25.8306 30.9293 34.4773 24.132 44.7 24.132C53.8726 24.132 61.7611 29.5922 65.3025 37.45C67.8022 36.1825 70.6276 35.465 73.6 35.465C83.6148 35.465 91.733 43.5832 91.733 53.598C91.733 54.7924 91.6175 55.96 91.3971 57.0904C96.8128 58.9807 100.8 64.125 100.8 70.1688C100.8 77.9145 94.5208 84.1938 86.775 84.1938H28.2667C23.2593 84.1938 19.2 80.1345 19.2 75.1271" fill="#E3DCEB"/>
-            <!-- Leicht geneigtes rosa Notizbuch -->
             <g transform="rotate(-6.5 60 52)">
-              <!-- Buchkörper -->
               <rect x="34" y="19" width="46" height="63" rx="10.5" fill="#ECC1B8"/>
-              <!-- Gelbes Gummiband rechts -->
               <rect x="69" y="19" width="5.2" height="63" fill="#F2E4A8"/>
-              <!-- Buchrücken links -->
               <rect x="34" y="19" width="12.5" height="63" rx="6.25" fill="#DFA79D"/>
-              <!-- Weiße Bindungs-Punkte -->
               <circle cx="40.25" cy="30" r="2.7" fill="#FAF8F5"/>
               <circle cx="40.25" cy="44.5" r="2.7" fill="#FAF8F5"/>
               <circle cx="40.25" cy="59" r="2.7" fill="#FAF8F5"/>
               <circle cx="40.25" cy="73.5" r="2.7" fill="#FAF8F5"/>
-              <!-- Niedliches Gesicht -->
               <circle cx="53.5" cy="46.5" r="2.4" fill="#4D3B32"/>
               <circle cx="64.5" cy="46.5" r="2.4" fill="#4D3B32"/>
               <ellipse cx="50.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
               <ellipse cx="67.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
               <path d="M56.2 51.2C57.5 53.1 60.5 53.1 61.8 51.2" stroke="#4D3B32" stroke-width="2.1" stroke-linecap="round"/>
-              <!-- Gelbes Herzchen -->
               <path d="M59 66.5C59 66.5 53.3 62.6 53.3 58.9C53.3 57.1 54.7 55.8 56.4 55.8C57.5 55.8 58.5 56.4 59 57.3C59.5 56.4 60.5 55.8 61.6 55.8C63.3 55.8 64.7 57.1 64.7 58.9C64.7 62.6 59 66.5 59 66.5Z" fill="#F2E4A8"/>
             </g>
           </svg>
@@ -249,7 +239,7 @@
       </button>
     </div>
 
-    <!-- 2. KOMPAKTE AKTIONSLEISTE (wie im Obsidian-Explorer) -->
+    <!-- 2. KOMPAKTE AKTIONSLEISTE -->
     <div class="px-4 py-2.5 border-b border-[#EAE6E1] flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5">
         <button onclick="openFolderModal()" title="Neuen Ordner anlegen"
@@ -289,7 +279,7 @@
       <!-- Wird dynamisch per JavaScript gerendert -->
     </div>
 
-    <!-- 5. UNTERE LEISTE IM DATEIEXPLORER (Dateiexplorer, Mein Konto & Ausloggen) -->
+    <!-- 5. UNTERE LEISTE IM DATEIEXPLORER -->
     <div class="px-4 py-3 border-t border-[#EAE6E1] bg-[#EFECE8]/70 space-y-2">
       <div class="flex items-center justify-between px-3 py-2 rounded-[13px] bg-white/90 border border-[#EAE6E1]">
         <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
@@ -344,7 +334,7 @@
        ================================================================= -->
   <div id="mainAppWrapper" class="hidden flex-1 min-w-0 flex flex-col min-h-screen relative">
 
-    <!-- MOBILER HEADER (nur auf kleinen Bildschirmen sichtbar) -->
+    <!-- MOBILER HEADER -->
     <div class="lg:hidden sticky top-0 z-20 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#EAE6E1] px-4 py-3 flex items-center justify-between">
       <button onclick="toggleSidebar(true)" class="p-2 rounded-[12px] bg-[#F3F2F0] text-[#3C2A21] flex items-center gap-2 text-xs font-medium">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -380,7 +370,7 @@
             </h1>
           </div>
 
-          <!-- 3 Info-Badges im Stil der Rechnungs-Metadaten -->
+          <!-- 3 Info-Badges -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full xl:w-auto">
             <div class="bg-[#F3F2F0] rounded-[16px] px-4 py-3">
               <span class="block text-[11px] text-[#8C7D75]">Heute</span>
@@ -391,14 +381,14 @@
               <span class="block text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5">Notizen &amp; Planner</span>
             </div>
             <div class="bg-[#FDEAE3] rounded-[16px] px-4 py-3">
-              <span class="block text-[11px] text-[#8C7D75]">Cloud-Sync</span>
-              <span id="totalCountDisplay" class="block text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5">Synchronisiert</span>
+              <span class="block text-[11px] text-[#8C7D75]">Status</span>
+              <span id="totalCountDisplay" class="block text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5">Bereit ✓</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- DIE 4 BEREICHSKARTEN -->
+      <!-- DIE BEREICHSKARTEN -->
       <section class="mt-8 sm:mt-10" aria-label="Bereiche">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div>
@@ -406,7 +396,7 @@
             <span class="text-xs text-[#8C7D75]">Klicke auf einen Bereich oder öffne links deine Ordner</span>
           </div>
           <button type="button" onclick="openAreaModal()"
-            class="nook-transition px-3.5 py-2 rounded-[13px] bg-[#EAE6F3] hover:bg-[#DFD9EC] text-[#3C2A21] text-xs font-medium flex items-center gap-1.5">
+            class="nook-transition px-3.5 py-2 rounded-[13px] bg-[#EAE6F3] hover:bg-[#DFD9EC] text-[#3C2A21] text-xs font-medium flex items-center gap-1.5 shadow-[0_1px_2px_rgba(60,42,33,0.04)]">
             <span>+ Bereich hinzufügen</span>
           </button>
         </div>
@@ -416,7 +406,7 @@
         </div>
       </section>
 
-      <!-- NOTIZEN & PLANNER FÜR TAGEBUCHEINTRÄGE (MIT ERWEITERTER STIMMUNGSAUSWAHL) -->
+      <!-- NOTIZEN & PLANNER + ZULETZT GEÖFFNET + TO-DO LISTE -->
       <section class="mt-10 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
         <!-- TAGEBUCH-SCHNELLEINTRAG (7 Spalten) -->
@@ -433,7 +423,7 @@
             Wähle deine aktuelle Stimmung und halte deine Gedanken fest – der Eintrag erscheint sofort links in deinem Ordner und lässt sich jederzeit im Vollbild öffnen.
           </p>
 
-          <!-- Erweiterte Stimmungs-Auswahl (10 fein abgestimmte Stimmungen) -->
+          <!-- Erweiterte Stimmungs-Auswahl -->
           <div class="mb-4">
             <span class="block text-[11px] text-[#8C7D75] mb-2">Wie fühlst du dich gerade?</span>
             <div class="flex flex-wrap gap-1.5" id="quickMoodGroup">
@@ -461,20 +451,61 @@
           </div>
         </div>
 
-        <!-- ZULETZT BEARBEITETE NOTIZEN (5 Spalten) -->
-        <div class="xl:col-span-5 rounded-[24px] bg-white border border-[#EAE6E1] p-6">
-          <div class="flex items-center justify-between pb-3 border-b border-[#EAE6E1]">
-            <div>
-              <h2 class="font-urbanist-500 text-xl text-[#3C2A21]">Zuletzt geöffnet</h2>
-              <p class="text-xs text-[#8C7D75]">Direkt im Vollbild weiterlesen &amp; schreiben</p>
+        <!-- RECHTE SPALTE: ZULETZT GEÖFFNET + TO-DO LISTE MIT BEREICHS-FILTER (5 Spalten) -->
+        <div class="xl:col-span-5 space-y-6">
+          <!-- ZULETZT BEARBEITETE NOTIZEN -->
+          <div class="rounded-[24px] bg-white border border-[#EAE6E1] p-6">
+            <div class="flex items-center justify-between pb-3 border-b border-[#EAE6E1]">
+              <div>
+                <h2 class="font-urbanist-500 text-xl text-[#3C2A21]">Zuletzt geöffnet</h2>
+                <p class="text-xs text-[#8C7D75]">Direkt im Vollbild weiterlesen &amp; schreiben</p>
+              </div>
+              <button onclick="createNewNote(null)" class="nook-transition text-xs font-medium px-3 py-1.5 rounded-[12px] bg-[#EAE6F3] hover:bg-[#DFD9EC] text-[#3C2A21]">
+                + Neue Notiz
+              </button>
             </div>
-            <button onclick="createNewNote(null)" class="nook-transition text-xs font-medium px-3 py-1.5 rounded-[12px] bg-[#EAE6F3] hover:bg-[#DFD9EC] text-[#3C2A21]">
-              + Neue Notiz
-            </button>
+
+            <div id="recentNotesList" class="mt-3.5 space-y-2.5">
+              <!-- Die 4 aktuellsten Einträge -->
+            </div>
           </div>
 
-          <div id="recentNotesList" class="mt-3.5 space-y-2.5">
-            <!-- Die 4 aktuellsten Einträge -->
+          <!-- TO-DO LISTE MIT BEREICHS-FILTER -->
+          <div class="rounded-[24px] bg-white border border-[#EAE6E1] p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EAE6E1]">
+              <div>
+                <h2 class="font-urbanist-500 text-xl text-[#3C2A21]">To-do Liste</h2>
+                <p class="text-xs text-[#8C7D75]">Kleine Schritte nach Bereich sortiert</p>
+              </div>
+              <select id="todoFilterArea" onchange="renderTodoList()" aria-label="To-dos nach Bereich filtern"
+                class="text-xs bg-[#F3F2F0] text-[#3C2A21] px-3 py-1.5 rounded-[12px] border border-[#EAE6E1] focus:outline-none">
+                <option value="ALL">Alle Bereiche</option>
+              </select>
+            </div>
+
+            <!-- Neue Aufgabe hinzufügen -->
+            <form onsubmit="handleAddTodo(event)" class="mt-3.5 space-y-2">
+              <div class="flex gap-2">
+                <input id="newTodoInput" type="text" placeholder="Neue Aufgabe hinzufügen..."
+                  class="flex-1 min-w-0 px-3.5 py-2 rounded-[13px] bg-[#F3F2F0] text-xs sm:text-sm text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/15" />
+                <button type="submit"
+                  class="nook-transition px-3.5 py-2 rounded-[13px] bg-[#3C2A21] hover:bg-[#523B30] text-white text-xs font-medium flex-shrink-0">
+                  + Hinzufügen
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-[#8C7D75]">Bereich zuordnen:</span>
+                <select id="newTodoAreaSelect"
+                  class="text-xs bg-[#FAF9F7] text-[#3C2A21] px-2.5 py-1 rounded-[10px] border border-[#EAE6E1] focus:outline-none">
+                  <!-- Wird mit allen Bereichen befüllt -->
+                </select>
+              </div>
+            </form>
+
+            <!-- Aufgabenliste -->
+            <div id="todoListContainer" class="mt-3.5 space-y-2 max-h-[270px] overflow-y-auto pr-0.5">
+              <!-- Wird dynamisch gerendert -->
+            </div>
           </div>
         </div>
       </section>
@@ -546,17 +577,16 @@
         </div>
       </div>
 
-      <!-- Haupt-Schreibfläche (ruhig & ablenkungsfrei über die gesamte Fläche) -->
+      <!-- Haupt-Schreibfläche -->
       <div class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 lg:px-12 py-7 sm:py-10 flex flex-col">
 
-        <!-- Metadaten-Zeile: Ordner-Zuordnung, Stimmung & Änderungsdatum -->
+        <!-- Metadaten-Zeile -->
         <div class="flex flex-wrap items-center gap-2.5 pb-5 border-b border-[#EAE6E1]">
           <div class="flex items-center gap-1.5 bg-[#F3F2F0] px-3 py-1.5 rounded-[12px]">
             <span class="text-[11px] text-[#8C7D75]">Ordner:</span>
             <select id="fullNoteFolderSelect" onchange="handleFullNoteMetaChange()"
               class="bg-transparent text-xs font-medium text-[#3C2A21] focus:outline-none">
               <option value="">Ohne Ordner (Oberste Ebene)</option>
-              <!-- Dynamisch befüllt -->
             </select>
           </div>
 
@@ -565,7 +595,6 @@
             <select id="fullNoteMoodSelect" onchange="handleFullNoteMetaChange()"
               class="bg-transparent text-xs font-medium text-[#3C2A21] focus:outline-none">
               <option value="">Keine Stimmung</option>
-              <!-- Dynamisch befüllt -->
             </select>
           </div>
 
@@ -619,7 +648,7 @@
           </div>
         </div>
 
-        <!-- Großer bearbeitbarer Titel in Urbanist Medium 500 -->
+        <!-- Großer bearbeitbarer Titel -->
         <input id="fullNoteTitleInput" type="text" oninput="handleFullNoteEdit()" placeholder="Titel deiner Notiz..."
           class="mt-6 w-full bg-transparent font-urbanist-500 text-2xl sm:text-4xl text-[#3C2A21] placeholder-[#C4BCB4] focus:outline-none" />
 
@@ -717,7 +746,6 @@
         <div>
           <label for="newFolderArea" class="block text-xs text-[#8C7D75] mb-1">Passender Bereich</label>
           <select id="newFolderArea" class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none">
-            <!-- Dynamisch mit allen Bereichen befüllt -->
           </select>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -827,10 +855,9 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-[14px] bg-[#3C2A21] text-white text-xs shadow-sm"></div>
 
   <!-- =================================================================
-       JAVASCRIPT: SUPABASE AUTH, CLOUD-SYNC, FILE-EXPLORER & VOLLBILD-EDITOR
+       JAVASCRIPT: SUPABASE AUTH, CLOUD-SYNC, FILE-EXPLORER, TO-DOS & VOLLBILD-EDITOR
        ================================================================= -->
   <script>
-    // Supabase Konfiguration (mit dauerhafter Session im localStorage, bis explizit ausgeloggt wird)
     const SUPABASE_URL = 'https://adpsklfjlberxblyrhsk.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_yWL-CQrz_i_pCfYDjgGeNQ_Vh4gX2QB';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -842,7 +869,6 @@
       }
     });
 
-    // Globaler Anwendungszustand
     const MOOD_OPTIONS = [
       'Ruhig & geerdet',
       'Dankbar & warm',
@@ -862,6 +888,7 @@
     let folders = [];
     let notes = [];
     let customAreas = [];
+    let todos = [];
     let selectedNewAreaColor = '#FDEAE3';
     let activeNoteId = null;
     let activeFolderContextId = null;
@@ -933,6 +960,141 @@
       return [...DEFAULT_AREAS, ...customAreas];
     }
 
+    function getTodosStorageKey() {
+      return currentUser ? `softmindnook_todos_${currentUser.id}` : 'softmindnook_todos_guest';
+    }
+
+    function loadTodos() {
+      try {
+        const raw = localStorage.getItem(getTodosStorageKey());
+        todos = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        todos = [];
+      }
+    }
+
+    function saveTodos() {
+      try {
+        localStorage.setItem(getTodosStorageKey(), JSON.stringify(todos));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function syncTodoAreaSelectors() {
+      const allAreas = getAllAreas();
+      const filterSelect = document.getElementById('todoFilterArea');
+      const newAreaSelect = document.getElementById('newTodoAreaSelect');
+
+      if (filterSelect) {
+        const prevFilter = filterSelect.value || 'ALL';
+        filterSelect.innerHTML =
+          `<option value="ALL">Alle Bereiche</option>` +
+          allAreas.map(a => `<option value="${escapeHtml(a.title)}">${escapeHtml(a.title)}</option>`).join('');
+        if (prevFilter === 'ALL' || allAreas.some(a => a.title === prevFilter)) {
+          filterSelect.value = prevFilter;
+        }
+      }
+
+      if (newAreaSelect) {
+        const prevNew = newAreaSelect.value;
+        newAreaSelect.innerHTML = allAreas
+          .map(a => `<option value="${escapeHtml(a.title)}">${escapeHtml(a.title)}</option>`)
+          .join('');
+        if (prevNew && allAreas.some(a => a.title === prevNew)) {
+          newAreaSelect.value = prevNew;
+        }
+      }
+    }
+
+    function handleAddTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById('newTodoInput');
+      const areaSelect = document.getElementById('newTodoAreaSelect');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      const areaName = areaSelect?.value || 'Notizen & Planner';
+      todos.unshift({
+        id: 'todo-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        text,
+        area: areaName,
+        done: false,
+        createdAt: new Date().toISOString()
+      });
+
+      if (input) input.value = '';
+      saveTodos();
+      renderTodoList();
+      showToast('Aufgabe hinzugefügt ✓');
+    }
+
+    function toggleTodoDone(todoId) {
+      const item = todos.find(t => t.id === todoId);
+      if (!item) return;
+      item.done = !item.done;
+      saveTodos();
+      renderTodoList();
+    }
+
+    function deleteTodoItem(todoId) {
+      todos = todos.filter(t => t.id !== todoId);
+      saveTodos();
+      renderTodoList();
+    }
+
+    function renderTodoList() {
+      syncTodoAreaSelectors();
+      const container = document.getElementById('todoListContainer');
+      const filterSelect = document.getElementById('todoFilterArea');
+      if (!container) return;
+
+      const selectedFilter = filterSelect ? filterSelect.value : 'ALL';
+      const filtered = selectedFilter === 'ALL'
+        ? todos
+        : todos.filter(t => t.area === selectedFilter);
+
+      const sorted = [...filtered].sort((a, b) => Number(a.done) - Number(b.done));
+
+      if (sorted.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-[15px] bg-[#FAF9F7] border border-[#EAE6E1] p-4 text-center text-xs text-[#8C7D75]">
+            ${selectedFilter === 'ALL'
+              ? 'Noch keine Aufgaben eingetragen. Füge oben deine erste kleine Aufgabe hinzu!'
+              : `Keine Aufgaben im Bereich „${escapeHtml(selectedFilter)}“.`}
+          </div>
+        `;
+        return;
+      }
+
+      const allAreas = getAllAreas();
+      container.innerHTML = sorted.map(todo => {
+        const matchedArea = allAreas.find(a => a.title === todo.area);
+        const badgeBg = matchedArea ? matchedArea.bg : '#F3F2F0';
+        return `
+          <div class="group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[14px] bg-[#FAF9F7] hover:bg-[#F3F2F0]/80 border border-[#EAE6E1] nook-transition">
+            <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodoDone('${todo.id}')"
+                class="w-4 h-4 rounded accent-[#3C2A21] flex-shrink-0 cursor-pointer" />
+              <span class="text-xs sm:text-[13px] truncate ${todo.done ? 'line-through text-[#A99C95]' : 'text-[#3C2A21]'}">
+                ${escapeHtml(todo.text)}
+              </span>
+            </label>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <span style="background-color: ${escapeHtml(badgeBg)}"
+                class="text-[10px] font-medium px-2 py-0.5 rounded-full text-[#3C2A21] max-w-[105px] truncate">
+                ${escapeHtml(todo.area)}
+              </span>
+              <button type="button" onclick="deleteTodoItem('${todo.id}')" title="Aufgabe entfernen"
+                class="w-5 h-5 rounded-full hover:bg-white text-[#8C7D75] hover:text-[#3C2A21] text-[11px] flex items-center justify-center">
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function showAuthMessage(message, isError = true) {
       const box = document.getElementById('authMessageBox');
       if (!box) return;
@@ -971,12 +1133,34 @@
       if (state === 'saving') {
         if (badge) badge.textContent = 'Speichert...';
         if (totalEl) totalEl.textContent = 'Speichert...';
-      } else if (state === 'error') {
-        if (badge) badge.textContent = 'Sync-Fehler';
-        if (totalEl) totalEl.textContent = 'Offline / Fehler';
+      } else if (state === 'local') {
+        if (badge) badge.textContent = 'Lokal gesichert ✓';
+        if (totalEl) totalEl.textContent = 'Lokal gesichert ✓';
       } else {
         if (badge) badge.textContent = 'Gespeichert ✓';
         if (totalEl) totalEl.textContent = 'Synchronisiert ✓';
+      }
+    }
+
+    function getLocalBackupKey() {
+      return currentUser ? `softmindnook_backup_${currentUser.id}` : 'softmindnook_backup_guest';
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(getLocalBackupKey(), JSON.stringify({ folders, notes }));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(getLocalBackupKey());
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
       }
     }
 
@@ -990,17 +1174,20 @@
       ]);
 
       if (foldersRes.error || notesRes.error) {
-        console.error('Supabase Sync Hinweis:', foldersRes.error || notesRes.error);
-        // Falls Tabellen noch nicht angelegt wurden oder offline: Starter-Ordner trotzdem bereitstellen
-        if (folders.length === 0) {
+        const backup = loadLocalBackup();
+        if (backup && (backup.folders?.length || backup.notes?.length)) {
+          folders = backup.folders || [];
+          notes = backup.notes || [];
+        } else if (folders.length === 0) {
           folders = [
             { id: 'f-diary-local', name: 'Notizen & Planner', area: 'Notizen & Planner', isOpen: true },
             { id: 'f-uni-local', name: 'Studium & Lernwelt', area: 'Studium & Lernwelt', isOpen: true },
             { id: 'f-orga-local', name: 'Finanzen & Orga', area: 'Finanzen & Orga', isOpen: true },
             { id: 'f-creative-local', name: 'Projekte & Kreatives', area: 'Projekte & Kreatives', isOpen: true }
           ];
+          saveLocalBackup();
         }
-        setSyncStatus('error');
+        setSyncStatus('local');
         renderAll();
         return;
       }
@@ -1031,6 +1218,7 @@
         updatedAt: n.updated_at || new Date().toISOString()
       }));
 
+      saveLocalBackup();
       setSyncStatus('synced');
       renderAll();
     }
@@ -1079,9 +1267,6 @@
       showToast('Erfolgreich abgemeldet');
     }
 
-    // =================================================================
-    // AUTHENTIFIZIERUNG (LOGIN, REGISTRIERUNG, E-MAIL-BESTÄTIGUNG)
-    // =================================================================
     function switchAuthMode(mode) {
       authMode = mode;
       const loginBtn = document.getElementById('tabLoginBtn');
@@ -1157,6 +1342,7 @@
       const name = getResolvedUserName(user);
       greetingEl.textContent = name ? `Willkommen zurück, ${name}` : 'Willkommen zurück';
     }
+
     async function handleAuthSubmit(e) {
       e.preventDefault();
       hideAuthMessage();
@@ -1187,10 +1373,8 @@
           if (error) {
             showAuthMessage(translateAuthError(error), true);
           } else if (data && data.session) {
-            // Falls E-Mail-Bestätigung in Supabase deaktiviert wurde, direkt einloggen
             await enterWorkspace(data.session.user);
           } else {
-            // Bestätigungsbox anzeigen
             document.getElementById('emailConfirmBox').classList.remove('hidden');
             switchAuthMode('login');
           }
@@ -1217,9 +1401,11 @@
         submitBtn.textContent = originalText;
       }
     }
+
     async function enterWorkspace(user) {
       currentUser = user;
       loadCustomAreas();
+      loadTodos();
       document.getElementById('userEmailDisplay').textContent = user.email || 'Angemeldet';
       updateUserGreetingDisplay(user);
       document.getElementById('authScreen').classList.add('hidden');
@@ -1229,9 +1415,6 @@
       await syncFromSupabase();
     }
 
-    // =================================================================
-    // MEIN KONTO (ANZEIGENAME ÄNDERN & KONTO LÖSCHEN MIT ABFRAGE)
-    // =================================================================
     function openAccountModal() {
       if (!currentUser) return;
       toggleSidebar(false);
@@ -1291,14 +1474,10 @@
       btn.textContent = 'Wird gelöscht...';
 
       try {
-        // 1. Alle Notizen und Ordner des Nutzers aus Supabase entfernen
         await supabaseClient.from('notes').delete().eq('user_id', currentUser.id);
         await supabaseClient.from('folders').delete().eq('user_id', currentUser.id);
-
-        // 2. Falls in Supabase eine RPC-Funktion "delete_user" hinterlegt ist, auch den Auth-User löschen
         await supabaseClient.rpc('delete_user').catch(() => null);
 
-        // 3. Ausloggen und lokalen Status zurücksetzen
         await supabaseClient.auth.signOut();
         currentUser = null;
         folders = [];
@@ -1348,7 +1527,6 @@
         updated_at: new Date().toISOString()
       };
 
-      // Lokal sofort setzen, damit sie direkt sichtbar sind
       folders = starterFolders.map(f => ({
         id: f.id,
         name: f.name,
@@ -1364,19 +1542,16 @@
         mood: starterNote.mood,
         updatedAt: starterNote.updated_at
       }];
+      saveLocalBackup();
       renderAll();
 
       const { error: fErr } = await supabaseClient.from('folders').insert(starterFolders);
       const { error: nErr } = await supabaseClient.from('notes').insert([starterNote]);
-      if (fErr || nErr) {
-        console.error(fErr || nErr);
-        setSyncStatus('error');
-        return;
-      }
-      setSyncStatus('synced');
+      setSyncStatus(fErr || nErr ? 'local' : 'synced');
     }
 
     async function upsertFolderToSupabase(folderObj) {
+      saveLocalBackup();
       if (!currentUser) return;
       setSyncStatus('saving');
       const { error } = await supabaseClient.from('folders').upsert({
@@ -1384,16 +1559,11 @@
         user_id: currentUser.id,
         name: folderObj.name
       });
-      if (error) {
-        console.error(error);
-        setSyncStatus('error');
-        showToast('Ordner konnte nicht synchronisiert werden');
-      } else {
-        setSyncStatus('synced');
-      }
+      setSyncStatus(error ? 'local' : 'synced');
     }
 
     async function upsertNoteToSupabase(noteObj) {
+      saveLocalBackup();
       if (!currentUser) return;
       setSyncStatus('saving');
       const { error } = await supabaseClient.from('notes').upsert({
@@ -1406,13 +1576,7 @@
         mood: noteObj.mood || '',
         updated_at: noteObj.updatedAt || new Date().toISOString()
       });
-      if (error) {
-        console.error(error);
-        setSyncStatus('error');
-        showToast('Notiz konnte nicht synchronisiert werden');
-      } else {
-        setSyncStatus('synced');
-      }
+      setSyncStatus(error ? 'local' : 'synced');
     }
 
     function updateDateDisplays() {
@@ -1474,7 +1638,6 @@
       renderAll();
     }
 
-    // Bereichskarte auf Startseite -> passenden Ordner aufklappen & Fokus setzen
     async function focusAreaFolder(areaName) {
       let matchingFolder = folders.find(f => f.name.toLowerCase() === areaName.toLowerCase() || f.area === areaName);
       if (!matchingFolder && currentUser) {
@@ -1526,7 +1689,6 @@
 
       let html = '';
 
-      // 1. Ordner mit ihren untergeordneten Notizen rendern
       folders.forEach(folder => {
         const folderNotes = notes.filter(n => n.folderId === folder.id);
         const filteredNotes = query
@@ -1588,7 +1750,6 @@
         `;
       });
 
-      // 2. Lose Notizen ohne Ordner auf oberster Ebene rendern
       const looseNotes = notes.filter(n => !n.folderId || !folders.some(f => f.id === n.folderId));
       const filteredLoose = query
         ? looseNotes.filter(n => (n.title || '').toLowerCase().includes(query))
@@ -1619,9 +1780,6 @@
       container.innerHTML = html;
     }
 
-    // =================================================================
-    // VOLLBILD-NOTIZ ÖFFNEN & BEARBEITEN
-    // =================================================================
     function openNoteFull(noteId) {
       const note = notes.find(n => n.id === noteId);
       if (!note) return;
@@ -1633,13 +1791,11 @@
       document.getElementById('noteFullView').classList.remove('hidden');
       toggleSidebar(false);
 
-      // Ordner-Dropdown befüllen
       const folderSelect = document.getElementById('fullNoteFolderSelect');
       folderSelect.innerHTML = `<option value="">Ohne Ordner (Oberste Ebene)</option>` +
         folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
       folderSelect.value = note.folderId || '';
 
-      // Stimmungs-Dropdown befüllen
       const moodSelect = document.getElementById('fullNoteMoodSelect');
       moodSelect.innerHTML = `<option value="">Keine Stimmung</option>` +
         MOOD_OPTIONS.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
@@ -1711,7 +1867,6 @@
       await upsertNoteToSupabase(note);
     }
 
-    // Formatierungs-Hilfen im Vollbild-Editor
     function execEditorCmd(cmd) {
       document.getElementById('fullNoteEditor').focus();
       document.execCommand(cmd, false, null);
@@ -1755,9 +1910,6 @@
       handleFullNoteEdit();
     }
 
-    // =================================================================
-    // NEUE NOTIZ / TAGEBUCHEINTRAG / ORDNER & BEREICHE ANLEGEN
-    // =================================================================
     async function createNewNote(folderId = null, areaOverride = null) {
       const targetFolder = folderId ? folders.find(f => f.id === folderId) : null;
       const areaName = areaOverride || (targetFolder ? (targetFolder.area || inferAreaFromFolderName(targetFolder.name)) : 'Notizen & Planner');
@@ -1791,6 +1943,7 @@
       if (!activeNoteId) return;
       const noteIdToDelete = activeNoteId;
       notes = notes.filter(n => n.id !== noteIdToDelete);
+      saveLocalBackup();
       goHome();
       showToast('Notiz gelöscht');
 
@@ -1801,7 +1954,7 @@
           .delete()
           .eq('id', noteIdToDelete)
           .eq('user_id', currentUser.id);
-        setSyncStatus(error ? 'error' : 'synced');
+        setSyncStatus(error ? 'local' : 'synced');
       }
     }
 
@@ -1877,7 +2030,6 @@
       await upsertNoteToSupabase(newEntry);
     }
 
-    // Ordner-Modal Steuerung
     function openFolderModal() {
       const modal = document.getElementById('folderModal');
       const nameInput = document.getElementById('newFolderName');
@@ -1939,6 +2091,7 @@
         activeFolderContextId = null;
       }
 
+      saveLocalBackup();
       renderAll();
       showToast(`Ordner „${folder.name}“ entfernt`);
 
@@ -1955,11 +2108,10 @@
           .delete()
           .eq('id', folderId)
           .eq('user_id', currentUser.id);
-        setSyncStatus(error ? 'error' : 'synced');
+        setSyncStatus(error ? 'local' : 'synced');
       }
     }
 
-    // Bereiche auf Startseite hinzufügen / entfernen
     function openAreaModal() {
       const modal = document.getElementById('areaModal');
       if (!modal) return;
@@ -2035,10 +2187,10 @@
       customAreas = customAreas.filter(a => a.id !== areaId);
       saveCustomAreas();
       renderAreasGrid();
+      renderTodoList();
       showToast('Bereich entfernt');
     }
 
-    // Umbenennen-Modal
     function openRenameModal(type, id) {
       renameTarget = { type, id };
       const modal = document.getElementById('renameModal');
@@ -2169,11 +2321,9 @@
       renderQuickMoodButtons();
       renderQuickJournalFolderOptions();
       renderRecentNotes();
+      renderTodoList();
     }
 
-    // =================================================================
-    // PWA & APP-ICON GENERATOR (MACHT SOFTMINDNOOK INSTALLIERBAR)
-    // =================================================================
     let deferredInstallPrompt = null;
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -2206,14 +2356,12 @@
     }
 
     function setupPwaAssets() {
-      // Erzeugt ein hochauflösendes 512x512 App-Icon auf warmem Creme-Hintergrund aus deinem Logo
       const canvas = document.createElement('canvas');
       canvas.width = 512;
       canvas.height = 512;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // Abgerundeter Hintergrund in #FAF9F7
       ctx.fillStyle = '#FAF9F7';
       ctx.fillRect(0, 0, 512, 512);
 
@@ -2276,7 +2424,6 @@
       };
       img.src = url;
 
-      // Minimaler Service Worker für Browser-Installierbarkeit
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         const swCode = `self.addEventListener('fetch', () => {});`;
         const swBlob = new Blob([swCode], { type: 'application/javascript' });
@@ -2287,9 +2434,12 @@
     async function initApp() {
       setupPwaAssets();
       updateDateDisplays();
+      loadCustomAreas();
+      loadTodos();
       renderQuickMoodButtons();
       renderQuickJournalFolderOptions();
       renderAreasGrid();
+      renderTodoList();
 
       const { data } = await supabaseClient.auth.getSession();
       if (data && data.session && data.session.user) {
@@ -2371,7 +2521,6 @@
       }).join('');
     }
 
-    // App initialisieren
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
