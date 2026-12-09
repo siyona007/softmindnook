@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>softmindnook – kleine Auszeiten für den Kopf</title>
+
+  <!-- Google Fonts: Urbanist (500 Medium für Überschriften), Lora (für das markante Serif-Logo) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nook: {
+              bg: '#faf9f7',
+              card: '#ffffff',
+              warmgray: '#f3f2f0',
+              warmgrayHover: '#eae8e4',
+              lavender: '#eceaf4',
+              lavenderDeep: '#e2dfee',
+              peach: '#f9e4dc',
+              peachDeep: '#f5d5c8',
+              espresso: '#3c2a21',
+              espressoSoft: '#594338',
+              taupe: '#8c7d75',
+              taupeLight: '#a99c95',
+              border: '#edeae6'
+            }
+          },
+          fontFamily: {
+            heading: ['Urbanist', 'sans-serif'],
+            serifLogo: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          borderRadius: {
+            'nook': '20px',
+            'nook-sm': '14px'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf9f7;
+      color: #3c2a21;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-urbanist-500 {
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 500;
+    }
+
+    /* Sanfte Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #faf9f7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #dfd9d2;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c7beb5;
+    }
+
+    /* Sanfte Übergänge */
+    .nook-transition {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nook-card-hover:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#f9e4dc] selection:text-[#3c2a21]">
+
+  <!-- Hauptcontainer im Stil eines ruhigen, luftigen Papierbogens -->
+  <div class="relative max-w-6xl w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-12 flex-1">
+
+    <!-- Dekorative sanfte Lavendel-Form oben rechts (wie auf der Beispielrechnung) -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 right-4 sm:right-8 w-44 sm:w-64 h-20 sm:h-28 bg-[#eceaf4] rounded-bl-[36px] rounded-br-[22px] opacity-85 -z-10"></div>
+
+    <!-- HEADER & LOGO -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[#edeae6]">
+      <!-- Logo aus der Vorlage: Niedliches Notizbuch mit Wolke + softmindnook -->
+      <a href="#top" onclick="resetFilter()" class="flex items-center gap-3.5 group w-fit">
+        <div class="w-14 h-12 sm:w-16 sm:h-14 flex-shrink-0 nook-transition group-hover:scale-105">
+          <svg viewBox="0 0 96 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <!-- Sanfte lavendelfarbene Wolke im Hintergrund -->
+            <path d="M22 58C13.7157 58 7 51.2843 7 43C7 35.6119 12.3401 29.4712 19.3735 28.2279C21.8495 19.9971 29.4789 14 38.5 14C46.5934 14 53.5538 18.8178 56.6786 25.7511C58.8842 24.6327 61.3772 24 64 24C72.8366 24 80 31.1634 80 40C80 41.0539 79.8981 42.0842 79.7036 43.0816C84.4822 44.7495 88 49.2886 88 54.625C88 61.4595 82.4595 67 75.625 67H24C19.5817 67 16 63.4183 16 59" fill="#ebe8f5"/>
+            <!-- Lesezeichen-Tab rechts -->
+            <rect x="61" y="24" width="7" height="10" rx="3" fill="#f2b28c"/>
+            <rect x="61" y="37" width="7" height="9" rx="3" fill="#e5d9f2"/>
+            <!-- Notizbuch-Körper -->
+            <rect x="30" y="16" width="33" height="46" rx="7" fill="#f7c4a5"/>
+            <!-- Buchrücken links -->
+            <path d="M30 23C30 19.134 33.134 16 37 16H38V62H37C33.134 62 30 58.866 30 55V23Z" fill="#efb08c"/>
+            <!-- Kleine Spiral-/Bindungs-Details -->
+            <circle cx="34" cy="24" r="1.4" fill="#fffaf7"/>
+            <circle cx="34" cy="34" r="1.4" fill="#fffaf7"/>
+            <circle cx="34" cy="44" r="1.4" fill="#fffaf7"/>
+            <circle cx="34" cy="54" r="1.4" fill="#fffaf7"/>
+            <!-- Süßes minimalistisches Gesicht -->
+            <circle cx="46.5" cy="36" r="1.8" fill="#4a352b"/>
+            <circle cx="55.5" cy="36" r="1.8" fill="#4a352b"/>
+            <!-- Sanfte Bäckchen -->
+            <ellipse cx="44" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
+            <ellipse cx="58" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
+            <!-- Kleines Lächeln -->
+            <path d="M49.5 39.2C50.2 40.3 51.8 40.3 52.5 39.2" stroke="#4a352b" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Kleines Etikett unten -->
+            <rect x="44" y="47" width="14" height="5" rx="2.5" fill="#fff8f3" opacity="0.85"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serifLogo font-semibold text-2xl sm:text-[28px] tracking-tight text-[#3c2a21] leading-none">
+            softmindnook
+          </span>
+          <span class="block text-xs sm:text-[13px] text-[#8c7d75] mt-1 tracking-wide">
+            kleine Auszeiten für den Kopf
+          </span>
+        </div>
+      </a>
+
+      <!-- Aktions-Buttons rechts -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openFolderModal()" class="nook-transition px-4 py-2.5 rounded-[14px] bg-[#f3f2f0] hover:bg-[#e8e6e2] text-[#3c2a21] text-sm font-medium flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#8c7d75]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10.5v6m3-3H9m4.06-7.19l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
+          </svg>
+          <span>Neuer Ordner</span>
+        </button>
+
+        <button onclick="openNoteModal('Notizen & Planner')" class="nook-transition px-4 py-2.5 rounded-[14px] bg-[#f9e4dc] hover:bg-[#f4d5c9] text-[#3c2a21] text-sm font-medium flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#3c2a21]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+          </svg>
+          <span>+ Tagebuch / Notiz</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO-BEREICH & INFO-BADGES (wie Datum/Zeitraum/Zahlbar-Karten auf der Rechnung) -->
+    <section class="mt-8 sm:mt-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="text-xs uppercase tracking-widest text-[#8c7d75] mb-2">Willkommen zurück, Siyona</p>
+          <h1 class="font-urbanist-500 text-2xl sm:text-[32px] text-[#3c2a21] leading-snug">
+            Dein ruhiger Raum für Gedanken, Studium &amp; Alltag.
+          </h1>
+        </div>
+
+        <!-- 3 Info-Badges im Stil der Rechnungs-Metadaten -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 w-full lg:w-auto">
+          <div class="bg-[#f3f2f0] rounded-[16px] px-3.5 sm:px-5 py-3">
+            <span class="block text-[11px] text-[#8c7d75]">Heute</span>
+            <span id="todayDateDisplay" class="block text-xs sm:text-sm font-semibold text-[#3c2a21] mt-0.5">09.12.2026</span>
+          </div>
+          <div class="bg-[#eceaf4] rounded-[16px] px-3.5 sm:px-5 py-3">
+            <span class="block text-[11px] text-[#8c7d75]">Herzensbereich</span>
+            <span class="block text-xs sm:text-sm font-semibold text-[#3c2a21] mt-0.5">Tagebuch</span>
+          </div>
+          <div class="bg-[#f9e4dc] rounded-[16px] px-3.5 sm:px-5 py-3">
+            <span class="block text-[11px] text-[#8c7d75]">Gespeichert</span>
+            <span id="totalCountDisplay" class="block text-xs sm:text-sm font-semibold text-[#3c2a21] mt-0.5">0 Einträge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIE 4 HAUPTBEREICHE (Pastell-Karten im Stil des Referenzbildes) -->
+    <section class="mt-8 sm:mt-10" aria-label="Bereiche">
+      <div class="flex items-center justify-between mb-3.5">
+        <h2 class="font-urbanist-500 text-lg text-[#3c2a21]">Deine Bereiche</h2>
+        <button id="showAllAreasBtn" onclick="selectArea('Alle')" class="text-xs text-[#8c7d75] hover:text-[#3c2a21] underline underline-offset-4 hidden">
+          Alle Bereiche anzeigen
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <!-- 1. Notizen & Planner (Herzensstück für Tagebucheinträge) -->
+        <button onclick="selectArea('Notizen & Planner')" id="card-Notizen & Planner"
+          class="area-card nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#f9e4dc] border-2 border-transparent focus:outline-none">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/75 text-[#3c2a21]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/70 text-[#3c2a21]">Tagebuch</span>
+          </div>
+          <h3 class="font-urbanist-500 text-[18px] text-[#3c2a21] mt-4">Notizen &amp; Planner</h3>
+          <p class="text-xs text-[#594338] mt-1 leading-relaxed">
+            Tagebucheinträge, Gedanken, Wochenfokus &amp; kleine Reflexionen.
+          </p>
+          <div class="mt-4 pt-3 border-t border-[#3c2a21]/10 flex items-center justify-between text-xs text-[#594338]">
+            <span id="count-Notizen & Planner">0 Einträge</span>
+            <span>Öffnen →</span>
+          </div>
+        </button>
+
+        <!-- 2. Studium & Lernwelt -->
+        <button onclick="selectArea('Studium & Lernwelt')" id="card-Studium & Lernwelt"
+          class="area-card nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#eceaf4] border-2 border-transparent focus:outline-none">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/75 text-[#3c2a21]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/70 text-[#594338]">Fokus</span>
+          </div>
+          <h3 class="font-urbanist-500 text-[18px] text-[#3c2a21] mt-4">Studium &amp; Lernwelt</h3>
+          <p class="text-xs text-[#594338] mt-1 leading-relaxed">
+            Vorlesungsnotizen, Lernpläne, Zusammenfassungen &amp; Prüfungen.
+          </p>
+          <div class="mt-4 pt-3 border-t border-[#3c2a21]/10 flex items-center justify-between text-xs text-[#594338]">
+            <span id="count-Studium & Lernwelt">0 Einträge</span>
+            <span>Öffnen →</span>
+          </div>
+        </button>
+
+        <!-- 3. Finanzen & Orga -->
+        <button onclick="selectArea('Finanzen & Orga')" id="card-Finanzen & Orga"
+          class="area-card nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#f3f2f0] border-2 border-transparent focus:outline-none">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/85 text-[#3c2a21]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/80 text-[#594338]">Alltag</span>
+          </div>
+          <h3 class="font-urbanist-500 text-[18px] text-[#3c2a21] mt-4">Finanzen &amp; Orga</h3>
+          <p class="text-xs text-[#594338] mt-1 leading-relaxed">
+            Monatsübersicht, Rechnungen, Checklisten &amp; wichtige Termine.
+          </p>
+          <div class="mt-4 pt-3 border-t border-[#3c2a21]/10 flex items-center justify-between text-xs text-[#594338]">
+            <span id="count-Finanzen & Orga">0 Einträge</span>
+            <span>Öffnen →</span>
+          </div>
+        </button>
+
+        <!-- 4. Projekte & Kreatives -->
+        <button onclick="selectArea('Projekte & Kreatives')" id="card-Projekte & Kreatives"
+          class="area-card nook-transition nook-card-hover text-left rounded-[20px] p-5 bg-[#f7efe9] border-2 border-transparent focus:outline-none">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-white/80 text-[#3c2a21]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+            </span>
+            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/75 text-[#594338]">Ideen</span>
+          </div>
+          <h3 class="font-urbanist-500 text-[18px] text-[#3c2a21] mt-4">Projekte &amp; Kreatives</h3>
+          <p class="text-xs text-[#594338] mt-1 leading-relaxed">
+            Designideen, kleine Auszeiten, Moodboards &amp; Herzensprojekte.
+          </p>
+          <div class="mt-4 pt-3 border-t border-[#3c2a21]/10 flex items-center justify-between text-xs text-[#594338]">
+            <span id="count-Projekte & Kreatives">0 Einträge</span>
+            <span>Öffnen →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- HAUPT-ARBEITSFLÄCHE: SCHNELL-TAGEBUCH + ORDNER & NOTIZEN -->
+    <main class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LINKE SPALTE (5 Spalten): Herzstück Tagebuch-Schnelleintrag & Ordner-Übersicht -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- Gemütliche Tagebuch-Box (im Stil der "Kleiner Hinweis"-Box aus der Rechnung) -->
+        <div class="rounded-[22px] bg-[#f9e4dc]/75 p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#8c7d75] font-medium">Notizen &amp; Planner</span>
+              <h2 class="font-urbanist-500 text-xl text-[#3c2a21]">Kleiner Tagebuch-Moment</h2>
+            </div>
+            <span id="journalQuickDate" class="text-xs bg-white/80 text-[#3c2a21] px-3 py-1 rounded-full font-medium">Heute</span>
+          </div>
+
+          <p class="text-xs text-[#594338] mb-3.5">
+            Wie fühlt sich dein Kopf gerade an? Halte einen Gedanken oder deinen Tag fest.
+          </p>
+
+          <!-- Stimmungs-Auswahl -->
+          <div class="flex flex-wrap gap-1.5 mb-3" id="quickMoodGroup">
+            <button type="button" onclick="selectQuickMood('Ruhig &amp; fokussiert')" class="quick-mood-btn active-mood text-xs px-3 py-1.5 rounded-full bg-[#3c2a21] text-white nook-transition">Ruhig &amp; fokussiert</button>
+            <button type="button" onclick="selectQuickMood('Dankbar')" class="quick-mood-btn text-xs px-3 py-1.5 rounded-full bg-white/80 text-[#3c2a21] hover:bg-white nook-transition">Dankbar</button>
+            <button type="button" onclick="selectQuickMood('Kreativ')" class="quick-mood-btn text-xs px-3 py-1.5 rounded-full bg-white/80 text-[#3c2a21] hover:bg-white nook-transition">Kreativ</button>
+            <button type="button" onclick="selectQuickMood('Brauche Pause')" class="quick-mood-btn text-xs px-3 py-1.5 rounded-full bg-white/80 text-[#3c2a21] hover:bg-white nook-transition">Brauche Pause</button>
+          </div>
+
+          <input id="quickJournalTitle" type="text" placeholder="Überschrift für deinen Eintrag..."
+            class="w-full mb-2.5 px-3.5 py-2.5 rounded-[14px] bg-white/90 text-sm text-[#3c2a21] placeholder-[#a99c95] focus:outline-none focus:ring-2 focus:ring-[#3c2a21]/20" />
+
+          <textarea id="quickJournalBody" rows="4" placeholder="Schreib dir alles von der Seele..."
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 text-sm text-[#3c2a21] placeholder-[#a99c95] focus:outline-none focus:ring-2 focus:ring-[#3c2a21]/20 resize-none"></textarea>
+
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <select id="quickJournalFolder" class="text-xs bg-white/80 text-[#3c2a21] px-3 py-2 rounded-[12px] focus:outline-none">
+              <!-- Wird dynamisch mit Ordnern aus 'Notizen & Planner' befüllt -->
+            </select>
+            <button onclick="saveQuickJournal()" class="nook-transition px-4 py-2 rounded-[14px] bg-[#3c2a21] hover:bg-[#523b30] text-white text-xs sm:text-sm font-medium">
+              Eintrag speichern
+            </button>
+          </div>
+        </div>
+
+        <!-- Ordner-Verwaltung (im Stil der "Zahlungsinformationen"-Box in Lavendel) -->
+        <div class="rounded-[22px] bg-[#eceaf4]/80 p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3.5">
+            <div>
+              <h2 class="font-urbanist-500 text-xl text-[#3c2a21]">Deine Ordner</h2>
+              <p class="text-xs text-[#8c7d75]">Struktur für deine Bereiche</p>
+            </div>
+            <button onclick="openFolderModal()" class="nook-transition text-xs font-medium px-3 py-1.5 rounded-[12px] bg-white/85 hover:bg-white text-[#3c2a21]">
+              + Ordner
+            </button>
+          </div>
+
+          <div id="folderList" class="space-y-2">
+            <!-- Ordner werden per JS gerendert -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RECHTE SPALTE (7 Spalten): Notizen & Einträge Liste (im Stil der Rechnungs-Zeilen) -->
+      <div class="lg:col-span-7 rounded-[22px] bg-white border border-[#edeae6] p-5 sm:p-7">
+        <!-- Kopfleiste der Notizliste -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#edeae6]">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="activeViewTitle" class="font-urbanist-500 text-xl sm:text-2xl text-[#3c2a21]">Alle Notizen &amp; Einträge</h2>
+              <span id="activeFolderBadge" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-[#eceaf4] text-[#3c2a21]"></span>
+            </div>
+            <p id="activeViewSubtitle" class="text-xs text-[#8c7d75] mt-0.5">Klicke auf einen Eintrag zum Lesen oder Bearbeiten</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Suchfeld -->
+            <div class="relative flex-1 sm:w-48">
+              <input id="searchInput" type="text" oninput="renderAll()" placeholder="Suchen..."
+                class="w-full pl-8 pr-3 py-2 rounded-[13px] bg-[#f3f2f0] text-xs text-[#3c2a21] placeholder-[#8c7d75] focus:outline-none focus:ring-2 focus:ring-[#eceaf4]" />
+              <svg class="w-3.5 h-3.5 text-[#8c7d75] absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+
+            <button onclick="openNoteModal()" class="nook-transition px-3.5 py-2 rounded-[13px] bg-[#eceaf4] hover:bg-[#e1deed] text-[#3c2a21] text-xs font-medium whitespace-nowrap">
+              + Neue Notiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Spaltenköpfe wie in der Beispielrechnung -->
+        <div class="hidden sm:grid grid-cols-12 text-[11px] font-medium text-[#8c7d75] px-4 pt-4 pb-2">
+          <div class="col-span-6">Titel &amp; Vorschau</div>
+          <div class="col-span-3">Bereich / Ordner</div>
+          <div class="col-span-3 text-right">Datum</div>
+        </div>
+
+        <!-- Liste der Einträge (abgerundete hellgraue Zeilen wie in der Rechnung) -->
+        <div id="notesList" class="space-y-2.5 mt-2">
+          <!-- Wird per JS gerendert -->
+        </div>
+
+        <!-- Zusammenfassungs-Leiste unten (wie "Gesamt"-Zeile auf der Rechnung) -->
+        <div class="mt-6 pt-4 border-t border-[#edeae6] flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-[#8c7d75]">Alle Änderungen werden automatisch lokal gespeichert.</span>
+          <div class="px-4 py-2 rounded-[14px] bg-[#eceaf4] flex items-center gap-3">
+            <span class="text-xs font-medium text-[#594338]">Angezeigt</span>
+            <span id="visibleNotesCount" class="font-urbanist-500 text-base font-semibold text-[#3c2a21]">0 Einträge</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER (exakt im ruhigen Stil des Rechnungs-Footers + Impressum) -->
+    <footer class="mt-14 pt-8 border-t border-[#edeae6] text-center">
+      <p class="font-serifLogo font-semibold text-base text-[#3c2a21]">
+        Danke, dass du dabei bist.
+      </p>
+      <p class="text-xs text-[#8c7d75] mt-1">
+        Schön, dass es bei dir gemütlich wird.
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-[#8c7d75]">
+        <span>© 2026 softmindnook</span>
+        <span>•</span>
+        <button onclick="openImpressumModal()" class="underline underline-offset-4 hover:text-[#3c2a21] nook-transition">
+          Impressum &amp; Kontakt
+        </button>
+        <span>•</span>
+        <button onclick="resetDemoData()" class="hover:text-[#3c2a21] nook-transition" title="Setzt Beispiel-Ordner und Start-Notizen zurück">
+          Start-Vorlagen wiederherstellen
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: NOTIZ / TAGEBUCHEINTRAG ERSTELLEN & BEARBEITEN
+       ========================================================= -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3c2a21]/30 backdrop-blur-[2px] p-4">
+    <div class="bg-[#fcfbf9] border border-[#edeae6] rounded-[24px] max-w-xl w-full p-6 sm:p-7 shadow-sm">
+      <div class="flex items-center justify-between pb-3 border-b border-[#edeae6]">
+        <h3 id="noteModalTitle" class="font-urbanist-500 text-xl text-[#3c2a21]">Neuer Eintrag</h3>
+        <button onclick="closeNoteModal()" class="w-8 h-8 rounded-full bg-[#f3f2f0] hover:bg-[#e7e5e1] flex items-center justify-center text-[#3c2a21]">✕</button>
+      </div>
+
+      <form id="noteForm" onsubmit="handleNoteSubmit(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="editNoteId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#8c7d75] mb-1">Bereich</label>
+            <select id="noteAreaSelect" onchange="updateNoteModalFolders()" class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] focus:outline-none">
+              <option value="Notizen & Planner">Notizen &amp; Planner (Tagebuch)</option>
+              <option value="Studium & Lernwelt">Studium &amp; Lernwelt</option>
+              <option value="Finanzen & Orga">Finanzen &amp; Orga</option>
+              <option value="Projekte & Kreatives">Projekte &amp; Kreatives</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#8c7d75] mb-1">Ordner</label>
+            <select id="noteFolderSelect" class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] focus:outline-none">
+              <!-- Dynamisch -->
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#8c7d75] mb-1">Datum</label>
+            <input id="noteDateInput" type="date" class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-[#8c7d75] mb-1">Stimmung / Tag (optional)</label>
+            <input id="noteTagInput" type="text" placeholder="z. B. Ruhig, Klausurphase, Idee..."
+              class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] placeholder-[#a99c95] focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#8c7d75] mb-1">Überschrift</label>
+          <input id="noteTitleInput" type="text" required placeholder="Titel deiner Notiz oder deines Tagebucheintrags"
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] placeholder-[#a99c95] focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#8c7d75] mb-1">Inhalt</label>
+          <textarea id="noteContentInput" rows="6" required placeholder="Schreibe hier deine Gedanken, Lernnotizen oder Pläne auf..."
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] placeholder-[#a99c95] focus:outline-none resize-y"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <button type="button" id="deleteNoteBtn" onclick="deleteCurrentNote()" class="hidden px-4 py-2.5 rounded-[14px] bg-[#f9e4dc] hover:bg-[#f4cfc1] text-[#3c2a21] text-xs font-medium">
+            Eintrag löschen
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeNoteModal()" class="px-4 py-2.5 rounded-[14px] bg-[#f3f2f0] text-[#594338] text-xs sm:text-sm">
+              Abbrechen
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-[14px] bg-[#3c2a21] hover:bg-[#533b30] text-white text-xs sm:text-sm font-medium">
+              Speichern
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: NEUEN ORDNER ANLEGEN
+       ========================================================= -->
+  <div id="folderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3c2a21]/30 backdrop-blur-[2px] p-4">
+    <div class="bg-[#fcfbf9] border border-[#edeae6] rounded-[24px] max-w-md w-full p-6 shadow-sm">
+      <div class="flex items-center justify-between pb-3 border-b border-[#edeae6]">
+        <h3 class="font-urbanist-500 text-xl text-[#3c2a21]">Neuen Ordner anlegen</h3>
+        <button onclick="closeFolderModal()" class="w-8 h-8 rounded-full bg-[#f3f2f0] hover:bg-[#e7e5e1] flex items-center justify-center text-[#3c2a21]">✕</button>
+      </div>
+
+      <form onsubmit="handleFolderSubmit(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs text-[#8c7d75] mb-1">Ordnername</label>
+          <input id="newFolderName" type="text" required placeholder="z. B. Abendgedanken, Psychologie, Budget..."
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] placeholder-[#a99c95] focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#8c7d75] mb-1">Zugehöriger Bereich</label>
+          <select id="newFolderArea" class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#f3f2f0] text-sm text-[#3c2a21] focus:outline-none">
+            <option value="Notizen & Planner">Notizen &amp; Planner</option>
+            <option value="Studium & Lernwelt">Studium &amp; Lernwelt</option>
+            <option value="Finanzen & Orga">Finanzen &amp; Orga</option>
+            <option value="Projekte & Kreatives">Projekte &amp; Kreatives</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#8c7d75] mb-1.5">Ordnerfarbe (Pastell)</label>
+          <div class="flex gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="folderColor" value="#f9e4dc" checked class="sr-only peer" />
+              <span class="block w-8 h-8 rounded-full bg-[#f9e4dc] peer-checked:ring-2 peer-checked:ring-[#3c2a21]"></span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="folderColor" value="#eceaf4" class="sr-only peer" />
+              <span class="block w-8 h-8 rounded-full bg-[#eceaf4] peer-checked:ring-2 peer-checked:ring-[#3c2a21]"></span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="folderColor" value="#f3f2f0" class="sr-only peer" />
+              <span class="block w-8 h-8 rounded-full bg-[#f3f2f0] border border-[#ddd9d2] peer-checked:ring-2 peer-checked:ring-[#3c2a21]"></span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="folderColor" value="#e6efe9" class="sr-only peer" />
+              <span class="block w-8 h-8 rounded-full bg-[#e6efe9] peer-checked:ring-2 peer-checked:ring-[#3c2a21]"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeFolderModal()" class="px-4 py-2 rounded-[14px] bg-[#f3f2f0] text-[#594338] text-xs sm:text-sm">Abbrechen</button>
+          <button type="submit" class="px-5 py-2 rounded-[14px] bg-[#3c2a21] text-white text-xs sm:text-sm font-medium">Ordner erstellen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: IMPRESSUM (mit den exakten Daten von Siyona)
+       ========================================================= -->
+  <div id="impressumModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3c2a21]/30 backdrop-blur-[2px] p-4">
+    <div class="bg-[#fcfbf9] border border-[#edeae6] rounded-[24px] max-w-md w-full p-6 sm:p-7 shadow-sm">
+      <div class="flex items-center justify-between pb-3 border-b border-[#edeae6]">
+        <h3 class="font-urbanist-500 text-xl text-[#3c2a21]">Impressum</h3>
+        <button onclick="closeImpressumModal()" class="w-8 h-8 rounded-full bg-[#f3f2f0] hover:bg-[#e7e5e1] flex items-center justify-center text-[#3c2a21]">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-[#3c2a21]">
+        <div class="rounded-[16px] bg-[#f3f2f0] p-4 space-y-1">
+          <p class="text-xs text-[#8c7d75] mb-1">Angaben gemäß § 5 DDG</p>
+          <p class="font-semibold">Siyona Wongkongkaew</p>
+          <p>Ketziner Str. 100</p>
+          <p>14476 Potsdam</p>
+        </div>
+
+        <div class="rounded-[16px] bg-[#eceaf4] p-4 space-y-1">
+          <p class="text-xs text-[#8c7d75] mb-1">Kontakt</p>
+          <p>E-Mail: <a href="mailto:wongkongkaew.siyona@gmail.com" class="underline underline-offset-2 font-medium">wongkongkaew.siyona@gmail.com</a></p>
+        </div>
+
+        <p class="text-xs text-[#8c7d75] leading-relaxed">
+          Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Siyona Wongkongkaew, Ketziner Str. 100, 14476 Potsdam.
+        </p>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeImpressumModal()" class="px-5 py-2 rounded-[14px] bg-[#3c2a21] text-white text-xs sm:text-sm font-medium">
+          Schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kleiner Toast-Hinweis statt alert() -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-[14px] bg-[#3c2a21] text-white text-xs shadow-sm"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATENMODELL, LOCALSTORAGE & INTERAKTION
+       ========================================================= -->
+  <script>
+    const STORAGE_KEY_FOLDERS = 'softmindnook_folders_v1';
+    const STORAGE_KEY_NOTES = 'softmindnook_notes_v1';
+
+    let selectedArea = 'Alle';
+    let selectedFolderId = null;
+    let quickMood = 'Ruhig & fokussiert';
+
+    // Standard-Ordner für einen angenehmen Start
+    const defaultFolders = [
+      { id: 'f-diary', name: 'Mein Tagebuch', area: 'Notizen & Planner', color: '#f9e4dc' },
+      { id: 'f-planner', name: 'Wochen- & Tagesfokus', area: 'Notizen & Planner', color: '#f9e4dc' },
+      { id: 'f-uni', name: 'Vorlesungen & Skripte', area: 'Studium & Lernwelt', color: '#eceaf4' },
+      { id: 'f-orga', name: 'Finanzen & Übersicht', area: 'Finanzen & Orga', color: '#f3f2f0' },
+      { id: 'f-creative', name: 'Webseite & Ideen', area: 'Projekte & Kreatives', color: '#f7efe9' }
+    ];
+
+    // Geschmackvolle Start-Einträge
+    const defaultNotes = [
+      {
+        id: 'n-1',
+        area: 'Notizen & Planner',
+        folderId: 'f-diary',
+        date: '2026-12-09',
+        tag: 'Ruhig & fokussiert',
+        title: 'Ankommen in meinem neuen softmindnook',
+        content: 'Heute habe ich den Grundstein für meine eigene kleine Allrounder-Webseite gelegt. Es fühlt sich richtig gut an, einen ruhigen Ort im Netz zu haben, an dem Tagebuch, Studium und kleine Ideen ohne Hektik zusammenkommen.'
+      },
+      {
+        id: 'n-2',
+        area: 'Studium & Lernwelt',
+        folderId: 'f-uni',
+        date: '2026-12-08',
+        tag: 'Lernplan',
+        title: 'Lernstruktur für die kommenden Wochen',
+        content: '1. Zusammenfassungen in kleinen 45-Minuten-Blöcken schreiben.\n2. Wichtige Fragen direkt markieren.\n3. Abends 10 Minuten Pause ohne Bildschirm einplanen.'
+      },
+      {
+        id: 'n-3',
+        area: 'Finanzen & Orga',
+        folderId: 'f-orga',
+        date: '2026-12-07',
+        tag: 'Monatscheck',
+        title: 'Fixkosten & kleine Rücklagen Dezember',
+        content: 'Alle laufenden Beiträge geprüft. Kleines Budget für Bücher, Kaffee und Kreativmaterial eingeplant.'
+      },
+      {
+        id: 'n-4',
+        area: 'Projekte & Kreatives',
+        folderId: 'f-creative',
+        date: '2026-12-06',
+        tag: 'Design',
+        title: 'Nächste Ideen für softmindnook',
+        content: 'Als Nächstes könnten wir einen eigenen Habit-Tracker, eine Lern-Timer-Funktion (Pomodoro) oder eine Budget-Tabelle ergänzen.'
+      }
+    ];
+
+    let folders = [];
+    let notes = [];
+
+    function initApp() {
+      // Aktuelles Datum formatieren
+      const today = new Date();
+      const formatted = today.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      document.getElementById('todayDateDisplay').textContent = formatted;
+      document.getElementById('journalQuickDate').textContent = formatted;
+
+      // Daten laden oder mit Vorlagen starten
+      try {
+        const savedFolders = localStorage.getItem(STORAGE_KEY_FOLDERS);
+        const savedNotes = localStorage.getItem(STORAGE_KEY_NOTES);
+        folders = savedFolders ? JSON.parse(savedFolders) : [...defaultFolders];
+        notes = savedNotes ? JSON.parse(savedNotes) : [...defaultNotes];
+      } catch (e) {
+        folders = [...defaultFolders];
+        notes = [...defaultNotes];
+      }
+
+      saveData();
+      renderAll();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY_FOLDERS, JSON.stringify(folders));
+        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes));
+      } catch (e) {
+        console.warn('LocalStorage nicht verfügbar:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    // Bereich auswählen
+    function selectArea(area) {
+      selectedArea = area;
+      selectedFolderId = null;
+      renderAll();
+    }
+
+    // Ordner auswählen
+    function selectFolder(folderId) {
+      if (selectedFolderId === folderId) {
+        selectedFolderId = null;
+      } else {
+        selectedFolderId = folderId;
+        const folder = folders.find(f => f.id === folderId);
+        if (folder) selectedArea = folder.area;
+      }
+      renderAll();
+    }
+
+    function resetFilter() {
+      selectedArea = 'Alle';
+      selectedFolderId = null;
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    }
+
+    // Stimmung im Schnell-Tagebuch wählen
+    function selectQuickMood(mood) {
+      quickMood = mood;
+      document.querySelectorAll('.quick-mood-btn').forEach(btn => {
+        if (btn.textContent.trim() === mood) {
+          btn.classList.remove('bg-white/80', 'text-[#3c2a21]');
+          btn.classList.add('bg-[#3c2a21]', 'text-white');
+        } else {
+          btn.classList.remove('bg-[#3c2a21]', 'text-white');
+          btn.classList.add('bg-white/80', 'text-[#3c2a21]');
+        }
+      });
+    }
+
+    // Schnell-Tagebucheintrag speichern
+    function saveQuickJournal() {
+      const titleInput = document.getElementById('quickJournalTitle');
+      const bodyInput = document.getElementById('quickJournalBody');
+      const folderSelect = document.getElementById('quickJournalFolder');
+
+      const body = bodyInput.value.trim();
+      const title = titleInput.value.trim() || 'Tagebucheintrag vom ' + new Date().toLocaleDateString('de-DE');
+
+      if (!body) {
+        showToast('Schreib zuerst einen kleinen Gedanken auf.');
+        bodyInput.focus();
+        return;
+      }
+
+      const todayISO = new Date().toISOString().split('T')[0];
+      const newNote = {
+        id: 'n-' + Date.now(),
+        area: 'Notizen & Planner',
+        folderId: folderSelect.value || 'f-diary',
+        date: todayISO,
+        tag: quickMood,
+        title: title,
+        content: body
+      };
+
+      notes.unshift(newNote);
+      saveData();
+
+      titleInput.value = '';
+      bodyInput.value = '';
+      showToast('Tagebucheintrag gespeichert ✨');
+      renderAll();
+    }
+
+    // Alles rendern
+    function renderAll() {
+      renderCounts();
+      renderAreaHighlight();
+      renderFolders();
+      renderQuickJournalFolders();
+      renderNotes();
+    }
+
+    function renderCounts() {
+      const areas = ['Notizen & Planner', 'Studium & Lernwelt', 'Finanzen & Orga', 'Projekte & Kreatives'];
+      areas.forEach(area => {
+        const count = notes.filter(n => n.area === area).length;
+        const el = document.getElementById('count-' + area);
+        if (el) el.textContent = count === 1 ? '1 Eintrag' : `${count} Einträge`;
+      });
+
+      const totalEl = document.getElementById('totalCountDisplay');
+      if (totalEl) {
+        totalEl.textContent = notes.length === 1 ? '1 Eintrag' : `${notes.length} Einträge`;
+      }
+    }
+
+    function renderAreaHighlight() {
+      const showAllBtn = document.getElementById('showAllAreasBtn');
+      if (selectedArea !== 'Alle' || selectedFolderId) {
+        showAllBtn.classList.remove('hidden');
+      } else {
+        showAllBtn.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.area-card').forEach(card => {
+        const cardArea = card.id.replace('card-', '');
+        if (cardArea === selectedArea) {
+          card.classList.add('border-[#3c2a21]');
+          card.classList.remove('border-transparent');
+        } else {
+          card.classList.remove('border-[#3c2a21]');
+          card.classList.add('border-transparent');
+        }
+      });
+    }
+
+    function renderFolders() {
+      const listEl = document.getElementById('folderList');
+      const visibleFolders = selectedArea === 'Alle'
+        ? folders
+        : folders.filter(f => f.area === selectedArea);
+
+      if (visibleFolders.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-[#8c7d75] py-2">Noch keine Ordner in diesem Bereich.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleFolders.map(folder => {
+        const count = notes.filter(n => n.folderId === folder.id).length;
+        const isActive = selectedFolderId === folder.id;
+        return `
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[14px] nook-transition cursor-pointer ${isActive ? 'bg-[#3c2a21] text-white' : 'bg-white/85 hover:bg-white text-[#3c2a21]'}"
+               onclick="selectFolder('${folder.id}')">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-3 h-3 rounded-full flex-shrink-0 border border-black/10" style="background-color: ${folder.color};"></span>
+              <div class="truncate">
+                <p class="text-xs sm:text-sm font-medium truncate">${escapeHtml(folder.name)}</p>
+                <p class="text-[10px] ${isActive ? 'text-white/75' : 'text-[#8c7d75]'} truncate">${escapeHtml(folder.area)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="text-[11px] px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-[#f3f2f0] text-[#594338]'}">${count}</span>
+              <button onclick="event.stopPropagation(); deleteFolder('${folder.id}')" title="Ordner löschen"
+                class="text-xs opacity-60 hover:opacity-100 px-1">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQuickJournalFolders() {
+      const select = document.getElementById('quickJournalFolder');
+      const plannerFolders = folders.filter(f => f.area === 'Notizen & Planner');
+      const list = plannerFolders.length > 0 ? plannerFolders : folders;
+      select.innerHTML = list.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+    }
+
+    function renderNotes() {
+      const notesListEl = document.getElementById('notesList');
+      const titleEl = document.getElementById('activeViewTitle');
+      const badgeEl = document.getElementById('activeFolderBadge');
+      const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      // Überschrift anpassen
+      if (selectedFolderId) {
+        const folder = folders.find(f => f.id === selectedFolderId);
+        titleEl.textContent = folder ? folder.name : 'Ordner';
+        badgeEl.textContent = folder ? folder.area : '';
+        badgeEl.classList.remove('hidden');
+      } else if (selectedArea !== 'Alle') {
+        titleEl.textContent = selectedArea;
+        badgeEl.classList.add('hidden');
+      } else {
+        titleEl.textContent = 'Alle Notizen & Einträge';
+        badgeEl.classList.add('hidden');
+      }
+
+      // Filtern
+      let filtered = notes.filter(note => {
+        if (selectedFolderId && note.folderId !== selectedFolderId) return false;
+        if (!selectedFolderId && selectedArea !== 'Alle' && note.area !== selectedArea) return false;
+        if (searchQuery) {
+          const hay = `${note.title} ${note.content} ${note.tag || ''} ${note.area}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('visibleNotesCount').textContent =
+        filtered.length === 1 ? '1 Eintrag' : `${filtered.length} Einträge`;
+
+      if (filtered.length === 0) {
+        notesListEl.innerHTML = `
+          <div class="rounded-[18px] bg-[#f3f2f0] p-8 text-center">
+            <p class="font-urbanist-500 text-base text-[#3c2a21]">Hier ist es noch ganz still.</p>
+            <p class="text-xs text-[#8c7d75] mt-1">Lege oben einen neuen Eintrag an oder wähle einen anderen Bereich.</p>
+          </div>
+        `;
+        return;
+      }
+
+      notesListEl.innerHTML = filtered.map(note => {
+        const folder = folders.find(f => f.id === note.folderId);
+        const folderName = folder ? folder.name : 'Allgemein';
+        const formattedDate = formatDateGerman(note.date);
+
+        // Dezente Farbakzente je Bereich
+        let pillBg = 'bg-white';
+        if (note.area === 'Notizen & Planner') pillBg = 'bg-[#f9e4dc]';
+        else if (note.area === 'Studium & Lernwelt') pillBg = 'bg-[#eceaf4]';
+
+        return `
+          <article onclick="openEditNoteModal('${note.id}')"
+            class="nook-transition cursor-pointer rounded-[16px] bg-[#f3f2f0] hover:bg-[#eae8e4] px-4 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <div class="sm:col-span-6 min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-semibold text-[#3c2a21] truncate">${escapeHtml(note.title)}</h3>
+                ${note.tag ? `<span class="text-[10px] px-2 py-0.5 rounded-full ${pillBg} text-[#3c2a21] flex-shrink-0">${escapeHtml(note.tag)}</span>` : ''}
+              </div>
+              <p class="text-xs text-[#8c7d75] truncate mt-0.5">${escapeHtml(note.content)}</p>
+            </div>
+
+            <div class="sm:col-span-3 flex items-center gap-1.5 text-xs text-[#594338]">
+              <span class="truncate">${escapeHtml(folderName)}</span>
+            </div>
+
+            <div class="sm:col-span-3 sm:text-right text-xs font-medium text-[#3c2a21]">
+              ${formattedDate}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // MODAL LOGIK (NOTIZEN, ORDNER, IMPRESSUM)
+    // =========================================================
+    function openNoteModal(defaultArea) {
+      document.getElementById('noteModalTitle').textContent = 'Neuer Eintrag';
+      document.getElementById('editNoteId').value = '';
+      document.getElementById('deleteNoteBtn').classList.add('hidden');
+
+      const areaSelect = document.getElementById('noteAreaSelect');
+      areaSelect.value = defaultArea || (selectedArea !== 'Alle' ? selectedArea : 'Notizen & Planner');
+      updateNoteModalFolders(selectedFolderId);
+
+      document.getElementById('noteDateInput').value = new Date().toISOString().split('T')[0];
+      document.getElementById('noteTagInput').value = '';
+      document.getElementById('noteTitleInput').value = '';
+      document.getElementById('noteContentInput').value = '';
+
+      const modal = document.getElementById('noteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openEditNoteModal(noteId) {
+      const note = notes.find(n => n.id === noteId);
+      if (!note) return;
+
+      document.getElementById('noteModalTitle').textContent = 'Eintrag ansehen & bearbeiten';
+      document.getElementById('editNoteId').value = note.id;
+      document.getElementById('deleteNoteBtn').classList.remove('hidden');
+
+      document.getElementById('noteAreaSelect').value = note.area;
+      updateNoteModalFolders(note.folderId);
+
+      document.getElementById('noteDateInput').value = note.date || '';
+      document.getElementById('noteTagInput').value = note.tag || '';
+      document.getElementById('noteTitleInput').value = note.title;
+      document.getElementById('noteContentInput').value = note.content;
+
+      const modal = document.getElementById('noteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNoteModal() {
+      const modal = document.getElementById('noteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateNoteModalFolders(preselectId) {
+      const area = document.getElementById('noteAreaSelect').value;
+      const folderSelect = document.getElementById('noteFolderSelect');
+      const matching = folders.filter(f => f.area === area);
+      const list = matching.length > 0 ? matching : folders;
+
+      folderSelect.innerHTML = list.map(f =>
+        `<option value="${f.id}" ${f.id === preselectId ? 'selected' : ''}>${escapeHtml(f.name)}</option>`
+      ).join('');
+    }
+
+    function handleNoteSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editNoteId').value;
+      const area = document.getElementById('noteAreaSelect').value;
+      const folderId = document.getElementById('noteFolderSelect').value;
+      const date = document.getElementById('noteDateInput').value || new Date().toISOString().split('T')[0];
+      const tag = document.getElementById('noteTagInput').value.trim();
+      const title = document.getElementById('noteTitleInput').value.trim();
+      const content = document.getElementById('noteContentInput').value.trim();
+
+      if (id) {
+        const idx = notes.findIndex(n => n.id === id);
+        if (idx !== -1) {
+          notes[idx] = { ...notes[idx], area, folderId, date, tag, title, content };
+          showToast('Änderungen gespeichert');
+        }
+      } else {
+        notes.unshift({
+          id: 'n-' + Date.now(),
+          area,
+          folderId,
+          date,
+          tag,
+          title,
+          content
+        });
+        showToast('Neuer Eintrag erstellt');
+      }
+
+      saveData();
+      closeNoteModal();
+      renderAll();
+    }
+
+    function deleteCurrentNote() {
+      const id = document.getElementById('editNoteId').value;
+      if (!id) return;
+      notes = notes.filter(n => n.id !== id);
+      saveData();
+      closeNoteModal();
+      showToast('Eintrag gelöscht');
+      renderAll();
+    }
+
+    // Ordner Modal
+    function openFolderModal() {
+      document.getElementById('newFolderName').value = '';
+      if (selectedArea !== 'Alle') {
+        document.getElementById('newFolderArea').value = selectedArea;
+      }
+      const modal = document.getElementById('folderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFolderModal() {
+      const modal = document.getElementById('folderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleFolderSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('newFolderName').value.trim();
+      const area = document.getElementById('newFolderArea').value;
+      const color = document.querySelector('input[name="folderColor"]:checked').value;
+
+      if (!name) return;
+
+      folders.push({
+        id: 'f-' + Date.now(),
+        name,
+        area,
+        color
+      });
+
+      saveData();
+      closeFolderModal();
+      showToast(`Ordner „${name}“ angelegt`);
+      renderAll();
+    }
+
+    function deleteFolder(folderId) {
+      if (folders.length <= 1) {
+        showToast('Mindestens ein Ordner sollte erhalten bleiben.');
+        return;
+      }
+      folders = folders.filter(f => f.id !== folderId);
+      if (selectedFolderId === folderId) selectedFolderId = null;
+      saveData();
+      showToast('Ordner entfernt');
+      renderAll();
+    }
+
+    // Impressum Modal
+    function openImpressumModal() {
+      const modal = document.getElementById('impressumModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImpressumModal() {
+      const modal = document.getElementById('impressumModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetDemoData() {
+      folders = [...defaultFolders];
+      notes = [...defaultNotes];
+      selectedArea = 'Alle';
+      selectedFolderId = null;
+      saveData();
+      renderAll();
+      showToast('Start-Vorlagen wiederhergestellt');
+    }
+
+    // Hilfsfunktionen
+    function formatDateGerman(isoStr) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>d
