@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF9F7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="softmindnook" />
   <title>softmindnook – kleine Auszeiten für den Kopf</title>
+
+  <!-- Dynamisches App-Icon & Web-App-Manifest werden beim Laden automatisch aus deinem Logo erzeugt -->
+  <link id="dynamicFavicon" rel="icon" type="image/png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" />
+  <link id="dynamicManifest" rel="manifest" />
 
   <!-- Google Fonts: Urbanist (500 Medium für Überschriften), Lora (für das markante Serif-Logo) & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,23 +76,32 @@
     <div class="my-auto max-w-md w-full mx-auto relative z-10">
       <!-- Logo & Claim -->
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-16 h-14 mb-2">
-          <svg viewBox="0 0 96 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-            <path d="M22 58C13.7157 58 7 51.2843 7 43C7 35.6119 12.3401 29.4712 19.3735 28.2279C21.8495 19.9971 29.4789 14 38.5 14C46.5934 14 53.5538 18.8178 56.6786 25.7511C58.8842 24.6327 61.3772 24 64 24C72.8366 24 80 31.1634 80 40C80 41.0539 79.8981 42.0842 79.7036 43.0816C84.4822 44.7495 88 49.2886 88 54.625C88 61.4595 82.4595 67 75.625 67H24C19.5817 67 16 63.4183 16 59" fill="#EAE6F3"/>
-            <rect x="61" y="24" width="7" height="10" rx="3" fill="#f2b28c"/>
-            <rect x="61" y="37" width="7" height="9" rx="3" fill="#e5d9f2"/>
-            <rect x="30" y="16" width="33" height="46" rx="7" fill="#f7c4a5"/>
-            <path d="M30 23C30 19.134 33.134 16 37 16H38V62H37C33.134 62 30 58.866 30 55V23Z" fill="#efb08c"/>
-            <circle cx="34" cy="24" r="1.4" fill="#fffaf7"/>
-            <circle cx="34" cy="34" r="1.4" fill="#fffaf7"/>
-            <circle cx="34" cy="44" r="1.4" fill="#fffaf7"/>
-            <circle cx="34" cy="54" r="1.4" fill="#fffaf7"/>
-            <circle cx="46.5" cy="36" r="1.8" fill="#4a352b"/>
-            <circle cx="55.5" cy="36" r="1.8" fill="#4a352b"/>
-            <ellipse cx="44" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
-            <ellipse cx="58" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
-            <path d="M49.5 39.2C50.2 40.3 51.8 40.3 52.5 39.2" stroke="#4a352b" stroke-width="1.5" stroke-linecap="round"/>
-            <rect x="44" y="47" width="14" height="5" rx="2.5" fill="#fff8f3" opacity="0.85"/>
+        <div class="w-20 h-16 mb-2">
+          <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <!-- Lavendelfarbene Wolke -->
+            <path d="M26 74C16.6112 74 9 66.3888 9 57C9 48.6275 15.0533 41.6667 23.0245 40.2576C25.8306 30.9293 34.4773 24.132 44.7 24.132C53.8726 24.132 61.7611 29.5922 65.3025 37.45C67.8022 36.1825 70.6276 35.465 73.6 35.465C83.6148 35.465 91.733 43.5832 91.733 53.598C91.733 54.7924 91.6175 55.96 91.3971 57.0904C96.8128 58.9807 100.8 64.125 100.8 70.1688C100.8 77.9145 94.5208 84.1938 86.775 84.1938H28.2667C23.2593 84.1938 19.2 80.1345 19.2 75.1271" fill="#E3DCEB"/>
+            <!-- Leicht geneigtes rosa Notizbuch -->
+            <g transform="rotate(-6.5 60 52)">
+              <!-- Buchkörper -->
+              <rect x="34" y="19" width="46" height="63" rx="10.5" fill="#ECC1B8"/>
+              <!-- Gelbes Gummiband rechts -->
+              <rect x="69" y="19" width="5.2" height="63" fill="#F2E4A8"/>
+              <!-- Buchrücken links -->
+              <rect x="34" y="19" width="12.5" height="63" rx="6.25" fill="#DFA79D"/>
+              <!-- Weiße Bindungs-Punkte -->
+              <circle cx="40.25" cy="30" r="2.7" fill="#FAF8F5"/>
+              <circle cx="40.25" cy="44.5" r="2.7" fill="#FAF8F5"/>
+              <circle cx="40.25" cy="59" r="2.7" fill="#FAF8F5"/>
+              <circle cx="40.25" cy="73.5" r="2.7" fill="#FAF8F5"/>
+              <!-- Niedliches Gesicht -->
+              <circle cx="53.5" cy="46.5" r="2.4" fill="#4D3B32"/>
+              <circle cx="64.5" cy="46.5" r="2.4" fill="#4D3B32"/>
+              <ellipse cx="50.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
+              <ellipse cx="67.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
+              <path d="M56.2 51.2C57.5 53.1 60.5 53.1 61.8 51.2" stroke="#4D3B32" stroke-width="2.1" stroke-linecap="round"/>
+              <!-- Gelbes Herzchen -->
+              <path d="M59 66.5C59 66.5 53.3 62.6 53.3 58.9C53.3 57.1 54.7 55.8 56.4 55.8C57.5 55.8 58.5 56.4 59 57.3C59.5 56.4 60.5 55.8 61.6 55.8C63.3 55.8 64.7 57.1 64.7 58.9C64.7 62.6 59 66.5 59 66.5Z" fill="#F2E4A8"/>
+            </g>
           </svg>
         </div>
         <h1 class="font-serifLogo font-semibold text-2xl sm:text-3xl text-[#3C2A21]">softmindnook</h1>
@@ -192,29 +210,32 @@
     <!-- 1. LOGO GANZ OBEN IN DER SEITENLEISTE (Klick führt zurück zur Startseite) -->
     <div class="px-5 pt-5 pb-4 border-b border-[#EAE6E1]">
       <button onclick="goHome()" class="flex items-center gap-3 text-left group w-full focus:outline-none" title="Zurück zur Startseite">
-        <div class="w-12 h-10 flex-shrink-0 nook-transition group-hover:scale-105">
-          <svg viewBox="0 0 96 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-            <!-- Sanfte lavendelfarbene Wolke im Hintergrund -->
-            <path d="M22 58C13.7157 58 7 51.2843 7 43C7 35.6119 12.3401 29.4712 19.3735 28.2279C21.8495 19.9971 29.4789 14 38.5 14C46.5934 14 53.5538 18.8178 56.6786 25.7511C58.8842 24.6327 61.3772 24 64 24C72.8366 24 80 31.1634 80 40C80 41.0539 79.8981 42.0842 79.7036 43.0816C84.4822 44.7495 88 49.2886 88 54.625C88 61.4595 82.4595 67 75.625 67H24C19.5817 67 16 63.4183 16 59" fill="#EAE6F3"/>
-            <!-- Lesezeichen-Tab rechts -->
-            <rect x="61" y="24" width="7" height="10" rx="3" fill="#f2b28c"/>
-            <rect x="61" y="37" width="7" height="9" rx="3" fill="#e5d9f2"/>
-            <!-- Notizbuch-Körper -->
-            <rect x="30" y="16" width="33" height="46" rx="7" fill="#f7c4a5"/>
-            <!-- Buchrücken links -->
-            <path d="M30 23C30 19.134 33.134 16 37 16H38V62H37C33.134 62 30 58.866 30 55V23Z" fill="#efb08c"/>
-            <!-- Spiral-/Bindungs-Details -->
-            <circle cx="34" cy="24" r="1.4" fill="#fffaf7"/>
-            <circle cx="34" cy="34" r="1.4" fill="#fffaf7"/>
-            <circle cx="34" cy="44" r="1.4" fill="#fffaf7"/>
-            <circle cx="34" cy="54" r="1.4" fill="#fffaf7"/>
-            <!-- Gesicht -->
-            <circle cx="46.5" cy="36" r="1.8" fill="#4a352b"/>
-            <circle cx="55.5" cy="36" r="1.8" fill="#4a352b"/>
-            <ellipse cx="44" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
-            <ellipse cx="58" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
-            <path d="M49.5 39.2C50.2 40.3 51.8 40.3 52.5 39.2" stroke="#4a352b" stroke-width="1.5" stroke-linecap="round"/>
-            <rect x="44" y="47" width="14" height="5" rx="2.5" fill="#fff8f3" opacity="0.85"/>
+        <div class="w-13 h-11 flex-shrink-0 nook-transition group-hover:scale-105">
+          <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-12 h-10">
+            <!-- Lavendelfarbene Wolke -->
+            <path d="M26 74C16.6112 74 9 66.3888 9 57C9 48.6275 15.0533 41.6667 23.0245 40.2576C25.8306 30.9293 34.4773 24.132 44.7 24.132C53.8726 24.132 61.7611 29.5922 65.3025 37.45C67.8022 36.1825 70.6276 35.465 73.6 35.465C83.6148 35.465 91.733 43.5832 91.733 53.598C91.733 54.7924 91.6175 55.96 91.3971 57.0904C96.8128 58.9807 100.8 64.125 100.8 70.1688C100.8 77.9145 94.5208 84.1938 86.775 84.1938H28.2667C23.2593 84.1938 19.2 80.1345 19.2 75.1271" fill="#E3DCEB"/>
+            <!-- Leicht geneigtes rosa Notizbuch -->
+            <g transform="rotate(-6.5 60 52)">
+              <!-- Buchkörper -->
+              <rect x="34" y="19" width="46" height="63" rx="10.5" fill="#ECC1B8"/>
+              <!-- Gelbes Gummiband rechts -->
+              <rect x="69" y="19" width="5.2" height="63" fill="#F2E4A8"/>
+              <!-- Buchrücken links -->
+              <rect x="34" y="19" width="12.5" height="63" rx="6.25" fill="#DFA79D"/>
+              <!-- Weiße Bindungs-Punkte -->
+              <circle cx="40.25" cy="30" r="2.7" fill="#FAF8F5"/>
+              <circle cx="40.25" cy="44.5" r="2.7" fill="#FAF8F5"/>
+              <circle cx="40.25" cy="59" r="2.7" fill="#FAF8F5"/>
+              <circle cx="40.25" cy="73.5" r="2.7" fill="#FAF8F5"/>
+              <!-- Niedliches Gesicht -->
+              <circle cx="53.5" cy="46.5" r="2.4" fill="#4D3B32"/>
+              <circle cx="64.5" cy="46.5" r="2.4" fill="#4D3B32"/>
+              <ellipse cx="50.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
+              <ellipse cx="67.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
+              <path d="M56.2 51.2C57.5 53.1 60.5 53.1 61.8 51.2" stroke="#4D3B32" stroke-width="2.1" stroke-linecap="round"/>
+              <!-- Gelbes Herzchen -->
+              <path d="M59 66.5C59 66.5 53.3 62.6 53.3 58.9C53.3 57.1 54.7 55.8 56.4 55.8C57.5 55.8 58.5 56.4 59 57.3C59.5 56.4 60.5 55.8 61.6 55.8C63.3 55.8 64.7 57.1 64.7 58.9C64.7 62.6 59 66.5 59 66.5Z" fill="#F2E4A8"/>
+            </g>
           </svg>
         </div>
         <div class="min-w-0">
@@ -290,6 +311,18 @@
           <span>Mein Konto</span>
         </div>
         <span class="text-[11px] text-[#8C7D75]">Verwalten →</span>
+      </button>
+
+      <!-- Als App installieren Button -->
+      <button type="button" id="installAppSidebarBtn" onclick="triggerInstallApp()"
+        class="nook-transition w-full flex items-center justify-between px-3 py-2 rounded-[13px] bg-[#EAE6F3]/75 hover:bg-[#EAE6F3] border border-[#EAE6E1] text-left">
+        <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
+          <svg class="w-4 h-4 text-[#594338]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Als App installieren</span>
+        </div>
+        <span class="text-[11px] text-[#8C7D75]">PWA</span>
       </button>
 
       <!-- Eingeloggter Account & Ausloggen -->
@@ -754,25 +787,28 @@
   </div>
 
   <!-- =================================================================
-       MODAL: ORDNER ODER NOTIZ UMBENENNEN
+       MODAL: ALS APP INSTALLIEREN (ANLEITUNG FÜR SAFARI, CHROME & DESKTOP)
        ================================================================= -->
-  <div id="renameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/30 backdrop-blur-[2px] p-4">
+  <div id="installGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/30 backdrop-blur-[2px] p-4">
     <div class="bg-[#FCFBF9] border border-[#EAE6E1] rounded-[24px] max-w-md w-full p-6 shadow-sm">
       <div class="flex items-center justify-between pb-3 border-b border-[#EAE6E1]">
-        <h3 id="renameModalTitle" class="font-urbanist-500 text-xl text-[#3C2A21]">Umbenennen</h3>
-        <button onclick="closeRenameModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E1] flex items-center justify-center text-[#3C2A21]">✕</button>
+        <h3 class="font-urbanist-500 text-xl text-[#3C2A21]">softmindnook als App</h3>
+        <button onclick="closeInstallGuideModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E1] flex items-center justify-center text-[#3C2A21]">✕</button>
       </div>
-      <form onsubmit="handleRenameSubmit(event)" class="mt-4 space-y-4">
-        <div>
-          <label for="renameInput" class="block text-xs text-[#8C7D75] mb-1">Neuer Name</label>
-          <input id="renameInput" type="text" required
-            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
+      <div class="mt-4 space-y-3 text-xs text-[#594338] leading-relaxed">
+        <p>Du kannst <strong>softmindnook</strong> mit deinem eigenen Logo direkt auf deinen Startbildschirm oder Desktop herunterladen – ganz ohne App Store:</p>
+        <div class="rounded-[15px] bg-[#FDEAE3]/75 p-3.5 space-y-1">
+          <p class="font-medium text-[#3C2A21]">iPhone / iPad (Safari)</p>
+          <p>Tippe unten in Safari auf das <strong>Teilen-Symbol</strong> (Viereck mit Pfeil nach oben) und wähle <strong>„Zum Home-Bildschirm“</strong>.</p>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeRenameModal()" class="px-4 py-2 rounded-[13px] bg-[#F3F2F0] text-xs font-medium text-[#3C2A21]">Abbrechen</button>
-          <button type="submit" class="px-5 py-2 rounded-[13px] bg-[#3C2A21] text-white text-xs font-medium">Speichern</button>
+        <div class="rounded-[15px] bg-[#EAE6F3]/80 p-3.5 space-y-1">
+          <p class="font-medium text-[#3C2A21]">Android / PC / Mac (Chrome &amp; Edge)</p>
+          <p>Tippe oben rechts im Browser auf das <strong>Installieren-Symbol</strong> in der Adressleiste oder auf die drei Punkte → <strong>„App installieren“</strong>.</p>
         </div>
-      </form>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button type="button" onclick="closeInstallGuideModal()" class="px-5 py-2 rounded-[13px] bg-[#3C2A21] text-white text-xs font-medium">Verstanden</button>
+      </div>
     </div>
   </div>
 
@@ -1855,7 +1891,121 @@
       updateAreaCounts();
     }
 
+    // =================================================================
+    // PWA & APP-ICON GENERATOR (MACHT SOFTMINDNOOK INSTALLIERBAR)
+    // =================================================================
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function triggerInstallApp() {
+      toggleSidebar(false);
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(() => {
+          deferredInstallPrompt = null;
+        });
+      } else {
+        const modal = document.getElementById('installGuideModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+    }
+
+    function closeInstallGuideModal() {
+      const modal = document.getElementById('installGuideModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function setupPwaAssets() {
+      // Erzeugt ein hochauflösendes 512x512 App-Icon auf warmem Creme-Hintergrund aus deinem Logo
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Abgerundeter Hintergrund in #FAF9F7
+      ctx.fillStyle = '#FAF9F7';
+      ctx.fillRect(0, 0, 512, 512);
+
+      const svgMarkup = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="420" height="336" viewBox="0 0 120 96">
+          <path d="M26 74C16.6112 74 9 66.3888 9 57C9 48.6275 15.0533 41.6667 23.0245 40.2576C25.8306 30.9293 34.4773 24.132 44.7 24.132C53.8726 24.132 61.7611 29.5922 65.3025 37.45C67.8022 36.1825 70.6276 35.465 73.6 35.465C83.6148 35.465 91.733 43.5832 91.733 53.598C91.733 54.7924 91.6175 55.96 91.3971 57.0904C96.8128 58.9807 100.8 64.125 100.8 70.1688C100.8 77.9145 94.5208 84.1938 86.775 84.1938H28.2667C23.2593 84.1938 19.2 80.1345 19.2 75.1271" fill="#E3DCEB"/>
+          <g transform="rotate(-6.5 60 52)">
+            <rect x="34" y="19" width="46" height="63" rx="10.5" fill="#ECC1B8"/>
+            <rect x="69" y="19" width="5.2" height="63" fill="#F2E4A8"/>
+            <rect x="34" y="19" width="12.5" height="63" rx="6.25" fill="#DFA79D"/>
+            <circle cx="40.25" cy="30" r="2.7" fill="#FAF8F5"/>
+            <circle cx="40.25" cy="44.5" r="2.7" fill="#FAF8F5"/>
+            <circle cx="40.25" cy="59" r="2.7" fill="#FAF8F5"/>
+            <circle cx="40.25" cy="73.5" r="2.7" fill="#FAF8F5"/>
+            <circle cx="53.5" cy="46.5" r="2.4" fill="#4D3B32"/>
+            <circle cx="64.5" cy="46.5" r="2.4" fill="#4D3B32"/>
+            <ellipse cx="50.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
+            <ellipse cx="67.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
+            <path d="M56.2 51.2C57.5 53.1 60.5 53.1 61.8 51.2" stroke="#4D3B32" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M59 66.5C59 66.5 53.3 62.6 53.3 58.9C53.3 57.1 54.7 55.8 56.4 55.8C57.5 55.8 58.5 56.4 59 57.3C59.5 56.4 60.5 55.8 61.6 55.8C63.3 55.8 64.7 57.1 64.7 58.9C64.7 62.6 59 66.5 59 66.5Z" fill="#F2E4A8"/>
+          </g>
+        </svg>
+      `;
+
+      const img = new Image();
+      const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = () => {
+        ctx.drawImage(img, 46, 88, 420, 336);
+        URL.revokeObjectURL(url);
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const faviconEl = document.getElementById('dynamicFavicon');
+        const appleEl = document.getElementById('dynamicAppleIcon');
+        if (faviconEl) faviconEl.href = pngDataUrl;
+        if (appleEl) appleEl.href = pngDataUrl;
+
+        const manifest = {
+          name: 'softmindnook – kleine Auszeiten für den Kopf',
+          short_name: 'softmindnook',
+          description: 'Dein ruhiger Raum für Gedanken, Studium & Alltag.',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#FAF9F7',
+          theme_color: '#FAF9F7',
+          icons: [
+            {
+              src: pngDataUrl,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('dynamicManifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+      };
+      img.src = url;
+
+      // Minimaler Service Worker für Browser-Installierbarkeit
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        const swCode = `self.addEventListener('fetch', () => {});`;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    }
+
     async function initApp() {
+      setupPwaAssets();
       updateDateDisplays();
       renderQuickMoodButtons();
 
