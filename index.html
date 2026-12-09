@@ -123,6 +123,12 @@
 
         <!-- Auth Formular -->
         <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="signupNameField" class="hidden">
+            <label for="authDisplayName" class="block text-xs text-[#8C7D75] mb-1.5">Dein Vorname / Name</label>
+            <input id="authDisplayName" type="text" autocomplete="name" placeholder="Wie möchtest du begrüßt werden?"
+              class="w-full px-4 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/15" />
+          </div>
+
           <div>
             <label for="authEmail" class="block text-xs text-[#8C7D75] mb-1.5">E-Mail-Adresse</label>
             <input id="authEmail" type="email" required autocomplete="email" placeholder="deine@email.de"
@@ -137,8 +143,23 @@
                 Passwort vergessen?
               </button>
             </div>
-            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Mindestens 6 Zeichen"
-              class="w-full px-4 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/15" />
+            <div class="relative">
+              <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Mindestens 6 Zeichen"
+                class="w-full pl-4 pr-11 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/15" />
+              <button type="button" onclick="togglePasswordVisibility()" id="togglePasswordBtn" aria-label="Passwort anzeigen oder verbergen"
+                title="Passwort anzeigen / verbergen"
+                class="nook-transition absolute right-3 top-1/2 -translate-y-1/2 text-[#8C7D75] hover:text-[#3C2A21] p-1 rounded-lg focus:outline-none">
+                <!-- Auge offen -->
+                <svg id="eyeIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <!-- Auge durchgestrichen -->
+                <svg id="eyeIconClosed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <button type="submit" id="authSubmitBtn"
@@ -234,19 +255,17 @@
     </div>
 
     <!-- 3. DATEIEXPLORER-SUCHE -->
-    <div class="px-4 pt-3 pb-1">
-      <div class="relative">
-        <input id="sidebarSearch" type="text" oninput="renderSidebarTree()" placeholder="Ordner & Notizen filtern..."
-          class="w-full px-3.5 py-2 rounded-[12px] bg-white border border-[#EAE6E1] text-xs text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/10" />
-      </div>
+    <div class="px-4 py-2.5 border-b border-[#EAE6E1]">
+      <input id="sidebarSearch" type="text" oninput="renderSidebarTree()" placeholder="Ordner &amp; Notizen durchsuchen..."
+        class="w-full px-3 py-1.5 rounded-[11px] bg-white text-xs text-[#3C2A21] placeholder-[#A99C95] border border-[#EAE6E1] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/10" />
     </div>
 
-    <!-- 4. ORDNER- & NOTIZEN-BAUM (SCROLLBAR) -->
-    <nav id="sidebarTreeContainer" class="flex-1 overflow-y-auto px-3 py-2 space-y-1 text-xs" aria-label="Ordnerstruktur">
-      <!-- Wird dynamisch durch renderSidebarTree() befüllt -->
-    </nav>
+    <!-- 4. BAUMSTRUKTUR DER ORDNER & NOTIZEN -->
+    <div id="sidebarTreeContainer" class="flex-1 overflow-y-auto px-3 py-3 space-y-1 text-xs">
+      <!-- Wird dynamisch per JavaScript gerendert -->
+    </div>
 
-    <!-- 5. UNTERE LEISTE IM DATEIEXPLORER (Dateiexplorer, User-E-Mail & Abmelden) -->
+    <!-- 5. UNTERE LEISTE IM DATEIEXPLORER (Dateiexplorer, Mein Konto & Ausloggen) -->
     <div class="px-4 py-3 border-t border-[#EAE6E1] bg-[#EFECE8]/70 space-y-2">
       <div class="flex items-center justify-between px-3 py-2 rounded-[13px] bg-white/90 border border-[#EAE6E1]">
         <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
@@ -258,15 +277,27 @@
         <span id="sidebarStats" class="text-[11px] text-[#8C7D75]">0 Notizen</span>
       </div>
 
-      <!-- Eingeloggter Account & Abmelden -->
+      <!-- Mein Konto Menüpunkt -->
+      <button type="button" onclick="openAccountModal()"
+        class="nook-transition w-full flex items-center justify-between px-3 py-2 rounded-[13px] bg-white/90 hover:bg-[#EAE6F3]/80 border border-[#EAE6E1] text-left">
+        <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
+          <svg class="w-4 h-4 text-[#594338]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          <span>Mein Konto</span>
+        </div>
+        <span class="text-[11px] text-[#8C7D75]">Verwalten →</span>
+      </button>
+
+      <!-- Eingeloggter Account & Ausloggen -->
       <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-[13px] bg-[#FDEAE3]/65 border border-[#EAE6E1]">
         <div class="min-w-0">
           <span class="block text-[10px] text-[#8C7D75]">Angemeldet als</span>
           <span id="userEmailDisplay" class="block text-[11px] font-medium text-[#3C2A21] truncate">...</span>
         </div>
-        <button onclick="handleSignOut()" title="Abmelden"
+        <button onclick="handleSignOut()" title="Ausloggen"
           class="nook-transition px-2.5 py-1.5 rounded-[10px] bg-white hover:bg-[#3C2A21] text-[#3C2A21] hover:text-white text-[11px] font-medium flex-shrink-0">
-          Abmelden
+          Ausloggen
         </button>
       </div>
     </div>
@@ -307,7 +338,7 @@
       <section>
         <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
           <div class="max-w-xl">
-            <p class="text-xs uppercase tracking-widest text-[#8C7D75] mb-2">Willkommen zurück, Siyona</p>
+            <p id="welcomeUserGreeting" class="text-xs uppercase tracking-widest text-[#8C7D75] mb-2">Willkommen zurück</p>
             <h1 class="font-urbanist-500 text-2xl sm:text-[32px] text-[#3C2A21] leading-snug">
               Dein ruhiger Raum für Gedanken, Studium &amp; Alltag.
             </h1>
@@ -621,6 +652,73 @@
   </div>
 
   <!-- =================================================================
+       MODAL: MEIN KONTO (NAME ÄNDERN & KONTO LÖSCHEN)
+       ================================================================= -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/30 backdrop-blur-[2px] p-4">
+    <div class="bg-[#FCFBF9] border border-[#EAE6E1] rounded-[24px] max-w-md w-full p-6 shadow-sm">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EAE6E1]">
+        <h3 class="font-urbanist-500 text-xl text-[#3C2A21]">Mein Konto</h3>
+        <button onclick="closeAccountModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E1] flex items-center justify-center text-[#3C2A21]">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-5">
+        <div class="rounded-[16px] bg-[#F3F2F0] p-4 text-xs text-[#594338] space-y-1">
+          <span class="block text-[11px] text-[#8C7D75]">E-Mail-Adresse</span>
+          <span id="accountModalEmail" class="block font-medium text-sm text-[#3C2A21]">...</span>
+        </div>
+
+        <form onsubmit="handleUpdateDisplayName(event)" class="space-y-3">
+          <div>
+            <label for="accountDisplayNameInput" class="block text-xs text-[#8C7D75] mb-1">Anzeigename (für deine Begrüßung)</label>
+            <input id="accountDisplayNameInput" type="text" required placeholder="Dein Name..."
+              class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
+          </div>
+          <button type="submit" class="nook-transition w-full py-2.5 rounded-[14px] bg-[#3C2A21] hover:bg-[#523B30] text-white text-xs sm:text-sm font-medium">
+            Namen speichern
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-[#EAE6E1]">
+          <p class="text-xs font-medium text-[#3C2A21] mb-1">Gefahrenbereich</p>
+          <p class="text-[11px] text-[#8C7D75] mb-3 leading-relaxed">
+            Wenn du dein Konto löschst, werden alle deine Ordner, Notizen und Tagebucheinträge unwiderruflich entfernt.
+          </p>
+          <button type="button" onclick="openDeleteAccountConfirm()"
+            class="nook-transition w-full py-2.5 rounded-[14px] bg-[#FDEAE3] hover:bg-[#f8d7cb] text-[#3C2A21] text-xs sm:text-sm font-medium">
+            Konto endgültig löschen
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: SICHERHEITSABFRAGE BEIM KONTO LÖSCHEN ("GANZ SICHER?")
+       ================================================================= -->
+  <div id="deleteAccountConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/40 backdrop-blur-[2px] p-4">
+    <div class="bg-[#FCFBF9] border border-[#EAE6E1] rounded-[24px] max-w-sm w-full p-6 text-center shadow-sm">
+      <div class="w-12 h-12 rounded-full bg-[#FDEAE3] text-[#3C2A21] mx-auto flex items-center justify-center font-urbanist-500 text-xl mb-3">
+        !
+      </div>
+      <h3 class="font-urbanist-500 text-2xl text-[#3C2A21]">Ganz sicher?</h3>
+      <p class="text-xs text-[#594338] mt-2 leading-relaxed">
+        Möchtest du dein Konto und alle gespeicherten Ordner sowie Tagebucheinträge wirklich unwiderruflich löschen?
+      </p>
+
+      <div class="mt-6 grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeDeleteAccountConfirm()"
+          class="nook-transition py-2.5 rounded-[14px] bg-[#F3F2F0] hover:bg-[#E7E5E1] text-[#3C2A21] text-xs sm:text-sm font-medium">
+          Nein
+        </button>
+        <button type="button" id="confirmDeleteAccountBtn" onclick="executeAccountDeletion()"
+          class="nook-transition py-2.5 rounded-[14px] bg-[#3C2A21] hover:bg-[#523B30] text-white text-xs sm:text-sm font-medium">
+          Ja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
        MODAL: NEUEN ORDNER ANLEGEN
        ================================================================= -->
   <div id="folderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/30 backdrop-blur-[2px] p-4">
@@ -629,16 +727,14 @@
         <h3 class="font-urbanist-500 text-xl text-[#3C2A21]">Neuen Ordner anlegen</h3>
         <button onclick="closeFolderModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E1] flex items-center justify-center text-[#3C2A21]">✕</button>
       </div>
-
       <form onsubmit="handleFolderSubmit(event)" class="mt-4 space-y-4">
         <div>
-          <label class="block text-xs text-[#8C7D75] mb-1">Ordnername</label>
-          <input id="newFolderName" type="text" required placeholder="z. B. Abendgedanken, Psychologie, Packliste..."
-            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] placeholder-[#A99C95] focus:outline-none" />
+          <label for="newFolderName" class="block text-xs text-[#8C7D75] mb-1">Ordnername</label>
+          <input id="newFolderName" type="text" required placeholder="z. B. Tagebuch 2026, Prüfungen..."
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
         </div>
-
         <div>
-          <label class="block text-xs text-[#8C7D75] mb-1">Themenbereich</label>
+          <label for="newFolderArea" class="block text-xs text-[#8C7D75] mb-1">Passender Bereich</label>
           <select id="newFolderArea" class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none">
             <option value="Notizen & Planner">Notizen &amp; Planner</option>
             <option value="Studium & Lernwelt">Studium &amp; Lernwelt</option>
@@ -646,30 +742,32 @@
             <option value="Projekte & Kreatives">Projekte &amp; Kreatives</option>
           </select>
         </div>
-
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeFolderModal()" class="px-4 py-2 rounded-[14px] bg-[#F3F2F0] text-[#594338] text-xs sm:text-sm">Abbrechen</button>
-          <button type="submit" class="px-5 py-2 rounded-[14px] bg-[#3C2A21] text-white text-xs sm:text-sm font-medium">Ordner erstellen</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeFolderModal()" class="px-4 py-2 rounded-[13px] bg-[#F3F2F0] text-xs font-medium text-[#3C2A21]">Abbrechen</button>
+          <button type="submit" class="px-5 py-2 rounded-[13px] bg-[#3C2A21] text-white text-xs font-medium">Erstellen</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- =================================================================
-       MODAL: ORDNER UMBENENNEN
+       MODAL: ORDNER ODER NOTIZ UMBENENNEN
        ================================================================= -->
   <div id="renameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3C2A21]/30 backdrop-blur-[2px] p-4">
-    <div class="bg-[#FCFBF9] border border-[#EAE6E1] rounded-[24px] max-w-sm w-full p-6 shadow-sm">
+    <div class="bg-[#FCFBF9] border border-[#EAE6E1] rounded-[24px] max-w-md w-full p-6 shadow-sm">
       <div class="flex items-center justify-between pb-3 border-b border-[#EAE6E1]">
-        <h3 id="renameModalTitle" class="font-urbanist-500 text-lg text-[#3C2A21]">Umbenennen</h3>
-        <button onclick="closeRenameModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] flex items-center justify-center text-[#3C2A21]">✕</button>
+        <h3 id="renameModalTitle" class="font-urbanist-500 text-xl text-[#3C2A21]">Umbenennen</h3>
+        <button onclick="closeRenameModal()" class="w-8 h-8 rounded-full bg-[#F3F2F0] hover:bg-[#E7E5E1] flex items-center justify-center text-[#3C2A21]">✕</button>
       </div>
       <form onsubmit="handleRenameSubmit(event)" class="mt-4 space-y-4">
-        <input id="renameInput" type="text" required
-          class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
-        <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeRenameModal()" class="px-4 py-2 rounded-[14px] bg-[#F3F2F0] text-xs text-[#594338]">Abbrechen</button>
-          <button type="submit" class="px-4 py-2 rounded-[14px] bg-[#3C2A21] text-white text-xs font-medium">Speichern</button>
+        <div>
+          <label for="renameInput" class="block text-xs text-[#8C7D75] mb-1">Neuer Name</label>
+          <input id="renameInput" type="text" required
+            class="w-full px-3.5 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRenameModal()" class="px-4 py-2 rounded-[13px] bg-[#F3F2F0] text-xs font-medium text-[#3C2A21]">Abbrechen</button>
+          <button type="submit" class="px-5 py-2 rounded-[13px] bg-[#3C2A21] text-white text-xs font-medium">Speichern</button>
         </div>
       </form>
     </div>
@@ -682,149 +780,133 @@
        JAVASCRIPT: SUPABASE AUTH, CLOUD-SYNC, FILE-EXPLORER & VOLLBILD-EDITOR
        ================================================================= -->
   <script>
-    // Supabase Konfiguration
+    // Supabase Konfiguration (mit dauerhafter Session im localStorage, bis explizit ausgeloggt wird)
     const SUPABASE_URL = 'https://adpsklfjlberxblyrhsk.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_yWL-CQrz_i_pCfYDjgGeNQ_Vh4gX2QB';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        storage: window.localStorage
+      }
+    });
 
+    // Globaler Anwendungszustand
     const MOOD_OPTIONS = [
       'Ruhig & geerdet',
-      'Glücklich & dankbar',
-      'Motiviert & fokussiert',
+      'Dankbar & warm',
+      'Motiviert & klar',
       'Kreativ & inspiriert',
-      'Gemütlich',
-      'Hoffnungsvoll',
+      'Glücklich & leicht',
       'Nachdenklich',
-      'Müde & erschöpft',
-      'Überfordert / Gestresst',
-      'Traurig / Sensibel'
+      'Müde & sanft',
+      'Überfordert',
+      'Traurig & weich',
+      'Aufgeregt'
     ];
 
-    let currentUser = null;
-    let authMode = 'login';           // 'login' | 'signup'
+    let authMode = 'login';
     let lastSignupEmail = '';
+    let currentUser = null;
     let folders = [];
     let notes = [];
-    let activeNoteId = null;          // null = Startseite, sonst ID der Vollbild-Notiz
-    let activeFolderContextId = null; // Zuletzt angeklickter Ordner für "+ Notiz"
+    let activeNoteId = null;
+    let activeFolderContextId = null;
     let selectedQuickMood = MOOD_OPTIONS[0];
-    let renameTarget = null;          // { type: 'folder' | 'note', id: string }
+    let renameTarget = null;
     let autoSaveDebounceTimer = null;
 
-    // =================================================================
-    // AUTHENTIFIZIERUNG (LOGIN, REGISTRIERUNG, E-MAIL-BESTÄTIGUNG)
-    // =================================================================
-    function switchAuthMode(mode) {
-      authMode = mode;
-      const loginBtn = document.getElementById('tabLoginBtn');
-      const signupBtn = document.getElementById('tabSignupBtn');
-      const submitBtn = document.getElementById('authSubmitBtn');
-      const forgotBtn = document.getElementById('forgotPasswordBtn');
-
-      hideAuthMessage();
-
-      if (mode === 'login') {
-        loginBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm';
-        signupBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium text-[#8C7D75] hover:text-[#3C2A21]';
-        submitBtn.textContent = 'Anmelden';
-        forgotBtn.classList.remove('hidden');
-      } else {
-        signupBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm';
-        loginBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium text-[#8C7D75] hover:text-[#3C2A21]';
-        submitBtn.textContent = 'Konto erstellen';
-        forgotBtn.classList.add('hidden');
-      }
-    }
-
-    function showAuthMessage(text, isError = true) {
+    function showAuthMessage(message, isError = true) {
       const box = document.getElementById('authMessageBox');
-      box.textContent = text;
-      box.className = `mb-4 rounded-[14px] px-4 py-3 text-xs leading-relaxed ${
-        isError ? 'bg-[#FDEAE3] text-[#3C2A21]' : 'bg-[#EAE6F3] text-[#3C2A21]'
-      }`;
+      if (!box) return;
+      box.textContent = message;
+      box.className = isError
+        ? 'mb-4 rounded-[14px] px-4 py-3 text-xs leading-relaxed bg-[#FDEAE3] text-[#3C2A21] border border-[#f5cbbd]'
+        : 'mb-4 rounded-[14px] px-4 py-3 text-xs leading-relaxed bg-[#EAE6F3] text-[#3C2A21] border border-[#d6cde8]';
       box.classList.remove('hidden');
     }
 
     function hideAuthMessage() {
-      document.getElementById('authMessageBox').classList.add('hidden');
+      const box = document.getElementById('authMessageBox');
+      if (box) box.classList.add('hidden');
     }
 
     function translateAuthError(error) {
-      if (!error || !error.message) return 'Ein unbekannter Fehler ist aufgetreten.';
-      const msg = error.message.toLowerCase();
-      if (msg.includes('email not confirmed')) {
-        return 'Deine E-Mail-Adresse wurde noch nicht bestätigt. Bitte prüfe dein Postfach.';
-      }
+      const msg = (error && error.message ? error.message : '').toLowerCase();
       if (msg.includes('invalid login credentials')) {
-        return 'E-Mail-Adresse oder Passwort stimmt nicht. Bitte prüfe deine Eingabe.';
+        return 'E-Mail oder Passwort stimmt nicht. Falls du noch kein Konto hast, wechsle oben auf „Konto erstellen“.';
+      }
+      if (msg.includes('email not confirmed')) {
+        return 'Deine E-Mail-Adresse wurde noch nicht bestätigt. Bitte klicke auf den Link in deinem Postfach.';
       }
       if (msg.includes('user already registered')) {
         return 'Für diese E-Mail-Adresse existiert bereits ein Konto. Bitte melde dich an.';
       }
-      if (msg.includes('password') && msg.includes('6')) {
+      if (msg.includes('password should be at least')) {
         return 'Das Passwort muss mindestens 6 Zeichen lang sein.';
       }
-      if (msg.includes('rate limit')) {
-        return 'Zu viele Versuche in kurzer Zeit. Bitte warte einen Moment.';
-      }
-      return error.message;
+      return error && error.message ? error.message : 'Ein unbekannter Fehler ist aufgetreten.';
     }
 
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
-      hideAuthMessage();
-
-      const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value;
-      const submitBtn = document.getElementById('authSubmitBtn');
-      const originalText = submitBtn.textContent;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = authMode === 'login' ? 'Wird angemeldet...' : 'Konto wird erstellt...';
-
-      try {
-        if (authMode === 'signup') {
-          lastSignupEmail = email;
-          const { data, error } = await supabaseClient.auth.signUp({
-            email,
-            password,
-            options: {
-              emailRedirectTo: window.location.origin + window.location.pathname
-            }
-          });
-
-          if (error) {
-            showAuthMessage(translateAuthError(error), true);
-          } else if (data && data.session) {
-            // Falls E-Mail-Bestätigung in Supabase deaktiviert wurde, direkt einloggen
-            await enterWorkspace(data.session.user);
-          } else {
-            // Bestätigungsbox anzeigen
-            document.getElementById('emailConfirmBox').classList.remove('hidden');
-            switchAuthMode('login');
-          }
-        } else {
-          lastSignupEmail = email;
-          const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email,
-            password
-          });
-
-          if (error) {
-            if (error.message && error.message.toLowerCase().includes('email not confirmed')) {
-              document.getElementById('emailConfirmBox').classList.remove('hidden');
-            }
-            showAuthMessage(translateAuthError(error), true);
-          } else if (data && data.user) {
-            await enterWorkspace(data.user);
-          }
-        }
-      } catch (err) {
-        showAuthMessage('Verbindungsfehler zu Supabase. Bitte prüfe deine Internetverbindung.', true);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
+    function setSyncStatus(state) {
+      const badge = document.getElementById('saveStatusBadge');
+      const totalEl = document.getElementById('totalCountDisplay');
+      if (state === 'saving') {
+        if (badge) badge.textContent = 'Speichert...';
+        if (totalEl) totalEl.textContent = 'Speichert...';
+      } else if (state === 'error') {
+        if (badge) badge.textContent = 'Sync-Fehler';
+        if (totalEl) totalEl.textContent = 'Offline / Fehler';
+      } else {
+        if (badge) badge.textContent = 'Gespeichert ✓';
+        if (totalEl) totalEl.textContent = 'Synchronisiert ✓';
       }
+    }
+
+    async function syncFromSupabase() {
+      if (!currentUser) return;
+      setSyncStatus('saving');
+
+      const [foldersRes, notesRes] = await Promise.all([
+        supabaseClient.from('folders').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: true }),
+        supabaseClient.from('notes').select('*').eq('user_id', currentUser.id).order('updated_at', { ascending: false })
+      ]);
+
+      if (foldersRes.error || notesRes.error) {
+        console.error(foldersRes.error || notesRes.error);
+        setSyncStatus('error');
+        return;
+      }
+
+      const dbFolders = foldersRes.data || [];
+      const dbNotes = notesRes.data || [];
+
+      if (dbFolders.length === 0 && dbNotes.length === 0) {
+        await seedStarterDataForNewUser();
+        return;
+      }
+
+      const openStateMap = new Map(folders.map(f => [f.id, f.isOpen]));
+      folders = dbFolders.map(f => ({
+        id: f.id,
+        name: f.name,
+        area: inferAreaFromFolderName(f.name),
+        isOpen: openStateMap.has(f.id) ? openStateMap.get(f.id) : true
+      }));
+
+      notes = dbNotes.map(n => ({
+        id: n.id,
+        folderId: n.folder_id || null,
+        area: n.category || 'Notizen & Planner',
+        title: n.title || '',
+        content: n.content || '',
+        mood: n.mood || '',
+        updatedAt: n.updated_at || new Date().toISOString()
+      }));
+
+      setSyncStatus('synced');
+      renderAll();
     }
 
     async function resendConfirmationEmail() {
@@ -872,113 +954,231 @@
     }
 
     // =================================================================
-    // WORKSPACE START & SUPABASE DATENBANK-SYNCHRONISATION
+    // AUTHENTIFIZIERUNG (LOGIN, REGISTRIERUNG, E-MAIL-BESTÄTIGUNG)
     // =================================================================
-    async function initApp() {
-      updateDateDisplays();
-      renderQuickMoodButtons();
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const signupBtn = document.getElementById('tabSignupBtn');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const forgotBtn = document.getElementById('forgotPasswordBtn');
+      const nameField = document.getElementById('signupNameField');
+      const nameInput = document.getElementById('authDisplayName');
+      const passwordInput = document.getElementById('authPassword');
 
-      // Bestehende Session prüfen
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session && session.user) {
-        await enterWorkspace(session.user);
+      hideAuthMessage();
+
+      if (mode === 'login') {
+        loginBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm';
+        signupBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium text-[#8C7D75] hover:text-[#3C2A21]';
+        submitBtn.textContent = 'Anmelden';
+        forgotBtn.classList.remove('hidden');
+        nameField.classList.add('hidden');
+        nameInput.required = false;
+        passwordInput.setAttribute('autocomplete', 'current-password');
+      } else {
+        signupBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm';
+        loginBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium text-[#8C7D75] hover:text-[#3C2A21]';
+        submitBtn.textContent = 'Konto erstellen';
+        forgotBtn.classList.add('hidden');
+        nameField.classList.remove('hidden');
+        nameInput.required = true;
+        passwordInput.setAttribute('autocomplete', 'new-password');
       }
-
-      // Auf Änderungen des Auth-Status hören (z. B. nach Klick auf Bestätigungslink)
-      supabaseClient.auth.onAuthStateChange(async (event, session) => {
-        if (event === 'SIGNED_IN' && session && session.user) {
-          if (!currentUser || currentUser.id !== session.user.id) {
-            await enterWorkspace(session.user);
-          }
-        } else if (event === 'SIGNED_OUT') {
-          currentUser = null;
-          document.getElementById('mainAppWrapper').classList.add('hidden');
-          document.getElementById('authScreen').classList.remove('hidden');
-        }
-      });
     }
 
+    function togglePasswordVisibility() {
+      const pwInput = document.getElementById('authPassword');
+      const eyeOpen = document.getElementById('eyeIconOpen');
+      const eyeClosed = document.getElementById('eyeIconClosed');
+      if (!pwInput) return;
+
+      if (pwInput.type === 'password') {
+        pwInput.type = 'text';
+        eyeOpen.classList.add('hidden');
+        eyeClosed.classList.remove('hidden');
+      } else {
+        pwInput.type = 'password';
+        eyeOpen.classList.remove('hidden');
+        eyeClosed.classList.add('hidden');
+      }
+    }
+
+    function getResolvedUserName(user) {
+      if (!user) return '';
+      const metaName = user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name);
+      if (metaName && metaName.trim()) {
+        return metaName.trim();
+      }
+      if (user.email) {
+        const prefix = user.email.split('@')[0];
+        return prefix.charAt(0).toUpperCase() + prefix.slice(1);
+      }
+      return '';
+    }
+
+    function updateUserGreetingDisplay(user) {
+      const greetingEl = document.getElementById('welcomeUserGreeting');
+      if (!greetingEl) return;
+      const name = getResolvedUserName(user);
+      greetingEl.textContent = name ? `Willkommen zurück, ${name}` : 'Willkommen zurück';
+    }
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      hideAuthMessage();
+
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const displayName = document.getElementById('authDisplayName').value.trim();
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const originalText = submitBtn.textContent;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = authMode === 'login' ? 'Wird angemeldet...' : 'Konto wird erstellt...';
+
+      try {
+        if (authMode === 'signup') {
+          lastSignupEmail = email;
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: window.location.origin + window.location.pathname,
+              data: {
+                full_name: displayName
+              }
+            }
+          });
+
+          if (error) {
+            showAuthMessage(translateAuthError(error), true);
+          } else if (data && data.session) {
+            // Falls E-Mail-Bestätigung in Supabase deaktiviert wurde, direkt einloggen
+            await enterWorkspace(data.session.user);
+          } else {
+            // Bestätigungsbox anzeigen
+            document.getElementById('emailConfirmBox').classList.remove('hidden');
+            switchAuthMode('login');
+          }
+        } else {
+          lastSignupEmail = email;
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+          if (error) {
+            if (error.message && error.message.toLowerCase().includes('email not confirmed')) {
+              document.getElementById('emailConfirmBox').classList.remove('hidden');
+            }
+            showAuthMessage(translateAuthError(error), true);
+          } else if (data && data.user) {
+            await enterWorkspace(data.user);
+          }
+        }
+      } catch (err) {
+        showAuthMessage('Verbindungsfehler zu Supabase. Bitte prüfe deine Internetverbindung.', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
     async function enterWorkspace(user) {
       currentUser = user;
       document.getElementById('userEmailDisplay').textContent = user.email || 'Angemeldet';
+      updateUserGreetingDisplay(user);
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('mainAppWrapper').classList.remove('hidden');
 
       await syncFromSupabase();
     }
 
-    function setSyncStatus(state) {
-      const badge = document.getElementById('saveStatusBadge');
-      const dashSync = document.getElementById('totalCountDisplay');
-      if (state === 'saving') {
-        if (badge) badge.textContent = 'Speichert...';
-        if (dashSync) dashSync.textContent = 'Speichert...';
-      } else if (state === 'error') {
-        if (badge) badge.textContent = 'Offline-Fehler';
-        if (dashSync) dashSync.textContent = 'Offline-Fehler';
-      } else {
-        if (badge) badge.textContent = 'Synchronisiert ✓';
-        if (dashSync) dashSync.textContent = 'Synchronisiert ✓';
-      }
+    // =================================================================
+    // MEIN KONTO (ANZEIGENAME ÄNDERN & KONTO LÖSCHEN MIT ABFRAGE)
+    // =================================================================
+    function openAccountModal() {
+      if (!currentUser) return;
+      toggleSidebar(false);
+      document.getElementById('accountModalEmail').textContent = currentUser.email || '';
+      document.getElementById('accountDisplayNameInput').value = getResolvedUserName(currentUser);
+      const modal = document.getElementById('accountModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    async function syncFromSupabase() {
+    function closeAccountModal() {
+      const modal = document.getElementById('accountModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleUpdateDisplayName(e) {
+      e.preventDefault();
       if (!currentUser) return;
-      setSyncStatus('saving');
+      const newName = document.getElementById('accountDisplayNameInput').value.trim();
+      if (!newName) return;
+
+      const { data, error } = await supabaseClient.auth.updateUser({
+        data: { full_name: newName }
+      });
+
+      if (error) {
+        showToast('Name konnte nicht aktualisiert werden');
+        return;
+      }
+
+      if (data && data.user) {
+        currentUser = data.user;
+        updateUserGreetingDisplay(currentUser);
+      }
+      closeAccountModal();
+      showToast('Dein Name wurde gespeichert ✨');
+    }
+
+    function openDeleteAccountConfirm() {
+      closeAccountModal();
+      const confirmModal = document.getElementById('deleteAccountConfirmModal');
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+
+    function closeDeleteAccountConfirm() {
+      const confirmModal = document.getElementById('deleteAccountConfirmModal');
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    }
+
+    async function executeAccountDeletion() {
+      if (!currentUser) return;
+      const btn = document.getElementById('confirmDeleteAccountBtn');
+      btn.disabled = true;
+      btn.textContent = 'Wird gelöscht...';
 
       try {
-        const [foldersRes, notesRes] = await Promise.all([
-          supabaseClient
-            .from('folders')
-            .select('*')
-            .eq('user_id', currentUser.id)
-            .order('created_at', { ascending: true }),
-          supabaseClient
-            .from('notes')
-            .select('*')
-            .eq('user_id', currentUser.id)
-            .order('updated_at', { ascending: false })
-        ]);
+        // 1. Alle Notizen und Ordner des Nutzers aus Supabase entfernen
+        await supabaseClient.from('notes').delete().eq('user_id', currentUser.id);
+        await supabaseClient.from('folders').delete().eq('user_id', currentUser.id);
 
-        if (foldersRes.error) throw foldersRes.error;
-        if (notesRes.error) throw notesRes.error;
+        // 2. Falls in Supabase eine RPC-Funktion "delete_user" hinterlegt ist, auch den Auth-User löschen
+        await supabaseClient.rpc('delete_user').catch(() => null);
 
-        const dbFolders = foldersRes.data || [];
-        const dbNotes = notesRes.data || [];
+        // 3. Ausloggen und lokalen Status zurücksetzen
+        await supabaseClient.auth.signOut();
+        currentUser = null;
+        folders = [];
+        notes = [];
+        activeNoteId = null;
 
-        // Falls ein neuer User zum ersten Mal eingeloggt ist (0 Ordner & 0 Notizen), Starter-Struktur anlegen
-        if (dbFolders.length === 0 && dbNotes.length === 0) {
-          await seedStarterDataForNewUser();
-          return;
-        }
-
-        // Aufklapp-Zustand lokal merken, falls Ordner bereits im Speicher waren
-        const openStateMap = {};
-        folders.forEach(f => { openStateMap[f.id] = f.isOpen; });
-
-        folders = dbFolders.map((f, idx) => ({
-          id: f.id,
-          name: f.name,
-          area: inferAreaFromFolderName(f.name),
-          isOpen: openStateMap[f.id] !== undefined ? openStateMap[f.id] : idx < 2
-        }));
-
-        notes = dbNotes.map(n => ({
-          id: n.id,
-          folderId: n.folder_id || null,
-          area: n.category || 'Notizen & Planner',
-          mood: n.mood || '',
-          title: n.title || '',
-          content: n.content || '',
-          updatedAt: n.updated_at || new Date().toISOString()
-        }));
-
-        setSyncStatus('synced');
-        renderAll();
+        closeDeleteAccountConfirm();
+        document.getElementById('mainAppWrapper').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+        showToast('Dein Konto und deine Daten wurden gelöscht');
       } catch (err) {
-        console.error('Supabase Sync Fehler:', err);
-        setSyncStatus('error');
-        showToast('Fehler beim Laden aus der Cloud');
+        console.error(err);
+        showToast('Fehler beim Löschen des Kontos');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ja';
       }
     }
 
@@ -1638,9 +1838,30 @@
 
     function renderAll() {
       renderSidebarTree();
+      renderQuickMoodButtons();
       renderQuickJournalFolderOptions();
       renderRecentNotes();
       updateAreaCounts();
+    }
+
+    async function initApp() {
+      updateDateDisplays();
+      renderQuickMoodButtons();
+
+      const { data } = await supabaseClient.auth.getSession();
+      if (data && data.session && data.session.user) {
+        await enterWorkspace(data.session.user);
+      }
+
+      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_IN' && session && session.user && !currentUser) {
+          await enterWorkspace(session.user);
+        } else if (event === 'SIGNED_OUT') {
+          currentUser = null;
+          document.getElementById('mainAppWrapper').classList.add('hidden');
+          document.getElementById('authScreen').classList.remove('hidden');
+        }
+      });
     }
 
     function renderQuickJournalFolderOptions() {
