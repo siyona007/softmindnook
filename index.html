@@ -13,32 +13,17 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            nook: {
-              bg: '#FAF9F7',
-              sidebar: '#F5F3F0',
-              card: '#FFFFFF',
-              warmgray: '#F3F2F0',
-              warmgrayHover: '#EAE8E4',
-              lavender: '#EAE6F3',
-              lavenderDeep: '#DFD9EC',
-              peach: '#FDEAE3',
-              peachDeep: '#F7D6CA',
-              espresso: '#3C2A21',
-              espressoSoft: '#594338',
-              taupe: '#8C7D75',
-              taupeLight: '#A99C95',
-              border: '#EAE6E1'
-            }
-          },
           fontFamily: {
-            heading: ['Urbanist', 'sans-serif'],
-            serifLogo: ['Lora', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif']
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            urbanist: ['"Urbanist"', 'sans-serif'],
+            serifLogo: ['"Lora"', 'serif']
           }
         }
       }
@@ -50,76 +35,126 @@
       background-color: #FAF9F7;
       color: #3C2A21;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      -webkit-font-smoothing: antialiased;
     }
-
-    h1, h2, h3, .font-urbanist-500 {
+    .font-urbanist-500 {
       font-family: 'Urbanist', sans-serif;
       font-weight: 500;
     }
-
-    /* Sanfte Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #DCD6CE;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C5BDB3;
-    }
-
     .nook-transition {
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .nook-card-hover:hover {
       transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(60, 42, 33, 0.06);
     }
-
-    /* Baumstruktur vertikale Linie wie im Obsidian-Explorer */
-    .tree-children {
-      border-left: 1.5px solid #E2DDD7;
-      margin-left: 0.72rem;
-      padding-left: 0.55rem;
-    }
-
-    /* Rich-Text / Vollbild-Editor Styling */
-    #fullNoteEditor:empty:before {
+    #fullNoteEditor:empty::before {
       content: attr(data-placeholder);
-      color: #A99C95;
+      color: #B8AEA6;
       pointer-events: none;
-    }
-
-    #fullNoteEditor h2 {
-      font-family: 'Urbanist', sans-serif;
-      font-weight: 500;
-      font-size: 1.35rem;
-      margin-top: 1rem;
-      margin-bottom: 0.35rem;
-      color: #3C2A21;
-    }
-
-    #fullNoteEditor ul {
-      list-style-type: disc;
-      padding-left: 1.4rem;
-      margin: 0.4rem 0;
-    }
-
-    .checklist-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      margin: 0.35rem 0;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row selection:bg-[#FDEAE3] selection:text-[#3C2A21]">
+
+  <!-- =================================================================
+       SOFTMINDNOOK AUTH-SCREEN (LOGIN, REGISTRIERUNG & E-MAIL-BESTÄTIGUNG)
+       ================================================================= -->
+  <div id="authScreen" class="fixed inset-0 z-50 bg-[#FAF9F7] overflow-y-auto flex flex-col justify-between p-4 sm:p-8">
+    <!-- Dekorative Wolken-Formen im Hintergrund -->
+    <div aria-hidden="true" class="pointer-events-none fixed top-0 right-0 w-56 sm:w-80 h-28 sm:h-40 bg-[#EAE6F3] rounded-bl-[56px] opacity-80"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed bottom-0 left-0 w-48 sm:w-72 h-24 sm:h-36 bg-[#FDEAE3] rounded-tr-[56px] opacity-75"></div>
+
+    <div class="my-auto max-w-md w-full mx-auto relative z-10">
+      <!-- Logo & Claim -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-16 h-14 mb-2">
+          <svg viewBox="0 0 96 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <path d="M22 58C13.7157 58 7 51.2843 7 43C7 35.6119 12.3401 29.4712 19.3735 28.2279C21.8495 19.9971 29.4789 14 38.5 14C46.5934 14 53.5538 18.8178 56.6786 25.7511C58.8842 24.6327 61.3772 24 64 24C72.8366 24 80 31.1634 80 40C80 41.0539 79.8981 42.0842 79.7036 43.0816C84.4822 44.7495 88 49.2886 88 54.625C88 61.4595 82.4595 67 75.625 67H24C19.5817 67 16 63.4183 16 59" fill="#EAE6F3"/>
+            <rect x="61" y="24" width="7" height="10" rx="3" fill="#f2b28c"/>
+            <rect x="61" y="37" width="7" height="9" rx="3" fill="#e5d9f2"/>
+            <rect x="30" y="16" width="33" height="46" rx="7" fill="#f7c4a5"/>
+            <path d="M30 23C30 19.134 33.134 16 37 16H38V62H37C33.134 62 30 58.866 30 55V23Z" fill="#efb08c"/>
+            <circle cx="34" cy="24" r="1.4" fill="#fffaf7"/>
+            <circle cx="34" cy="34" r="1.4" fill="#fffaf7"/>
+            <circle cx="34" cy="44" r="1.4" fill="#fffaf7"/>
+            <circle cx="34" cy="54" r="1.4" fill="#fffaf7"/>
+            <circle cx="46.5" cy="36" r="1.8" fill="#4a352b"/>
+            <circle cx="55.5" cy="36" r="1.8" fill="#4a352b"/>
+            <ellipse cx="44" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
+            <ellipse cx="58" cy="39.5" rx="2.3" ry="1.3" fill="#f29b7e" opacity="0.75"/>
+            <path d="M49.5 39.2C50.2 40.3 51.8 40.3 52.5 39.2" stroke="#4a352b" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="44" y="47" width="14" height="5" rx="2.5" fill="#fff8f3" opacity="0.85"/>
+          </svg>
+        </div>
+        <h1 class="font-serifLogo font-semibold text-2xl sm:text-3xl text-[#3C2A21]">softmindnook</h1>
+        <p class="text-xs text-[#8C7D75] mt-1">kleine Auszeiten für den Kopf</p>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="bg-white border border-[#EAE6E1] rounded-[26px] p-6 sm:p-8 shadow-[0_6px_28px_rgba(60,42,33,0.04)]">
+        <!-- Tab-Umschalter: Anmelden / Konto erstellen -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-[15px] bg-[#F3F2F0] mb-6">
+          <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')"
+            class="nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm">
+            Anmelden
+          </button>
+          <button type="button" id="tabSignupBtn" onclick="switchAuthMode('signup')"
+            class="nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium text-[#8C7D75] hover:text-[#3C2A21]">
+            Konto erstellen
+          </button>
+        </div>
+
+        <!-- E-Mail-Bestätigungsbox (erscheint nach Registrierung oder bei unbestätigtem Login) -->
+        <div id="emailConfirmBox" class="hidden mb-5 rounded-[18px] bg-[#EAE6F3] p-4 text-xs text-[#3C2A21] space-y-2.5">
+          <p class="font-urbanist-500 text-sm text-[#3C2A21]">Fast geschafft! ✨</p>
+          <p class="leading-relaxed text-[#594338]">
+            Wir haben dir eine Bestätigungs-E-Mail geschickt. Bitte klicke auf den Link in deinem Postfach, um deinen Account freizuschalten, und melde dich danach an.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-2">
+            <button type="button" onclick="resendConfirmationEmail()"
+              class="nook-transition px-3 py-1.5 rounded-[11px] bg-white hover:bg-[#FAF9F7] text-[#3C2A21] font-medium text-[11px]">
+              Bestätigungs-Mail erneut senden
+            </button>
+          </div>
+        </div>
+
+        <!-- Fehlermeldung / Hinweisbox -->
+        <div id="authMessageBox" class="hidden mb-4 rounded-[14px] px-4 py-3 text-xs leading-relaxed"></div>
+
+        <!-- Auth Formular -->
+        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div>
+            <label for="authEmail" class="block text-xs text-[#8C7D75] mb-1.5">E-Mail-Adresse</label>
+            <input id="authEmail" type="email" required autocomplete="email" placeholder="deine@email.de"
+              class="w-full px-4 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/15" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="authPassword" class="block text-xs text-[#8C7D75]">Passwort</label>
+              <button type="button" id="forgotPasswordBtn" onclick="handlePasswordReset()"
+                class="text-[11px] text-[#8C7D75] hover:text-[#3C2A21] underline underline-offset-2">
+                Passwort vergessen?
+              </button>
+            </div>
+            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Mindestens 6 Zeichen"
+              class="w-full px-4 py-2.5 rounded-[14px] bg-[#F3F2F0] text-sm text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/15" />
+          </div>
+
+          <button type="submit" id="authSubmitBtn"
+            class="nook-transition w-full py-3 rounded-[15px] bg-[#3C2A21] hover:bg-[#523B30] text-white text-sm font-medium mt-2">
+            Anmelden
+          </button>
+        </form>
+      </div>
+
+      <!-- Dezenter Impressum-Hinweis unten auf dem Auth-Screen -->
+      <p class="text-center text-[11px] text-[#8C7D75] mt-6">
+        Siyona Wongkongkaew • Ketziner Str. 100, 14476 Potsdam •
+        <a href="mailto:wongkongkaew.siyona@gmail.com" class="underline underline-offset-2">wongkongkaew.siyona@gmail.com</a>
+      </p>
+    </div>
+  </div>
 
   <!-- MOBILER OVERLAY-HINTERGRUND FÜR SIDEBAR -->
   <div id="mobileBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 z-30 bg-[#3C2A21]/25 backdrop-blur-[1px] hidden lg:hidden"></div>
@@ -202,20 +237,17 @@
     <div class="px-4 pt-3 pb-1">
       <div class="relative">
         <input id="sidebarSearch" type="text" oninput="renderSidebarTree()" placeholder="Ordner & Notizen filtern..."
-          class="w-full pl-8 pr-3 py-1.5 rounded-[11px] bg-white/85 border border-[#EAE6E1] text-xs text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:border-[#D4CEC7]" />
-        <svg class="w-3.5 h-3.5 text-[#A99C95] absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-        </svg>
+          class="w-full px-3.5 py-2 rounded-[12px] bg-white border border-[#EAE6E1] text-xs text-[#3C2A21] placeholder-[#A99C95] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/10" />
       </div>
     </div>
 
-    <!-- 4. BAUMSTRUKTUR (ACCORDION / TREE-VIEW) -->
-    <div id="sidebarTree" class="flex-1 overflow-y-auto px-3 py-2.5 space-y-1 select-none">
-      <!-- Ordner und Notizen werden dynamisch gerendert -->
-    </div>
+    <!-- 4. ORDNER- & NOTIZEN-BAUM (SCROLLBAR) -->
+    <nav id="sidebarTreeContainer" class="flex-1 overflow-y-auto px-3 py-2 space-y-1 text-xs" aria-label="Ordnerstruktur">
+      <!-- Wird dynamisch durch renderSidebarTree() befüllt -->
+    </nav>
 
-    <!-- 5. UNTERE LEISTE IM DATEIEXPLORER (wie im Screenshot unten: Dateiexplorer & Zähler) -->
-    <div class="px-4 py-3 border-t border-[#EAE6E1] bg-[#EFECE8]/70">
+    <!-- 5. UNTERE LEISTE IM DATEIEXPLORER (Dateiexplorer, User-E-Mail & Abmelden) -->
+    <div class="px-4 py-3 border-t border-[#EAE6E1] bg-[#EFECE8]/70 space-y-2">
       <div class="flex items-center justify-between px-3 py-2 rounded-[13px] bg-white/90 border border-[#EAE6E1]">
         <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
           <svg class="w-4 h-4 text-[#8C7D75]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -225,13 +257,25 @@
         </div>
         <span id="sidebarStats" class="text-[11px] text-[#8C7D75]">0 Notizen</span>
       </div>
+
+      <!-- Eingeloggter Account & Abmelden -->
+      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-[13px] bg-[#FDEAE3]/65 border border-[#EAE6E1]">
+        <div class="min-w-0">
+          <span class="block text-[10px] text-[#8C7D75]">Angemeldet als</span>
+          <span id="userEmailDisplay" class="block text-[11px] font-medium text-[#3C2A21] truncate">...</span>
+        </div>
+        <button onclick="handleSignOut()" title="Abmelden"
+          class="nook-transition px-2.5 py-1.5 rounded-[10px] bg-white hover:bg-[#3C2A21] text-[#3C2A21] hover:text-white text-[11px] font-medium flex-shrink-0">
+          Abmelden
+        </button>
+      </div>
     </div>
   </aside>
 
   <!-- =================================================================
        RECHTER HAUPTBEREICH (WECHSELT ZWISCHEN STARTSEITE & VOLLBILD-NOTIZ)
        ================================================================= -->
-  <div class="flex-1 min-w-0 flex flex-col min-h-screen relative">
+  <div id="mainAppWrapper" class="hidden flex-1 min-w-0 flex flex-col min-h-screen relative">
 
     <!-- MOBILER HEADER (nur auf kleinen Bildschirmen sichtbar) -->
     <div class="lg:hidden sticky top-0 z-20 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#EAE6E1] px-4 py-3 flex items-center justify-between">
@@ -280,8 +324,8 @@
               <span class="block text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5">Notizen &amp; Planner</span>
             </div>
             <div class="bg-[#FDEAE3] rounded-[16px] px-4 py-3">
-              <span class="block text-[11px] text-[#8C7D75]">Lokal gesichert</span>
-              <span id="totalCountDisplay" class="block text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5">0 Einträge</span>
+              <span class="block text-[11px] text-[#8C7D75]">Cloud-Sync</span>
+              <span id="totalCountDisplay" class="block text-xs sm:text-sm font-semibold text-[#3C2A21] mt-0.5">Synchronisiert</span>
             </div>
           </div>
         </div>
@@ -467,8 +511,8 @@
         <div class="mt-4 flex items-center justify-center gap-4 text-[11px] text-[#8C7D75]">
           <span>© 2026 softmindnook</span>
           <span>•</span>
-          <button onclick="resetDemoData()" class="hover:text-[#3C2A21] underline underline-offset-2">
-            Start-Vorlagen wiederherstellen
+          <button onclick="syncFromSupabase()" class="hover:text-[#3C2A21] underline underline-offset-2">
+            Jetzt mit Cloud synchronisieren
           </button>
         </div>
       </footer>
@@ -635,11 +679,13 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-[14px] bg-[#3C2A21] text-white text-xs shadow-sm"></div>
 
   <!-- =================================================================
-       JAVASCRIPT: FILE-EXPLORER, VOLLBILD-EDITOR & LOCALSTORAGE
+       JAVASCRIPT: SUPABASE AUTH, CLOUD-SYNC, FILE-EXPLORER & VOLLBILD-EDITOR
        ================================================================= -->
   <script>
-    const STORAGE_KEY_FOLDERS = 'softmindnook_folders_v2';
-    const STORAGE_KEY_NOTES = 'softmindnook_notes_v2';
+    // Supabase Konfiguration
+    const SUPABASE_URL = 'https://adpsklfjlberxblyrhsk.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_yWL-CQrz_i_pCfYDjgGeNQ_Vh4gX2QB';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const MOOD_OPTIONS = [
       'Ruhig & geerdet',
@@ -654,95 +700,358 @@
       'Traurig / Sensibel'
     ];
 
+    let currentUser = null;
+    let authMode = 'login';           // 'login' | 'signup'
+    let lastSignupEmail = '';
     let folders = [];
     let notes = [];
     let activeNoteId = null;          // null = Startseite, sonst ID der Vollbild-Notiz
     let activeFolderContextId = null; // Zuletzt angeklickter Ordner für "+ Notiz"
     let selectedQuickMood = MOOD_OPTIONS[0];
     let renameTarget = null;          // { type: 'folder' | 'note', id: string }
+    let autoSaveDebounceTimer = null;
 
-    // Freundliche Start-Ordner (passend zu den 4 Bereichen)
-    const defaultFolders = [
-      { id: 'f-diary', name: 'Notizen & Tagebuch', area: 'Notizen & Planner', isOpen: true },
-      { id: 'f-uni', name: 'Studium & Lernwelt', area: 'Studium & Lernwelt', isOpen: true },
-      { id: 'f-orga', name: 'Finanzen & Orga', area: 'Finanzen & Orga', isOpen: false },
-      { id: 'f-creative', name: 'Projekte & Kreatives', area: 'Projekte & Kreatives', isOpen: false }
-    ];
+    // =================================================================
+    // AUTHENTIFIZIERUNG (LOGIN, REGISTRIERUNG, E-MAIL-BESTÄTIGUNG)
+    // =================================================================
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const signupBtn = document.getElementById('tabSignupBtn');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const forgotBtn = document.getElementById('forgotPasswordBtn');
 
-    // Freundliche Start-Notizen (inklusive loser Notizen auf oberster Ebene)
-    const defaultNotes = [
-      {
-        id: 'n-welcome',
-        folderId: 'f-diary',
-        area: 'Notizen & Planner',
-        mood: 'Ruhig & geerdet',
-        title: 'Ankommen in meinem softmindnook',
-        content: '<p>Heute habe ich meinen eigenen kleinen Workspace eingerichtet. Links kann ich meine Ordner auf- und zuklappen und jede Notiz öffnet sich hier im ruhigen Vollbild.</p>',
-        updatedAt: '2026-12-09T18:30:00.000Z'
-      },
-      {
-        id: 'n-gratitude',
-        folderId: 'f-diary',
-        area: 'Notizen & Planner',
-        mood: 'Glücklich & dankbar',
-        title: 'Kleine Dinge, die mir guttun',
-        content: '<ul><li>Eine warme Tasse Tee am Abend</li><li>Ruhe im Kopf nach einem langen Tag</li><li>Schöne Farben und klare Strukturen</li></ul>',
-        updatedAt: '2026-12-08T20:15:00.000Z'
-      },
-      {
-        id: 'n-study',
-        folderId: 'f-uni',
-        area: 'Studium & Lernwelt',
-        mood: 'Motiviert & fokussiert',
-        title: 'Lernplan & Zusammenfassungen',
-        content: '<p>Wichtigste Themen für die kommenden Wochen:</p><div class="checklist-row"><input type="checkbox" /> <span>Vorlesungsfolien strukturieren</span></div><div class="checklist-row"><input type="checkbox" /> <span>Karteikarten wiederholen</span></div>',
-        updatedAt: '2026-12-07T14:10:00.000Z'
-      },
-      {
-        id: 'n-finance',
-        folderId: 'f-orga',
-        area: 'Finanzen & Orga',
-        mood: 'Gemütlich',
-        title: 'Monatsübersicht & Fixkosten',
-        content: '<p>Alle laufenden Ausgaben und kleine Sparziele für diesen Monat im Blick behalten.</p>',
-        updatedAt: '2026-12-06T11:00:00.000Z'
-      },
-      {
-        id: 'n-ideas',
-        folderId: 'f-creative',
-        area: 'Projekte & Kreatives',
-        mood: 'Kreativ & inspiriert',
-        title: 'Ideen für weitere Funktionen',
-        content: '<p>Später ergänzen wir noch eine Login-Sperre, einen Habit-Tracker oder einen kleinen Lern-Timer.</p>',
-        updatedAt: '2026-12-05T16:45:00.000Z'
-      },
-      {
-        id: 'n-loose-1',
-        folderId: null,
-        area: 'Notizen & Planner',
-        mood: 'Hoffnungsvoll',
-        title: 'Dinge, die bevorstehen',
-        content: '<p>Diese Notiz liegt direkt auf der obersten Ebene im Dateiexplorer – ganz ohne Ordner.</p>',
-        updatedAt: '2026-12-09T12:00:00.000Z'
+      hideAuthMessage();
+
+      if (mode === 'login') {
+        loginBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm';
+        signupBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium text-[#8C7D75] hover:text-[#3C2A21]';
+        submitBtn.textContent = 'Anmelden';
+        forgotBtn.classList.remove('hidden');
+      } else {
+        signupBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm';
+        loginBtn.className = 'nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium text-[#8C7D75] hover:text-[#3C2A21]';
+        submitBtn.textContent = 'Konto erstellen';
+        forgotBtn.classList.add('hidden');
       }
-    ];
+    }
 
-    function initApp() {
+    function showAuthMessage(text, isError = true) {
+      const box = document.getElementById('authMessageBox');
+      box.textContent = text;
+      box.className = `mb-4 rounded-[14px] px-4 py-3 text-xs leading-relaxed ${
+        isError ? 'bg-[#FDEAE3] text-[#3C2A21]' : 'bg-[#EAE6F3] text-[#3C2A21]'
+      }`;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthMessage() {
+      document.getElementById('authMessageBox').classList.add('hidden');
+    }
+
+    function translateAuthError(error) {
+      if (!error || !error.message) return 'Ein unbekannter Fehler ist aufgetreten.';
+      const msg = error.message.toLowerCase();
+      if (msg.includes('email not confirmed')) {
+        return 'Deine E-Mail-Adresse wurde noch nicht bestätigt. Bitte prüfe dein Postfach.';
+      }
+      if (msg.includes('invalid login credentials')) {
+        return 'E-Mail-Adresse oder Passwort stimmt nicht. Bitte prüfe deine Eingabe.';
+      }
+      if (msg.includes('user already registered')) {
+        return 'Für diese E-Mail-Adresse existiert bereits ein Konto. Bitte melde dich an.';
+      }
+      if (msg.includes('password') && msg.includes('6')) {
+        return 'Das Passwort muss mindestens 6 Zeichen lang sein.';
+      }
+      if (msg.includes('rate limit')) {
+        return 'Zu viele Versuche in kurzer Zeit. Bitte warte einen Moment.';
+      }
+      return error.message;
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      hideAuthMessage();
+
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const originalText = submitBtn.textContent;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = authMode === 'login' ? 'Wird angemeldet...' : 'Konto wird erstellt...';
+
+      try {
+        if (authMode === 'signup') {
+          lastSignupEmail = email;
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: window.location.origin + window.location.pathname
+            }
+          });
+
+          if (error) {
+            showAuthMessage(translateAuthError(error), true);
+          } else if (data && data.session) {
+            // Falls E-Mail-Bestätigung in Supabase deaktiviert wurde, direkt einloggen
+            await enterWorkspace(data.session.user);
+          } else {
+            // Bestätigungsbox anzeigen
+            document.getElementById('emailConfirmBox').classList.remove('hidden');
+            switchAuthMode('login');
+          }
+        } else {
+          lastSignupEmail = email;
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+          if (error) {
+            if (error.message && error.message.toLowerCase().includes('email not confirmed')) {
+              document.getElementById('emailConfirmBox').classList.remove('hidden');
+            }
+            showAuthMessage(translateAuthError(error), true);
+          } else if (data && data.user) {
+            await enterWorkspace(data.user);
+          }
+        }
+      } catch (err) {
+        showAuthMessage('Verbindungsfehler zu Supabase. Bitte prüfe deine Internetverbindung.', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
+
+    async function resendConfirmationEmail() {
+      const email = document.getElementById('authEmail').value.trim() || lastSignupEmail;
+      if (!email) {
+        showAuthMessage('Bitte gib zuerst deine E-Mail-Adresse oben ein.', true);
+        return;
+      }
+      const { error } = await supabaseClient.auth.resend({
+        type: 'signup',
+        email
+      });
+      if (error) {
+        showAuthMessage(translateAuthError(error), true);
+      } else {
+        showAuthMessage(`Eine neue Bestätigungs-E-Mail wurde an ${email} gesendet.`, false);
+      }
+    }
+
+    async function handlePasswordReset() {
+      const email = document.getElementById('authEmail').value.trim();
+      if (!email) {
+        showAuthMessage('Bitte gib zuerst deine E-Mail-Adresse ein, um einen Reset-Link zu erhalten.', true);
+        return;
+      }
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) {
+        showAuthMessage(translateAuthError(error), true);
+      } else {
+        showAuthMessage(`Wir haben dir einen Link zum Zurücksetzen des Passworts an ${email} geschickt.`, false);
+      }
+    }
+
+    async function handleSignOut() {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      folders = [];
+      notes = [];
+      activeNoteId = null;
+      document.getElementById('mainAppWrapper').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      showToast('Erfolgreich abgemeldet');
+    }
+
+    // =================================================================
+    // WORKSPACE START & SUPABASE DATENBANK-SYNCHRONISATION
+    // =================================================================
+    async function initApp() {
       updateDateDisplays();
       renderQuickMoodButtons();
 
-      try {
-        const savedFolders = localStorage.getItem(STORAGE_KEY_FOLDERS);
-        const savedNotes = localStorage.getItem(STORAGE_KEY_NOTES);
-        folders = savedFolders ? JSON.parse(savedFolders) : JSON.parse(JSON.stringify(defaultFolders));
-        notes = savedNotes ? JSON.parse(savedNotes) : JSON.parse(JSON.stringify(defaultNotes));
-      } catch (e) {
-        folders = JSON.parse(JSON.stringify(defaultFolders));
-        notes = JSON.parse(JSON.stringify(defaultNotes));
+      // Bestehende Session prüfen
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session && session.user) {
+        await enterWorkspace(session.user);
       }
 
-      saveData();
-      renderAll();
+      // Auf Änderungen des Auth-Status hören (z. B. nach Klick auf Bestätigungslink)
+      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_IN' && session && session.user) {
+          if (!currentUser || currentUser.id !== session.user.id) {
+            await enterWorkspace(session.user);
+          }
+        } else if (event === 'SIGNED_OUT') {
+          currentUser = null;
+          document.getElementById('mainAppWrapper').classList.add('hidden');
+          document.getElementById('authScreen').classList.remove('hidden');
+        }
+      });
+    }
+
+    async function enterWorkspace(user) {
+      currentUser = user;
+      document.getElementById('userEmailDisplay').textContent = user.email || 'Angemeldet';
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('mainAppWrapper').classList.remove('hidden');
+
+      await syncFromSupabase();
+    }
+
+    function setSyncStatus(state) {
+      const badge = document.getElementById('saveStatusBadge');
+      const dashSync = document.getElementById('totalCountDisplay');
+      if (state === 'saving') {
+        if (badge) badge.textContent = 'Speichert...';
+        if (dashSync) dashSync.textContent = 'Speichert...';
+      } else if (state === 'error') {
+        if (badge) badge.textContent = 'Offline-Fehler';
+        if (dashSync) dashSync.textContent = 'Offline-Fehler';
+      } else {
+        if (badge) badge.textContent = 'Synchronisiert ✓';
+        if (dashSync) dashSync.textContent = 'Synchronisiert ✓';
+      }
+    }
+
+    async function syncFromSupabase() {
+      if (!currentUser) return;
+      setSyncStatus('saving');
+
+      try {
+        const [foldersRes, notesRes] = await Promise.all([
+          supabaseClient
+            .from('folders')
+            .select('*')
+            .eq('user_id', currentUser.id)
+            .order('created_at', { ascending: true }),
+          supabaseClient
+            .from('notes')
+            .select('*')
+            .eq('user_id', currentUser.id)
+            .order('updated_at', { ascending: false })
+        ]);
+
+        if (foldersRes.error) throw foldersRes.error;
+        if (notesRes.error) throw notesRes.error;
+
+        const dbFolders = foldersRes.data || [];
+        const dbNotes = notesRes.data || [];
+
+        // Falls ein neuer User zum ersten Mal eingeloggt ist (0 Ordner & 0 Notizen), Starter-Struktur anlegen
+        if (dbFolders.length === 0 && dbNotes.length === 0) {
+          await seedStarterDataForNewUser();
+          return;
+        }
+
+        // Aufklapp-Zustand lokal merken, falls Ordner bereits im Speicher waren
+        const openStateMap = {};
+        folders.forEach(f => { openStateMap[f.id] = f.isOpen; });
+
+        folders = dbFolders.map((f, idx) => ({
+          id: f.id,
+          name: f.name,
+          area: inferAreaFromFolderName(f.name),
+          isOpen: openStateMap[f.id] !== undefined ? openStateMap[f.id] : idx < 2
+        }));
+
+        notes = dbNotes.map(n => ({
+          id: n.id,
+          folderId: n.folder_id || null,
+          area: n.category || 'Notizen & Planner',
+          mood: n.mood || '',
+          title: n.title || '',
+          content: n.content || '',
+          updatedAt: n.updated_at || new Date().toISOString()
+        }));
+
+        setSyncStatus('synced');
+        renderAll();
+      } catch (err) {
+        console.error('Supabase Sync Fehler:', err);
+        setSyncStatus('error');
+        showToast('Fehler beim Laden aus der Cloud');
+      }
+    }
+
+    function inferAreaFromFolderName(name) {
+      const lower = (name || '').toLowerCase();
+      if (lower.includes('studium') || lower.includes('lern')) return 'Studium & Lernwelt';
+      if (lower.includes('finanz') || lower.includes('orga')) return 'Finanzen & Orga';
+      if (lower.includes('projekt') || lower.includes('kreativ')) return 'Projekte & Kreatives';
+      return 'Notizen & Planner';
+    }
+
+    async function seedStarterDataForNewUser() {
+      const uid = currentUser.id;
+      const starterFolders = [
+        { id: `f-diary-${uid.slice(0, 6)}`, user_id: uid, name: 'Notizen & Planner' },
+        { id: `f-uni-${uid.slice(0, 6)}`, user_id: uid, name: 'Studium & Lernwelt' },
+        { id: `f-orga-${uid.slice(0, 6)}`, user_id: uid, name: 'Finanzen & Orga' },
+        { id: `f-creative-${uid.slice(0, 6)}`, user_id: uid, name: 'Projekte & Kreatives' }
+      ];
+
+      const starterNote = {
+        id: `n-welcome-${uid.slice(0, 6)}`,
+        user_id: uid,
+        folder_id: starterFolders[0].id,
+        category: 'Notizen & Planner',
+        title: 'Willkommen in deinem softmindnook',
+        content: '<p>Schön, dass du da bist! Deine Ordner und Tagebucheinträge sind jetzt sicher mit deinem Account verknüpft und auf allen Geräten synchronisiert.</p>',
+        mood: 'Ruhig & geerdet',
+        updated_at: new Date().toISOString()
+      };
+
+      await supabaseClient.from('folders').insert(starterFolders);
+      await supabaseClient.from('notes').insert([starterNote]);
+      await syncFromSupabase();
+    }
+
+    async function upsertFolderToSupabase(folderObj) {
+      if (!currentUser) return;
+      setSyncStatus('saving');
+      const { error } = await supabaseClient.from('folders').upsert({
+        id: folderObj.id,
+        user_id: currentUser.id,
+        name: folderObj.name
+      });
+      if (error) {
+        console.error(error);
+        setSyncStatus('error');
+        showToast('Ordner konnte nicht synchronisiert werden');
+      } else {
+        setSyncStatus('synced');
+      }
+    }
+
+    async function upsertNoteToSupabase(noteObj) {
+      if (!currentUser) return;
+      setSyncStatus('saving');
+      const { error } = await supabaseClient.from('notes').upsert({
+        id: noteObj.id,
+        user_id: currentUser.id,
+        folder_id: noteObj.folderId || null,
+        category: noteObj.area || 'Notizen & Planner',
+        title: noteObj.title || '',
+        content: noteObj.content || '',
+        mood: noteObj.mood || '',
+        updated_at: noteObj.updatedAt || new Date().toISOString()
+      });
+      if (error) {
+        console.error(error);
+        setSyncStatus('error');
+        showToast('Notiz konnte nicht synchronisiert werden');
+      } else {
+        setSyncStatus('synced');
+      }
     }
 
     function updateDateDisplays() {
@@ -755,33 +1064,35 @@
       });
       const shortDate = now.toLocaleDateString('de-DE', {
         day: '2-digit',
-        month: '2-digit',
+        month: 'short',
         year: 'numeric'
       });
-      document.getElementById('todayDateDisplay').textContent = longDate;
-      document.getElementById('journalQuickDate').textContent = shortDate;
-    }
-
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY_FOLDERS, JSON.stringify(folders));
-        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes));
-      } catch (e) {
-        console.warn('Speichern im localStorage fehlgeschlagen:', e);
-      }
+      const todayEl = document.getElementById('todayDateDisplay');
+      const quickEl = document.getElementById('journalQuickDate');
+      if (todayEl) todayEl.textContent = longDate;
+      if (quickEl) quickEl.textContent = shortDate;
     }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.remove('hidden');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 2400);
+      }, 2600);
     }
 
-    // Mobile Sidebar steuern
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function toggleSidebar(open) {
       const sidebar = document.getElementById('leftSidebar');
       const backdrop = document.getElementById('mobileBackdrop');
@@ -794,113 +1105,109 @@
       }
     }
 
-    // Zurück zur Startseite (Logo-Klick oder Zurück-Button)
     function goHome() {
       activeNoteId = null;
       document.getElementById('noteFullView').classList.add('hidden');
       document.getElementById('dashboardView').classList.remove('hidden');
       toggleSidebar(false);
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Bereichskarte auf Startseite -> passenden Ordner aufklappen & Fokus setzen
     function focusAreaFolder(areaName) {
-      const matchingFolder = folders.find(f => f.area === areaName || f.name.toLowerCase().includes(areaName.split(' ')[0].toLowerCase()));
+      const matchingFolder = folders.find(f => f.name.toLowerCase() === areaName.toLowerCase() || f.area === areaName);
       if (matchingFolder) {
         matchingFolder.isOpen = true;
         activeFolderContextId = matchingFolder.id;
-        saveData();
         renderSidebarTree();
-        // Auf Mobilgeräten die Seitenleiste öffnen, damit der aufgeklappte Ordner sichtbar wird
-        if (window.innerWidth < 1024) {
-          toggleSidebar(true);
-        }
+        toggleSidebar(true);
         showToast(`Ordner „${matchingFolder.name}“ geöffnet`);
       } else {
         createNewNote(null, areaName);
       }
     }
 
-    // =================================================================
-    // BAUMSTRUKTUR (FILE EXPLORER LINKS)
-    // =================================================================
     function toggleFolderOpen(folderId) {
       const folder = folders.find(f => f.id === folderId);
       if (!folder) return;
       folder.isOpen = !folder.isOpen;
       activeFolderContextId = folder.id;
-      saveData();
       renderSidebarTree();
     }
 
     function toggleAllFolders() {
       const anyOpen = folders.some(f => f.isOpen);
       folders.forEach(f => { f.isOpen = !anyOpen; });
-      saveData();
       renderSidebarTree();
     }
 
     function renderSidebarTree() {
-      const container = document.getElementById('sidebarTree');
-      const query = document.getElementById('sidebarSearch').value.trim().toLowerCase();
+      const container = document.getElementById('sidebarTreeContainer');
+      const statsEl = document.getElementById('sidebarStats');
+      if (!container) return;
 
-      // Statistik unten im Explorer aktualisieren
-      document.getElementById('sidebarStats').textContent =
-        `${notes.length} ${notes.length === 1 ? 'Notiz' : 'Notizen'}, ${folders.length} Ordner`;
+      const query = (document.getElementById('sidebarSearch')?.value || '').trim().toLowerCase();
+      if (statsEl) {
+        statsEl.textContent = notes.length === 1 ? '1 Notiz' : `${notes.length} Notizen`;
+      }
 
       let html = '';
 
-      // 1. Ordner mit ausfahrbaren Notizen rendern
+      // 1. Ordner mit ihren untergeordneten Notizen rendern
       folders.forEach(folder => {
         const folderNotes = notes.filter(n => n.folderId === folder.id);
-        const matchingNotes = query
-          ? folderNotes.filter(n => (n.title + ' ' + stripHtml(n.content)).toLowerCase().includes(query))
+        const filteredNotes = query
+          ? folderNotes.filter(n =>
+              (n.title || '').toLowerCase().includes(query) ||
+              folder.name.toLowerCase().includes(query)
+            )
           : folderNotes;
 
-        const folderMatches = folder.name.toLowerCase().includes(query);
-        if (query && !folderMatches && matchingNotes.length === 0) return;
+        if (query && !folder.name.toLowerCase().includes(query) && filteredNotes.length === 0) {
+          return;
+        }
 
         const isExpanded = query ? true : folder.isOpen;
+        const chevronRotation = isExpanded ? 'rotate-90' : '';
 
         html += `
-          <div class="mb-1">
-            <!-- Ordner-Zeile -->
-            <div class="group flex items-center justify-between gap-1 px-2 py-1.5 rounded-[11px] cursor-pointer nook-transition hover:bg-[#EAE7E2] ${activeFolderContextId === folder.id && !activeNoteId ? 'bg-[#EAE7E2]/70' : ''}"
-                 onclick="toggleFolderOpen('${folder.id}')">
-              <div class="flex items-center gap-1.5 min-w-0 flex-1">
-                <!-- Pfeil-Indikator (> / v) -->
-                <span class="w-4 h-4 flex items-center justify-center text-[#8C7D75] flex-shrink-0">
-                  <svg class="w-3 h-3 nook-transition ${isExpanded ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                  </svg>
-                </span>
-                <span class="text-[13px] font-medium text-[#3C2A21] truncate">${escapeHtml(folder.name)}</span>
-              </div>
+          <div class="select-none">
+            <div class="group flex items-center justify-between px-2 py-1.5 rounded-[11px] hover:bg-white/80 text-[#3C2A21]">
+              <button type="button" onclick="toggleFolderOpen('${folder.id}')" class="flex items-center gap-1.5 min-w-0 flex-1 text-left">
+                <svg class="w-3 h-3 text-[#8C7D75] flex-shrink-0 transition-transform ${chevronRotation}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+                <span class="font-medium truncate">${escapeHtml(folder.name)}</span>
+                <span class="text-[10px] text-[#8C7D75] ml-1">(${folderNotes.length})</span>
+              </button>
 
-              <!-- Hover-Aktionen: + Notiz im Ordner, Umbenennen, Löschen -->
-              <div class="flex items-center gap-0.5 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 nook-transition flex-shrink-0">
-                <button onclick="event.stopPropagation(); createNewNote('${folder.id}')" title="Neue Notiz in diesem Ordner"
-                  class="w-6 h-6 rounded-[8px] hover:bg-white text-[#3C2A21] flex items-center justify-center text-xs font-semibold">
-                  +
-                </button>
-                <button onclick="event.stopPropagation(); openRenameModal('folder', '${folder.id}')" title="Ordner umbenennen"
-                  class="w-6 h-6 rounded-[8px] hover:bg-white text-[#8C7D75] hover:text-[#3C2A21] flex items-center justify-center text-[11px]">
-                  ✎
-                </button>
-                <button onclick="event.stopPropagation(); deleteFolder('${folder.id}')" title="Ordner löschen"
-                  class="w-6 h-6 rounded-[8px] hover:bg-[#FDEAE3] text-[#8C7D75] hover:text-[#3C2A21] flex items-center justify-center text-[11px]">
-                  ✕
-                </button>
+              <div class="flex items-center gap-0.5 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 nook-transition">
+                <button type="button" onclick="createNewNote('${folder.id}')" title="Notiz in diesem Ordner anlegen"
+                  class="p-1 rounded-[7px] hover:bg-[#FDEAE3] text-[#3C2A21]">+</button>
+                <button type="button" onclick="openRenameModal('folder', '${folder.id}')" title="Ordner umbenennen"
+                  class="p-1 rounded-[7px] hover:bg-[#EAE6F3] text-[#594338]">✎</button>
+                <button type="button" onclick="deleteFolder('${folder.id}')" title="Ordner entfernen"
+                  class="p-1 rounded-[7px] hover:bg-[#FDEAE3] text-[#8C7D75]">✕</button>
               </div>
             </div>
 
-            <!-- Untergeordnete Notizen mit vertikaler Einrückungslinie -->
             ${isExpanded ? `
-              <div class="tree-children mt-0.5 space-y-0.5">
-                ${matchingNotes.length === 0
-                  ? `<div class="px-2.5 py-1 text-[11px] text-[#A99C95] italic">Keine Notizen – klicke auf +</div>`
-                  : matchingNotes.map(note => renderSidebarNoteItem(note)).join('')
+              <div class="ml-3 pl-2.5 border-l border-[#DED9D2] mt-0.5 space-y-0.5">
+                ${filteredNotes.length === 0
+                  ? `<div class="px-2 py-1 text-[11px] text-[#A99C95] italic">Noch keine Notizen</div>`
+                  : filteredNotes.map(note => {
+                      const isActive = note.id === activeNoteId;
+                      return `
+                        <button type="button" onclick="openNoteFull('${note.id}')"
+                          class="w-full text-left px-2.5 py-1.5 rounded-[10px] truncate block nook-transition ${
+                            isActive
+                              ? 'bg-[#EAE6F3] text-[#3C2A21] font-medium'
+                              : 'text-[#594338] hover:bg-white/75 hover:text-[#3C2A21]'
+                          }">
+                          ${escapeHtml(note.title || 'Unbenannte Notiz')}
+                        </button>
+                      `;
+                    }).join('')
                 }
               </div>
             ` : ''}
@@ -908,49 +1215,39 @@
         `;
       });
 
-      // 2. Lose Notizen auf oberster Ebene (ohne Ordner, genau wie im Beispielbild unten)
-      const rootNotes = notes.filter(n => !n.folderId || !folders.some(f => f.id === n.folderId));
-      const filteredRootNotes = query
-        ? rootNotes.filter(n => (n.title + ' ' + stripHtml(n.content)).toLowerCase().includes(query))
-        : rootNotes;
+      // 2. Lose Notizen ohne Ordner auf oberster Ebene rendern
+      const looseNotes = notes.filter(n => !n.folderId || !folders.some(f => f.id === n.folderId));
+      const filteredLoose = query
+        ? looseNotes.filter(n => (n.title || '').toLowerCase().includes(query))
+        : looseNotes;
 
-      if (filteredRootNotes.length > 0) {
-        html += `<div class="pt-1.5 space-y-0.5">`;
-        filteredRootNotes.forEach(note => {
-          html += renderSidebarNoteItem(note, true);
+      if (filteredLoose.length > 0) {
+        html += `<div class="pt-2 mt-2 border-t border-[#EAE6E1] space-y-0.5">`;
+        filteredLoose.forEach(note => {
+          const isActive = note.id === activeNoteId;
+          html += `
+            <button type="button" onclick="openNoteFull('${note.id}')"
+              class="w-full text-left px-3 py-1.5 rounded-[10px] truncate block nook-transition ${
+                isActive
+                  ? 'bg-[#EAE6F3] text-[#3C2A21] font-medium'
+                  : 'text-[#594338] hover:bg-white/75 hover:text-[#3C2A21]'
+              }">
+              ${escapeHtml(note.title || 'Unbenannte Notiz')}
+            </button>
+          `;
         });
         html += `</div>`;
       }
 
       if (!html) {
-        html = `<p class="text-xs text-[#8C7D75] px-2 py-4 text-center">Keine passenden Einträge gefunden.</p>`;
+        html = `<p class="px-3 py-4 text-center text-xs text-[#8C7D75]">Keine passenden Einträge gefunden.</p>`;
       }
 
       container.innerHTML = html;
     }
 
-    function renderSidebarNoteItem(note, isRoot = false) {
-      const isSelected = activeNoteId === note.id;
-      return `
-        <div onclick="openNoteFull('${note.id}')"
-          class="group flex items-center justify-between gap-1 ${isRoot ? 'px-3' : 'px-2.5'} py-1.5 rounded-[10px] cursor-pointer nook-transition ${isSelected ? 'bg-[#EAE6F3] text-[#3C2A21] font-medium' : 'text-[#594338] hover:bg-white/80 hover:text-[#3C2A21]'}">
-          <span class="text-[12.5px] truncate">${escapeHtml(note.title || 'Unbenannte Notiz')}</span>
-          <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 nook-transition flex-shrink-0">
-            <button onclick="event.stopPropagation(); openRenameModal('note', '${note.id}')" title="Titel ändern"
-              class="w-5 h-5 rounded-[6px] hover:bg-white text-[#8C7D75] hover:text-[#3C2A21] flex items-center justify-center text-[10px]">
-              ✎
-            </button>
-            <button onclick="event.stopPropagation(); deleteNoteById('${note.id}')" title="Notiz löschen"
-              class="w-5 h-5 rounded-[6px] hover:bg-[#FDEAE3] text-[#8C7D75] hover:text-[#3C2A21] flex items-center justify-center text-[10px]">
-              ✕
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
     // =================================================================
-    // VOLLBILD-NOTIZ-ANSICHT (ÖFFNEN, BEARBEITEN, AUTO-SAVE)
+    // VOLLBILD-NOTIZ ÖFFNEN & BEARBEITEN
     // =================================================================
     function openNoteFull(noteId) {
       const note = notes.find(n => n.id === noteId);
@@ -959,44 +1256,43 @@
       activeNoteId = note.id;
       activeFolderContextId = note.folderId || null;
 
-      // Ansichten umschalten: Startseite ausblenden, Vollbild-Notiz einblenden
       document.getElementById('dashboardView').classList.add('hidden');
       document.getElementById('noteFullView').classList.remove('hidden');
+      toggleSidebar(false);
 
-      // Ordner-Dropdown im Vollbild befüllen
+      // Ordner-Dropdown befüllen
       const folderSelect = document.getElementById('fullNoteFolderSelect');
       folderSelect.innerHTML = `<option value="">Ohne Ordner (Oberste Ebene)</option>` +
-        folders.map(f => `<option value="${f.id}" ${f.id === note.folderId ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('');
+        folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+      folderSelect.value = note.folderId || '';
 
-      // Stimmungs-Dropdown im Vollbild befüllen
+      // Stimmungs-Dropdown befüllen
       const moodSelect = document.getElementById('fullNoteMoodSelect');
       moodSelect.innerHTML = `<option value="">Keine Stimmung</option>` +
-        MOOD_OPTIONS.map(m => `<option value="${m}" ${m === note.mood ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('');
+        MOOD_OPTIONS.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      moodSelect.value = note.mood || '';
 
-      // Felder füllen
       document.getElementById('fullNoteTitleInput').value = note.title || '';
       document.getElementById('fullNoteEditor').innerHTML = note.content || '';
-      updateBreadcrumbAndTimestamp(note);
 
-      toggleSidebar(false);
+      updateBreadcrumbAndTimestamp(note);
       renderSidebarTree();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function updateBreadcrumbAndTimestamp(note) {
       const folder = folders.find(f => f.id === note.folderId);
-      document.getElementById('breadcrumbFolder').textContent = folder ? folder.name : 'Oberste Ebene';
+      document.getElementById('breadcrumbFolder').textContent = folder ? folder.name : 'Ohne Ordner';
       document.getElementById('breadcrumbTitle').textContent = note.title || 'Unbenannte Notiz';
 
       const dateObj = note.updatedAt ? new Date(note.updatedAt) : new Date();
-      const formatted = dateObj.toLocaleDateString('de-DE', {
+      const formatted = dateObj.toLocaleString('de-DE', {
         day: '2-digit',
         month: '2-digit',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit'
       });
-      document.getElementById('fullNoteUpdatedAt').textContent = `Zuletzt bearbeitet: ${formatted}`;
+      document.getElementById('fullNoteUpdatedAt').textContent = `Zuletzt bearbeitet: ${formatted} Uhr`;
     }
 
     function handleFullNoteEdit() {
@@ -1008,72 +1304,79 @@
       note.content = document.getElementById('fullNoteEditor').innerHTML;
       note.updatedAt = new Date().toISOString();
 
-      saveData();
       updateBreadcrumbAndTimestamp(note);
       renderSidebarTree();
+      setSyncStatus('saving');
 
-      const badge = document.getElementById('saveStatusBadge');
-      badge.textContent = 'Gespeichert ✓';
+      clearTimeout(autoSaveDebounceTimer);
+      autoSaveDebounceTimer = setTimeout(() => {
+        upsertNoteToSupabase(note);
+      }, 600);
     }
 
-    function handleFullNoteMetaChange() {
+    async function handleFullNoteMetaChange() {
       if (!activeNoteId) return;
       const note = notes.find(n => n.id === activeNoteId);
       if (!note) return;
 
       const newFolderId = document.getElementById('fullNoteFolderSelect').value || null;
+      const newMood = document.getElementById('fullNoteMoodSelect').value || '';
+
       note.folderId = newFolderId;
-      const folder = folders.find(f => f.id === newFolderId);
-      if (folder) {
-        note.area = folder.area;
-        folder.isOpen = true;
+      note.mood = newMood;
+      if (newFolderId) {
+        const targetFolder = folders.find(f => f.id === newFolderId);
+        if (targetFolder) {
+          targetFolder.isOpen = true;
+          note.area = targetFolder.area || inferAreaFromFolderName(targetFolder.name);
+        }
       }
-      note.mood = document.getElementById('fullNoteMoodSelect').value || '';
       note.updatedAt = new Date().toISOString();
 
-      saveData();
       updateBreadcrumbAndTimestamp(note);
       renderSidebarTree();
-      showToast('Änderung gespeichert');
+      await upsertNoteToSupabase(note);
     }
 
     // Formatierungs-Hilfen im Vollbild-Editor
-    function execEditorCmd(command) {
+    function execEditorCmd(cmd) {
       document.getElementById('fullNoteEditor').focus();
-      document.execCommand(command, false, null);
+      document.execCommand(cmd, false, null);
       handleFullNoteEdit();
     }
 
     function insertSubheading() {
-      const editor = document.getElementById('fullNoteEditor');
-      editor.focus();
-      document.execCommand('formatBlock', false, '<h2>');
+      document.getElementById('fullNoteEditor').focus();
+      document.execCommand('formatBlock', false, '<h3>');
       handleFullNoteEdit();
     }
 
     function insertChecklistItem() {
       const editor = document.getElementById('fullNoteEditor');
       editor.focus();
-      const row = document.createElement('div');
-      row.className = 'checklist-row';
-      row.innerHTML = `<input type="checkbox" class="mt-1 accent-[#3C2A21]" /> <span>Neuer Punkt...</span>`;
-      editor.appendChild(row);
+      document.execCommand(
+        'insertHTML',
+        false,
+        '<div class="flex items-center gap-2 my-1"><input type="checkbox" class="rounded accent-[#3C2A21]" /><span>Aufgabe...</span></div>'
+      );
       handleFullNoteEdit();
     }
 
     // =================================================================
     // NEUE NOTIZ / TAGEBUCHEINTRAG / ORDNER ANLEGEN & LÖSCHEN
     // =================================================================
-    function createNewNote(folderId = null, defaultArea = 'Notizen & Planner') {
-      const folder = folders.find(f => f.id === folderId);
-      if (folder) {
-        folder.isOpen = true;
+    async function createNewNote(folderId = null, defaultArea = 'Notizen & Planner') {
+      if (!currentUser) return;
+
+      const targetFolder = folderId ? folders.find(f => f.id === folderId) : null;
+      if (targetFolder) {
+        targetFolder.isOpen = true;
       }
 
       const newNote = {
-        id: 'n-' + Date.now(),
-        folderId: folder ? folder.id : null,
-        area: folder ? folder.area : defaultArea,
+        id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        folderId: targetFolder ? targetFolder.id : null,
+        area: targetFolder ? (targetFolder.area || inferAreaFromFolderName(targetFolder.name)) : defaultArea,
         mood: '',
         title: 'Neue Notiz',
         content: '',
@@ -1081,24 +1384,43 @@
       };
 
       notes.unshift(newNote);
-      saveData();
       renderAll();
       openNoteFull(newNote.id);
+      await upsertNoteToSupabase(newNote);
+    }
 
-      setTimeout(() => {
-        const titleInput = document.getElementById('fullNoteTitleInput');
-        titleInput.focus();
-        titleInput.select();
-      }, 60);
+    async function deleteActiveNote() {
+      if (!activeNoteId || !currentUser) return;
+      const idToDelete = activeNoteId;
+
+      notes = notes.filter(n => n.id !== idToDelete);
+      goHome();
+      showToast('Notiz gelöscht');
+
+      const { error } = await supabaseClient
+        .from('notes')
+        .delete()
+        .eq('id', idToDelete)
+        .eq('user_id', currentUser.id);
+
+      if (error) {
+        console.error(error);
+        showToast('Fehler beim Löschen in der Cloud');
+      }
     }
 
     function renderQuickMoodButtons() {
-      const group = document.getElementById('quickMoodGroup');
-      group.innerHTML = MOOD_OPTIONS.map(mood => {
-        const isActive = mood === selectedQuickMood;
+      const container = document.getElementById('quickMoodGroup');
+      if (!container) return;
+      container.innerHTML = MOOD_OPTIONS.map(mood => {
+        const isSelected = mood === selectedQuickMood;
         return `
-          <button type="button" onclick="selectQuickMood('${mood.replace(/'/g, "\\'")}')"
-            class="nook-transition text-xs px-3 py-1.5 rounded-full ${isActive ? 'bg-[#3C2A21] text-white font-medium' : 'bg-white/85 hover:bg-white text-[#3C2A21]'}">
+          <button type="button" onclick="selectQuickMood('${escapeHtml(mood)}')"
+            class="nook-transition px-3 py-1.5 rounded-full text-xs ${
+              isSelected
+                ? 'bg-[#3C2A21] text-white font-medium shadow-sm'
+                : 'bg-white/85 hover:bg-white text-[#594338]'
+            }">
             ${escapeHtml(mood)}
           </button>
         `;
@@ -1110,69 +1432,61 @@
       renderQuickMoodButtons();
     }
 
-    function saveQuickJournal() {
+    async function saveQuickJournal() {
+      if (!currentUser) return;
+
       const titleInput = document.getElementById('quickJournalTitle');
       const bodyInput = document.getElementById('quickJournalBody');
       const folderSelect = document.getElementById('quickJournalFolder');
 
-      const bodyText = bodyInput.value.trim();
-      const todayShort = new Date().toLocaleDateString('de-DE');
-      const title = titleInput.value.trim() || `Tagebuch – ${todayShort}`;
+      const rawTitle = titleInput.value.trim();
+      const rawBody = bodyInput.value.trim();
 
-      if (!bodyText) {
-        showToast('Schreib zuerst einen kleinen Gedanken auf.');
-        bodyInput.focus();
+      if (!rawTitle && !rawBody) {
+        showToast('Bitte gib einen Titel oder Text ein.');
         return;
       }
 
-      const chosenFolderId = folderSelect.value || null;
-      const folder = folders.find(f => f.id === chosenFolderId);
-      if (folder) folder.isOpen = true;
+      const todayLabel = new Date().toLocaleDateString('de-DE', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
 
-      const htmlBody = bodyText
+      const selectedFolderId = folderSelect.value || null;
+      const targetFolder = selectedFolderId ? folders.find(f => f.id === selectedFolderId) : null;
+      if (targetFolder) {
+        targetFolder.isOpen = true;
+      }
+
+      const formattedHtml = rawBody
         .split('\n')
-        .map(line => `<p>${escapeHtml(line) || '<br>'}</p>`)
+        .map(line => line.trim() ? `<p>${escapeHtml(line)}</p>` : '<p><br></p>')
         .join('');
 
       const newEntry = {
-        id: 'n-' + Date.now(),
-        folderId: chosenFolderId,
-        area: folder ? folder.area : 'Notizen & Planner',
+        id: 'j-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        folderId: selectedFolderId,
+        area: targetFolder ? (targetFolder.area || 'Notizen & Planner') : 'Notizen & Planner',
         mood: selectedQuickMood,
-        title: title,
-        content: htmlBody,
+        title: rawTitle || `Tagebuch – ${todayLabel}`,
+        content: formattedHtml,
         updatedAt: new Date().toISOString()
       };
 
       notes.unshift(newEntry);
-      saveData();
-
       titleInput.value = '';
       bodyInput.value = '';
+
       renderAll();
       showToast('Tagebucheintrag gespeichert ✨');
-    }
-
-    function deleteActiveNote() {
-      if (!activeNoteId) return;
-      deleteNoteById(activeNoteId);
-    }
-
-    function deleteNoteById(noteId) {
-      notes = notes.filter(n => n.id !== noteId);
-      saveData();
-      if (activeNoteId === noteId) {
-        goHome();
-      } else {
-        renderAll();
-      }
-      showToast('Notiz gelöscht');
+      await upsertNoteToSupabase(newEntry);
     }
 
     // Ordner Modal
     function openFolderModal() {
-      document.getElementById('newFolderName').value = '';
       const modal = document.getElementById('folderModal');
+      document.getElementById('newFolderName').value = '';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       setTimeout(() => document.getElementById('newFolderName').focus(), 50);
@@ -1184,179 +1498,207 @@
       modal.classList.remove('flex');
     }
 
-    function handleFolderSubmit(e) {
+    async function handleFolderSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('newFolderName').value.trim();
-      const area = document.getElementById('newFolderArea').value;
+      if (!currentUser) return;
+
+      const nameInput = document.getElementById('newFolderName');
+      const areaSelect = document.getElementById('newFolderArea');
+      const name = nameInput.value.trim();
       if (!name) return;
 
       const newFolder = {
-        id: 'f-' + Date.now(),
+        id: 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         name,
-        area,
+        area: areaSelect.value,
         isOpen: true
       };
 
       folders.push(newFolder);
       activeFolderContextId = newFolder.id;
-      saveData();
       closeFolderModal();
       renderAll();
       showToast(`Ordner „${name}“ erstellt`);
+      await upsertFolderToSupabase(newFolder);
     }
 
-    function deleteFolder(folderId) {
-      // Notizen im gelöschten Ordner werden sicher auf die oberste Ebene verschoben
-      notes.forEach(n => {
-        if (n.folderId === folderId) n.folderId = null;
-      });
+    async function deleteFolder(folderId) {
+      if (!currentUser) return;
+      const folder = folders.find(f => f.id === folderId);
+      if (!folder) return;
+
       folders = folders.filter(f => f.id !== folderId);
-      if (activeFolderContextId === folderId) activeFolderContextId = null;
-      saveData();
+      const affectedNotes = notes.filter(n => n.folderId === folderId);
+      affectedNotes.forEach(n => { n.folderId = null; });
+
+      if (activeNoteId) {
+        const currentNote = notes.find(n => n.id === activeNoteId);
+        if (currentNote) updateBreadcrumbAndTimestamp(currentNote);
+      }
+
       renderAll();
-      showToast('Ordner entfernt (Notizen blieben erhalten)');
+      showToast(`Ordner „${folder.name}“ entfernt`);
+
+      await supabaseClient
+        .from('folders')
+        .delete()
+        .eq('id', folderId)
+        .eq('user_id', currentUser.id);
+
+      for (const n of affectedNotes) {
+        await upsertNoteToSupabase(n);
+      }
     }
 
     // Umbenennen Modal
     function openRenameModal(type, id) {
       renameTarget = { type, id };
+      const modal = document.getElementById('renameModal');
       const input = document.getElementById('renameInput');
+      const titleEl = document.getElementById('renameModalTitle');
+
       if (type === 'folder') {
         const f = folders.find(item => item.id === id);
         if (!f) return;
-        document.getElementById('renameModalTitle').textContent = 'Ordner umbenennen';
+        titleEl.textContent = 'Ordner umbenennen';
         input.value = f.name;
       } else {
         const n = notes.find(item => item.id === id);
         if (!n) return;
-        document.getElementById('renameModalTitle').textContent = 'Notiz umbenennen';
-        input.value = n.title;
+        titleEl.textContent = 'Notiz umbenennen';
+        input.value = n.title || '';
       }
-      const modal = document.getElementById('renameModal');
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => { input.focus(); input.select(); }, 50);
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 50);
     }
 
     function closeRenameModal() {
+      renameTarget = null;
       const modal = document.getElementById('renameModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      renameTarget = null;
     }
 
-    function handleRenameSubmit(e) {
+    async function handleRenameSubmit(e) {
       e.preventDefault();
-      if (!renameTarget) return;
-      const newVal = document.getElementById('renameInput').value.trim();
-      if (!newVal) return;
+      if (!renameTarget || !currentUser) return;
+
+      const newName = document.getElementById('renameInput').value.trim();
+      if (!newName) return;
 
       if (renameTarget.type === 'folder') {
-        const f = folders.find(item => item.id === renameTarget.id);
-        if (f) f.name = newVal;
-      } else {
-        const n = notes.find(item => item.id === renameTarget.id);
-        if (n) {
-          n.title = newVal;
-          if (activeNoteId === n.id) {
-            document.getElementById('fullNoteTitleInput').value = newVal;
-            updateBreadcrumbAndTimestamp(n);
+        const folder = folders.find(f => f.id === renameTarget.id);
+        if (folder) {
+          folder.name = newName;
+          closeRenameModal();
+          renderAll();
+          if (activeNoteId) {
+            const activeNote = notes.find(n => n.id === activeNoteId);
+            if (activeNote) updateBreadcrumbAndTimestamp(activeNote);
           }
+          showToast('Ordner umbenannt');
+          await upsertFolderToSupabase(folder);
+        }
+      } else {
+        const note = notes.find(n => n.id === renameTarget.id);
+        if (note) {
+          note.title = newName;
+          note.updatedAt = new Date().toISOString();
+          closeRenameModal();
+          renderAll();
+          showToast('Notiz umbenannt');
+          await upsertNoteToSupabase(note);
         }
       }
-
-      saveData();
-      closeRenameModal();
-      renderAll();
-      showToast('Umbenannt');
     }
 
-    function resetDemoData() {
-      folders = JSON.parse(JSON.stringify(defaultFolders));
-      notes = JSON.parse(JSON.stringify(defaultNotes));
-      activeFolderContextId = null;
-      saveData();
-      goHome();
-      showToast('Start-Vorlagen wiederhergestellt');
+    function updateAreaCounts() {
+      const areas = [
+        'Notizen & Planner',
+        'Studium & Lernwelt',
+        'Finanzen & Orga',
+        'Projekte & Kreatives'
+      ];
+
+      areas.forEach(area => {
+        const countEl = document.getElementById(`count-${area}`);
+        if (!countEl) return;
+        const count = notes.filter(n => {
+          const folder = folders.find(f => f.id === n.folderId);
+          return (folder && (folder.name === area || folder.area === area)) || n.area === area;
+        }).length;
+        countEl.textContent = count === 1 ? '1 Eintrag' : `${count} Einträge`;
+      });
     }
 
-    // =================================================================
-    // DASHBOARD-ELEMENTE RENDERN
-    // =================================================================
     function renderAll() {
       renderSidebarTree();
-      renderDashboardCounts();
       renderQuickJournalFolderOptions();
       renderRecentNotes();
-    }
-
-    function renderDashboardCounts() {
-      const areas = ['Notizen & Planner', 'Studium & Lernwelt', 'Finanzen & Orga', 'Projekte & Kreatives'];
-      areas.forEach(area => {
-        const count = notes.filter(n => n.area === area).length;
-        const el = document.getElementById('count-' + area);
-        if (el) el.textContent = count === 1 ? '1 Eintrag' : `${count} Einträge`;
-      });
-
-      const totalEl = document.getElementById('totalCountDisplay');
-      if (totalEl) {
-        totalEl.textContent = notes.length === 1 ? '1 Eintrag' : `${notes.length} Einträge`;
-      }
+      updateAreaCounts();
     }
 
     function renderQuickJournalFolderOptions() {
       const select = document.getElementById('quickJournalFolder');
+      if (!select) return;
+      const currentVal = select.value;
       select.innerHTML =
         folders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('') +
-        `<option value="">Ohne Ordner (Oberste Ebene)</option>`;
+        `<option value="">Ohne Ordner</option>`;
+      if (currentVal && folders.some(f => f.id === currentVal)) {
+        select.value = currentVal;
+      }
     }
 
     function renderRecentNotes() {
       const container = document.getElementById('recentNotesList');
+      if (!container) return;
+
       const sorted = [...notes]
         .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
         .slice(0, 4);
 
       if (sorted.length === 0) {
-        container.innerHTML = `<p class="text-xs text-[#8C7D75] py-4 text-center">Noch keine Notizen vorhanden.</p>`;
+        container.innerHTML = `
+          <div class="rounded-[16px] bg-[#F3F2F0] p-4 text-center text-xs text-[#8C7D75]">
+            Noch keine Notizen vorhanden. Starte oben mit deinem ersten Eintrag!
+          </div>
+        `;
         return;
       }
 
       container.innerHTML = sorted.map(note => {
         const folder = folders.find(f => f.id === note.folderId);
-        const preview = stripHtml(note.content) || 'Leere Notiz – klicken zum Schreiben';
+        const plainPreview = (note.content || '').replace(/<[^>]+>/g, ' ').trim().slice(0, 85);
         return `
-          <div onclick="openNoteFull('${note.id}')"
-            class="nook-transition cursor-pointer rounded-[15px] bg-[#F3F2F0] hover:bg-[#EAE8E4] px-4 py-3">
+          <button type="button" onclick="openNoteFull('${note.id}')"
+            class="nook-transition w-full text-left p-3.5 rounded-[16px] bg-[#FAF9F7] hover:bg-[#F3F2F0] border border-[#EAE6E1] block">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-semibold text-[#3C2A21] truncate">${escapeHtml(note.title || 'Unbenannt')}</h3>
-              ${note.mood ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FDEAE3] text-[#3C2A21] flex-shrink-0">${escapeHtml(note.mood)}</span>` : ''}
+              <span class="font-medium text-xs sm:text-sm text-[#3C2A21] truncate">
+                ${escapeHtml(note.title || 'Unbenannte Notiz')}
+              </span>
+              ${note.mood
+                ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FDEAE3] text-[#594338] flex-shrink-0">${escapeHtml(note.mood)}</span>`
+                : ''
+              }
             </div>
-            <p class="text-xs text-[#8C7D75] truncate mt-0.5">${escapeHtml(preview)}</p>
-            <div class="mt-1.5 flex items-center justify-between text-[10px] text-[#8C7D75]">
-              <span>${folder ? escapeHtml(folder.name) : 'Oberste Ebene'}</span>
-              <span>Vollbild öffnen →</span>
-            </div>
-          </div>
+            <p class="text-[11px] text-[#8C7D75] truncate mt-1">
+              ${escapeHtml(plainPreview || 'Leere Notiz öffnen...')}
+            </p>
+            <span class="block text-[10px] text-[#A99C95] mt-1.5">
+              ${folder ? `Ordner: ${escapeHtml(folder.name)}` : 'Ohne Ordner'}
+            </span>
+          </button>
         `;
       }).join('');
     }
 
-    // Hilfsfunktionen
-    function stripHtml(html) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html || '';
-      return (tmp.textContent || tmp.innerText || '').trim();
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
+    // App initialisieren
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
