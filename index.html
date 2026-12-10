@@ -2981,23 +2981,30 @@
 
       container.innerHTML = sorted.map(note => {
         const folder = folders.find(f => f.id === note.folderId);
-        const plainPreview = (note.content || '').replace(/<[^>]+>/g, ' ').trim().slice(0, 85);
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = note.content || '';
+        const plainPreview = (tempDiv.textContent || tempDiv.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 85);
+        const moodList = parseMoodList(note.mood);
+
         return `
           <button type="button" onclick="openNoteFull('${note.id}')"
-            class="nook-transition w-full text-left p-3.5 rounded-[16px] bg-[#FAF9F7] hover:bg-[#F3F2F0] border border-[#EAE6E1] block">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-medium text-xs sm:text-sm text-[#3C2A21] truncate">
-                ${escapeHtml(note.title || 'Unbenannte Notiz')}
-              </span>
-              ${note.mood
-                ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FDEAE3] text-[#594338] flex-shrink-0">${escapeHtml(note.mood)}</span>`
-                : ''
-              }
+            class="nook-transition w-full text-left p-3.5 rounded-[16px] bg-[#FAF9F7] hover:bg-[#F3F2F0] border border-[#EAE6E1] block overflow-hidden">
+            <div class="font-medium text-xs sm:text-sm text-[#3C2A21] truncate">
+              ${escapeHtml(note.title || 'Unbenannte Notiz')}
             </div>
-            <p class="text-[11px] text-[#8C7D75] truncate mt-1">
+            ${moodList.length > 0 ? `
+              <div class="flex flex-wrap gap-1 mt-1.5">
+                ${moodList.map(m => `
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FDEAE3] text-[#594338] max-w-full truncate">
+                    ${escapeHtml(m)}
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+            <p class="text-[11px] text-[#8C7D75] truncate mt-1.5">
               ${escapeHtml(plainPreview || 'Leere Notiz öffnen...')}
             </p>
-            <span class="block text-[10px] text-[#A99C95] mt-1.5">
+            <span class="block text-[10px] text-[#A99C95] mt-1.5 truncate">
               ${folder ? `Ordner: ${escapeHtml(folder.name)}` : 'Ohne Ordner'}
             </span>
           </button>
