@@ -56,69 +56,71 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(60, 42, 33, 0.06);
     }
+    #fullNoteEditor {
+      display: block !important;
+      line-height: 1.7;
+    }
     #fullNoteEditor:empty::before {
       content: attr(data-placeholder);
       color: #B8AEA6;
       pointer-events: none;
     }
-    /* Einheitliche, ruhige Absätze, Stichpunkte & Checklisten im Editor */
+    /* Einheitlicher, ruhiger Abstand für alle Absätze, Stichpunkte & Checklisten */
     #fullNoteEditor p,
     #fullNoteEditor div {
-      margin: 0 0 0.35rem 0;
-      line-height: 1.65;
+      display: block !important;
+      margin: 0 0 0.4rem 0 !important;
+      line-height: 1.7 !important;
+      width: 100%;
     }
     #fullNoteEditor h3 {
+      display: block !important;
       font-family: 'Urbanist', sans-serif;
       font-weight: 500;
       font-size: 1.3rem;
-      margin: 0.9rem 0 0.4rem 0;
+      margin: 0.9rem 0 0.4rem 0 !important;
       color: #3C2A21;
     }
     #fullNoteEditor ul {
+      display: block !important;
       list-style-type: disc;
-      padding-left: 1.35rem;
-      margin: 0.25rem 0 0.5rem 0;
+      padding-left: 1.4rem;
+      margin: 0 0 0.45rem 0 !important;
     }
     #fullNoteEditor li {
-      margin: 0 0 0.25rem 0;
-      line-height: 1.65;
+      display: list-item !important;
+      margin: 0 0 0.3rem 0 !important;
+      line-height: 1.7 !important;
     }
+    /* Checklisten-Zeile ohne Flex-Spalten-Bug */
     #fullNoteEditor .nook-check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      margin: 0 0 0.3rem 0;
-      line-height: 1.65;
+      display: block !important;
+      position: relative;
+      padding-left: 1.65rem;
+      margin: 0 0 0.4rem 0 !important;
+      line-height: 1.7 !important;
     }
     #fullNoteEditor .nook-check-row input[type="checkbox"] {
-      margin-top: 0.32rem;
+      position: absolute;
+      left: 0;
+      top: 0.32rem;
       width: 15px;
       height: 15px;
       accent-color: #3C2A21;
       cursor: pointer;
-      flex-shrink: 0;
-    }
-    #fullNoteEditor .nook-check-text {
-      flex: 1;
-      min-width: 0;
     }
     #fullNoteEditor .nook-check-row.is-checked .nook-check-text {
       text-decoration: line-through;
       color: #9C8E86;
     }
-    /* Inline Pastell-Marker: niemals Umbruch, überlappt & mischt Farben sauber */
-    #fullNoteEditor .nook-hl,
-    #fullNoteEditor span[style*="background"] {
+    /* Pastell-Markierungen: exakt gleiche Umrandung & Höhe bei jedem Wort */
+    #fullNoteEditor .nook-hl {
       display: inline !important;
-      padding: 0.05em 0.16em;
-      border-radius: 4px;
-    /* Repariert alte gespeicherte inline-block- oder Spalten-Fragmente */
-    #fullNoteEditor div[style*="inline"],
-    #fullNoteEditor span[style*="inline-block"] {
-      display: inline !important;
-    }
-    #fullNoteEditor div:not(.nook-check-row) {
-      display: block !important;
+      padding: 2px 5px !important;
+      border-radius: 5px !important;
+      line-height: inherit !important;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
   </style>
 </head>
@@ -137,28 +139,20 @@
       <div class="flex flex-col items-center text-center mb-6">
         <div class="w-20 h-16 mb-2">
           <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-            <!-- Lavendelfarbene Wolke -->
             <path d="M26 74C16.6112 74 9 66.3888 9 57C9 48.6275 15.0533 41.6667 23.0245 40.2576C25.8306 30.9293 34.4773 24.132 44.7 24.132C53.8726 24.132 61.7611 29.5922 65.3025 37.45C67.8022 36.1825 70.6276 35.465 73.6 35.465C83.6148 35.465 91.733 43.5832 91.733 53.598C91.733 54.7924 91.6175 55.96 91.3971 57.0904C96.8128 58.9807 100.8 64.125 100.8 70.1688C100.8 77.9145 94.5208 84.1938 86.775 84.1938H28.2667C23.2593 84.1938 19.2 80.1345 19.2 75.1271" fill="#E3DCEB"/>
-            <!-- Leicht geneigtes rosa Notizbuch -->
             <g transform="rotate(-6.5 60 52)">
-              <!-- Buchkörper -->
               <rect x="34" y="19" width="46" height="63" rx="10.5" fill="#ECC1B8"/>
-              <!-- Gelbes Gummiband rechts -->
               <rect x="69" y="19" width="5.2" height="63" fill="#F2E4A8"/>
-              <!-- Buchrücken links -->
               <rect x="34" y="19" width="12.5" height="63" rx="6.25" fill="#DFA79D"/>
-              <!-- Weiße Bindungs-Punkte -->
               <circle cx="40.25" cy="30" r="2.7" fill="#FAF8F5"/>
               <circle cx="40.25" cy="44.5" r="2.7" fill="#FAF8F5"/>
               <circle cx="40.25" cy="59" r="2.7" fill="#FAF8F5"/>
               <circle cx="40.25" cy="73.5" r="2.7" fill="#FAF8F5"/>
-              <!-- Niedliches Gesicht -->
               <circle cx="53.5" cy="46.5" r="2.4" fill="#4D3B32"/>
               <circle cx="64.5" cy="46.5" r="2.4" fill="#4D3B32"/>
               <ellipse cx="50.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
               <ellipse cx="67.5" cy="51.5" rx="3.1" ry="1.8" fill="#F4CDC6" opacity="0.9"/>
               <path d="M56.2 51.2C57.5 53.1 60.5 53.1 61.8 51.2" stroke="#4D3B32" stroke-width="2.1" stroke-linecap="round"/>
-              <!-- Gelbes Herzchen -->
               <path d="M59 66.5C59 66.5 53.3 62.6 53.3 58.9C53.3 57.1 54.7 55.8 56.4 55.8C57.5 55.8 58.5 56.4 59 57.3C59.5 56.4 60.5 55.8 61.6 55.8C63.3 55.8 64.7 57.1 64.7 58.9C64.7 62.6 59 66.5 59 66.5Z" fill="#F2E4A8"/>
             </g>
           </svg>
@@ -169,7 +163,6 @@
 
       <!-- Auth Card -->
       <div class="bg-white border border-[#EAE6E1] rounded-[26px] p-6 sm:p-8 shadow-[0_6px_28px_rgba(60,42,33,0.04)]">
-        <!-- Tab-Umschalter: Anmelden / Konto erstellen -->
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-[15px] bg-[#F3F2F0] mb-6">
           <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')"
             class="nook-transition py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-white text-[#3C2A21] shadow-sm">
@@ -181,7 +174,6 @@
           </button>
         </div>
 
-        <!-- E-Mail-Bestätigungsbox -->
         <div id="emailConfirmBox" class="hidden mb-5 rounded-[18px] bg-[#EAE6F3] p-4 text-xs text-[#3C2A21] space-y-2.5">
           <p class="font-urbanist-500 text-sm text-[#3C2A21]">Fast geschafft! ✨</p>
           <p class="leading-relaxed text-[#594338]">
@@ -195,10 +187,8 @@
           </div>
         </div>
 
-        <!-- Fehlermeldung / Hinweisbox -->
         <div id="authMessageBox" class="hidden mb-4 rounded-[14px] px-4 py-3 text-xs leading-relaxed"></div>
 
-        <!-- Auth Formular -->
         <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
           <div id="signupNameField" class="hidden">
             <label for="authDisplayName" class="block text-xs text-[#8C7D75] mb-1.5">Dein Vorname / Name</label>
@@ -247,7 +237,6 @@
         </form>
       </div>
 
-      <!-- Dezenter Impressum-Hinweis unten auf dem Auth-Screen -->
       <p class="text-center text-[11px] text-[#8C7D75] mt-6">
         Siyona Wongkongkaew • Ketziner Str. 100, 14476 Potsdam •
         <a href="mailto:wongkongkaew.siyona@gmail.com" class="underline underline-offset-2">wongkongkaew.siyona@gmail.com</a>
@@ -264,7 +253,6 @@
   <aside id="leftSidebar"
     class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[290px] sm:w-[305px] flex-shrink-0 bg-[#F5F3F0] border-r border-[#EAE6E1] flex flex-col transform -translate-x-full lg:translate-x-0 nook-transition">
 
-    <!-- 1. LOGO GANZ OBEN IN DER SEITENLEISTE (Klick führt zurück zur Startseite) -->
     <div class="px-5 pt-5 pb-4 border-b border-[#EAE6E1]">
       <button onclick="goHome()" class="flex items-center gap-3 text-left group w-full focus:outline-none" title="Zurück zur Startseite">
         <div class="w-13 h-11 flex-shrink-0 nook-transition group-hover:scale-105">
@@ -298,7 +286,6 @@
       </button>
     </div>
 
-    <!-- 2. KOMPAKTE AKTIONSLEISTE -->
     <div class="px-4 py-2.5 border-b border-[#EAE6E1] flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5">
         <button onclick="openFolderModal()" title="Neuen Ordner anlegen"
@@ -318,7 +305,6 @@
         </button>
       </div>
 
-      <!-- Alle Ordner ein-/ausklappen -->
       <button onclick="toggleAllFolders()" id="toggleAllBtn" title="Alle Ordner ein-/ausklappen"
         class="nook-transition p-1.5 rounded-[10px] hover:bg-white text-[#8C7D75] hover:text-[#3C2A21]">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -327,18 +313,14 @@
       </button>
     </div>
 
-    <!-- 3. DATEIEXPLORER-SUCHE -->
     <div class="px-4 py-2.5 border-b border-[#EAE6E1]">
       <input id="sidebarSearch" type="text" oninput="renderSidebarTree()" placeholder="Ordner &amp; Notizen durchsuchen..."
         class="w-full px-3 py-1.5 rounded-[11px] bg-white text-xs text-[#3C2A21] placeholder-[#A99C95] border border-[#EAE6E1] focus:outline-none focus:ring-2 focus:ring-[#3C2A21]/10" />
     </div>
 
-    <!-- 4. BAUMSTRUKTUR DER ORDNER & NOTIZEN -->
     <div id="sidebarTreeContainer" class="flex-1 overflow-y-auto px-3 py-3 space-y-1 text-xs">
-      <!-- Wird dynamisch per JavaScript gerendert -->
     </div>
 
-    <!-- 5. UNTERE LEISTE IM DATEIEXPLORER -->
     <div class="px-4 py-3 border-t border-[#EAE6E1] bg-[#EFECE8]/70 space-y-2">
       <div class="flex items-center justify-between px-3 py-2 rounded-[13px] bg-white/90 border border-[#EAE6E1]">
         <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
@@ -350,7 +332,6 @@
         <span id="sidebarStats" class="text-[11px] text-[#8C7D75]">0 Notizen</span>
       </div>
 
-      <!-- Mein Konto Menüpunkt -->
       <button type="button" onclick="openAccountModal()"
         class="nook-transition w-full flex items-center justify-between px-3 py-2 rounded-[13px] bg-white/90 hover:bg-[#EAE6F3]/80 border border-[#EAE6E1] text-left">
         <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
@@ -362,7 +343,6 @@
         <span class="text-[11px] text-[#8C7D75]">Verwalten →</span>
       </button>
 
-      <!-- Als App installieren Button -->
       <button type="button" id="installAppSidebarBtn" onclick="triggerInstallApp()"
         class="nook-transition w-full flex items-center justify-between px-3 py-2 rounded-[13px] bg-[#EAE6F3]/75 hover:bg-[#EAE6F3] border border-[#EAE6E1] text-left">
         <div class="flex items-center gap-2 text-xs font-medium text-[#3C2A21]">
@@ -374,7 +354,6 @@
         <span class="text-[11px] text-[#8C7D75]">PWA</span>
       </button>
 
-      <!-- Eingeloggter Account & Ausloggen -->
       <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-[13px] bg-[#FDEAE3]/65 border border-[#EAE6E1]">
         <div class="min-w-0">
           <span class="block text-[10px] text-[#8C7D75]">Angemeldet als</span>
@@ -416,7 +395,6 @@
          =============================================================== -->
     <div id="dashboardView" class="relative max-w-5xl w-full mx-auto px-4 sm:px-8 lg:px-10 pt-6 sm:pt-10 pb-12 flex-1">
 
-      <!-- Dekorative sanfte Lavendel-Form oben rechts -->
       <div aria-hidden="true" class="pointer-events-none absolute top-0 right-4 sm:right-10 w-44 sm:w-64 h-20 sm:h-28 bg-[#EAE6F3] rounded-bl-[36px] rounded-br-[22px] opacity-85 -z-10"></div>
 
       <!-- BEGRÜSSUNG & METADATEN-BADGES -->
@@ -429,7 +407,6 @@
             </h1>
           </div>
 
-          <!-- 3 Info-Badges -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full xl:w-auto">
             <div class="bg-[#F3F2F0] rounded-[16px] px-4 py-3">
               <span class="block text-[11px] text-[#8C7D75]">Heute</span>
@@ -461,7 +438,6 @@
         </div>
 
         <div id="areasGridContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
-          <!-- Wird dynamisch mit deinen Standard- und eigenen Bereichen gerendert -->
         </div>
       </section>
 
@@ -482,11 +458,9 @@
             Wähle deine aktuelle Stimmung und halte deine Gedanken fest – der Eintrag erscheint sofort links in deinem Ordner und lässt sich jederzeit im Vollbild öffnen.
           </p>
 
-          <!-- Erweiterte Stimmungs-Auswahl -->
           <div class="mb-4">
             <span class="block text-[11px] text-[#8C7D75] mb-2">Wie fühlst du dich gerade?</span>
             <div class="flex flex-wrap gap-1.5" id="quickMoodGroup">
-              <!-- Wird dynamisch aus MOOD_OPTIONS gerendert -->
             </div>
           </div>
 
@@ -525,7 +499,6 @@
             </div>
 
             <div id="recentNotesList" class="mt-3.5 space-y-2.5">
-              <!-- Die 4 aktuellsten Einträge -->
             </div>
           </div>
 
@@ -542,7 +515,6 @@
               </select>
             </div>
 
-            <!-- Neue Aufgabe hinzufügen -->
             <form onsubmit="handleAddTodo(event)" class="mt-3.5 space-y-2">
               <div class="flex gap-2">
                 <input id="newTodoInput" type="text" placeholder="Neue Aufgabe hinzufügen..."
@@ -556,14 +528,11 @@
                 <span class="text-[11px] text-[#8C7D75]">Bereich zuordnen:</span>
                 <select id="newTodoAreaSelect"
                   class="text-xs bg-[#FAF9F7] text-[#3C2A21] px-2.5 py-1 rounded-[10px] border border-[#EAE6E1] focus:outline-none">
-                  <!-- Wird mit allen Bereichen befüllt -->
                 </select>
               </div>
             </form>
 
-            <!-- Aufgabenliste -->
             <div id="todoListContainer" class="mt-3.5 space-y-2 max-h-[270px] overflow-y-auto pr-0.5">
-              <!-- Wird dynamisch gerendert -->
             </div>
           </div>
         </div>
@@ -608,7 +577,6 @@
       <div class="sticky top-0 z-10 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#EAE6E1] px-4 sm:px-8 lg:px-12 py-3.5">
         <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
 
-          <!-- Links: Zurück zur Startseite + Breadcrumb -->
           <div class="flex items-center gap-3 min-w-0">
             <button onclick="goHome()" class="nook-transition px-3.5 py-1.5 rounded-[12px] bg-[#F3F2F0] hover:bg-[#EAE8E4] text-xs font-medium text-[#3C2A21] flex items-center gap-1.5 flex-shrink-0">
               <span>←</span>
@@ -622,7 +590,6 @@
             </div>
           </div>
 
-          <!-- Rechts: Speicherstatus & Löschen -->
           <div class="flex items-center gap-2.5">
             <span id="saveStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-[#EAE6F3] text-[#594338]">
               Gespeichert ✓
@@ -664,12 +631,10 @@
             </span>
           </div>
 
-          <!-- Aktive Stimmungen kompakt sichtbar + ausklappbare Auswahl -->
           <div id="activeMoodSummaryRow" class="flex flex-wrap items-center gap-1.5"></div>
 
           <div id="fullNoteMoodDrawer" class="hidden rounded-[16px] bg-[#FDEAE3]/55 p-3 border border-[#FDEAE3]">
             <div id="fullNoteMoodChips" class="flex flex-wrap items-center gap-1.5">
-              <!-- Mehrfachauswahl der Stimmungen in der Vollbild-Notiz -->
             </div>
           </div>
         </div>
@@ -697,22 +662,22 @@
             ☑ Checkliste
           </button>
 
-          <!-- Pastell-Textmarker Leiste (Klick = an/aus, zweite Farbe = überlappt & mischt) -->
-          <div class="flex items-center gap-1 ml-1 pl-2 border-l border-[#EAE6E1]" title="Markieren (nochmal klicken zum Entfernen, 2. Farbe mischt sich)">
+          <!-- Pastell-Textmarker Leiste (Klick = an, nochmal Klick = aus, einheitliche Umrandung) -->
+          <div class="flex items-center gap-1 ml-1 pl-2 border-l border-[#EAE6E1]" title="Text markieren (nochmal klicken zum Entfernen)">
             <span class="text-[11px] text-[#8C7D75] mr-0.5">Marker:</span>
-            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('pink')" title="Pastell Pink (klicken zum Umschalten/Mischen)"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('pink')" title="Pastell Pink"
               class="nook-transition w-5 h-5 rounded-full bg-[#FAD2E1] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('blue')" title="Pastell Blau (klicken zum Umschalten/Mischen)"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('blue')" title="Pastell Blau"
               class="nook-transition w-5 h-5 rounded-full bg-[#CFE4FA] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('yellow')" title="Pastell Gelb (klicken zum Umschalten/Mischen)"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('yellow')" title="Pastell Gelb"
               class="nook-transition w-5 h-5 rounded-full bg-[#FFF0B3] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('green')" title="Pastell Grün (klicken zum Umschalten/Mischen)"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('green')" title="Pastell Grün"
               class="nook-transition w-5 h-5 rounded-full bg-[#D4F0DC] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('purple')" title="Pastell Lila (klicken zum Umschalten/Mischen)"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('purple')" title="Pastell Lila"
               class="nook-transition w-5 h-5 rounded-full bg-[#E5D9F8] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('red')" title="Pastell Rot (klicken zum Umschalten/Mischen)"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('red')" title="Pastell Rot"
               class="nook-transition w-5 h-5 rounded-full bg-[#FAD4D4] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); removePastelHighlight()" title="Alle Markierungen in Auswahl entfernen"
+            <button type="button" onmousedown="event.preventDefault(); removePastelHighlight()" title="Markierung entfernen"
               class="nook-transition px-1.5 py-0.5 rounded-[7px] hover:bg-[#F3F2F0] text-[10px] text-[#8C7D75]">
               ✕
             </button>
@@ -973,6 +938,7 @@
     let autoSaveDebounceTimer = null;
     let lastSupabaseErrorDetail = '';
     let isMoodDrawerOpen = false;
+
     const DEFAULT_AREAS = [
       {
         id: 'area-diary',
@@ -1298,7 +1264,6 @@
       const dbNotes = notesRes.data || [];
       const backup = loadLocalBackup();
 
-      // Falls im Account noch nichts liegt, aber lokal bereits Ordner/Notizen angelegt wurden -> automatisch in den Account hochladen!
       if (dbFolders.length === 0 && dbNotes.length === 0 && backup && (backup.folders?.length || backup.notes?.length)) {
         folders = backup.folders || [];
         notes = backup.notes || [];
@@ -1950,7 +1915,14 @@
 
       document.getElementById('fullNoteTitleInput').value = note.title || '';
       const editorEl = document.getElementById('fullNoteEditor');
-      editorEl.innerHTML = sanitizeNoteEditorHtml(note.content || '');
+      const cleanedHtml = sanitizeNoteEditorHtml(note.content || '');
+      editorEl.innerHTML = cleanedHtml;
+
+      // Falls alte kaputte Spalten-Tags bereinigt wurden, bereinigte Version direkt sichern
+      if (cleanedHtml !== (note.content || '')) {
+        note.content = cleanedHtml;
+        upsertNoteToSupabase(note);
+      }
 
       updateBreadcrumbAndTimestamp(note);
       renderSidebarTree();
@@ -1960,21 +1932,30 @@
       if (!rawHtml) return '';
       const temp = document.createElement('div');
       temp.innerHTML = rawHtml;
-      // Alte versehentlich gespeicherte inline-block-, flex- oder Tabellen-Fragmente wieder in normalen Text umwandeln
-      temp.querySelectorAll('[style*="inline-block"], [style*="flex"], font, table, tbody, tr, td').forEach(el => {
-        if (el.classList && el.classList.contains('nook-check-row')) return;
-        if (el.tagName === 'FONT') {
-          const span = document.createElement('span');
-          span.innerHTML = el.innerHTML;
-          el.replaceWith(span);
-        } else if (el.tagName === 'TABLE' || el.tagName === 'TBODY' || el.tagName === 'TR' || el.tagName === 'TD') {
+
+      // Alle Block-Elemente von kaputten inline/flex/grid/table-Styles befreien, damit keine 2. Spalte entsteht
+      temp.querySelectorAll('div, p, table, tbody, tr, td').forEach(el => {
+        if (el.tagName === 'TABLE' || el.tagName === 'TBODY' || el.tagName === 'TR' || el.tagName === 'TD') {
           const p = document.createElement('p');
           p.innerHTML = el.innerHTML;
           el.replaceWith(p);
         } else {
-          el.style.display = el.tagName === 'SPAN' ? 'inline' : 'block';
+          el.removeAttribute('style');
         }
       });
+
+      // Alte <font> oder <span style="background..."> in einheitliche .nook-hl Spans umwandeln
+      temp.querySelectorAll('font, span[style*="background"]').forEach(el => {
+        if (el.classList.contains('nook-hl')) return;
+        const bg = el.style.backgroundColor || '#FFF0B3';
+        const span = document.createElement('span');
+        span.className = 'nook-hl';
+        span.dataset.hlColor = 'custom';
+        span.style.backgroundColor = bg;
+        span.innerHTML = el.innerHTML;
+        el.replaceWith(span);
+      });
+
       return temp.innerHTML;
     }
 
@@ -2134,7 +2115,6 @@
       const editor = document.getElementById('fullNoteEditor');
       editor.focus();
       const sel = window.getSelection();
-      // Falls Cursor aktuell in einer Checklisten-Zeile steht, sauber in Stichpunkt umwandeln
       if (sel && sel.rangeCount > 0) {
         const node = sel.anchorNode;
         const el = node && node.nodeType === 3 ? node.parentElement : node;
@@ -2191,7 +2171,6 @@
         const el = node.nodeType === 3 ? node.parentElement : node;
         const existingRow = el ? el.closest('.nook-check-row') : null;
 
-        // Wenn Cursor schon in einer Checklisten-Zeile ist -> direkt darunter neue Zeile einfügen
         if (existingRow && editor.contains(existingRow)) {
           const newRow = createChecklistRowElement('');
           existingRow.after(newRow);
@@ -2200,7 +2179,6 @@
           return;
         }
 
-        // Wenn Cursor in einem normalen Absatz/Zeile ist -> diese Zeile in Checkliste umwandeln
         const block = el ? el.closest('p, div, li') : null;
         if (block && block !== editor && editor.contains(block)) {
           const text = block.textContent.trim();
@@ -2233,7 +2211,7 @@
         const textSpan = checkRow.querySelector('.nook-check-text');
         const currentText = (textSpan ? textSpan.textContent : checkRow.textContent).trim();
 
-        // Wenn die Checklisten-Zeile leer ist, beendet Enter die Checkliste sauber mit einem normalen Absatz
+        // Leere Checklisten-Zeile -> beendet Checkliste mühelos als normaler Absatz
         if (!currentText) {
           const p = document.createElement('p');
           p.innerHTML = '<br>';
@@ -2243,11 +2221,22 @@
           return;
         }
 
-        // Ansonsten nächste Checklisten-Zeile mit identischem Abstand erzeugen
+        // Ansonsten nächste Checklisten-Zeile darunter setzen
         const nextRow = createChecklistRowElement('');
         checkRow.after(nextRow);
         placeCaretAtEnd(nextRow.querySelector('.nook-check-text'));
         handleFullNoteEdit();
+        return;
+      }
+
+      // Bei normalem Absatz sicherstellen, dass ein einheitliches <p> ohne Spalten-Styles entsteht
+      const inList = el ? el.closest('li') : null;
+      if (!inList) {
+        setTimeout(() => {
+          editor.querySelectorAll('div:not(.nook-check-row)').forEach(d => {
+            d.removeAttribute('style');
+          });
+        }, 0);
       }
     }
 
@@ -2267,20 +2256,20 @@
       }
     }
 
-    // Pastell-Farbpalette mit echter Transparenz zum Überlappen & Mischen (Inline, niemals Absatz!)
+    // Einheitliche Pastell-Farben (keine Verschachtelung, exakt gleiche Umrandung bei jedem Wort!)
     const PASTEL_HIGHLIGHT_COLORS = {
-      pink: 'rgba(250, 178, 206, 0.52)',
-      blue: 'rgba(173, 212, 250, 0.55)',
-      yellow: 'rgba(255, 232, 133, 0.62)',
-      green: 'rgba(178, 235, 194, 0.55)',
-      purple: 'rgba(208, 188, 248, 0.55)',
-      red: 'rgba(248, 178, 178, 0.55)'
+      pink: '#FAD2E1',
+      blue: '#CFE4FA',
+      yellow: '#FFF0B3',
+      green: '#D4F0DC',
+      purple: '#E5D9F8',
+      red: '#FAD4D4'
     };
 
-    function getAncestorHighlightSpanWithColor(node, colorKey, editor) {
+    function getAncestorHighlightSpan(node, editor) {
       let curr = node && node.nodeType === 3 ? node.parentElement : node;
       while (curr && curr !== editor) {
-        if (curr.classList && curr.classList.contains('nook-hl') && curr.dataset.hlColor === colorKey) {
+        if (curr.classList && curr.classList.contains('nook-hl')) {
           return curr;
         }
         curr = curr.parentElement;
@@ -2297,11 +2286,9 @@
       parent.removeChild(el);
     }
 
-    // Sammelt alle einzelnen Text-Knoten innerhalb einer Auswahl (zerschneidet niemals Absätze!)
     function getSelectedTextNodesInEditor(range, editor) {
       if (range.collapsed) return [];
 
-      // Wenn Start und Ende im selben Textknoten liegen, nur den ausgewählten Teil abschneiden
       if (range.startContainer === range.endContainer && range.startContainer.nodeType === 3) {
         let textNode = range.startContainer;
         if (range.endOffset < textNode.length) {
@@ -2333,7 +2320,7 @@
       }
 
       const finalNodes = [];
-      nodes.forEach((node, idx) => {
+      nodes.forEach(node => {
         let target = node;
         const isStart = target === range.startContainer;
         const isEnd = target === range.endContainer;
@@ -2354,19 +2341,24 @@
 
     function togglePastelHighlight(colorKey) {
       const editor = document.getElementById('fullNoteEditor');
-      const rgba = PASTEL_HIGHLIGHT_COLORS[colorKey];
-      if (!editor || !rgba) return;
+      const hexColor = PASTEL_HIGHLIGHT_COLORS[colorKey];
+      if (!editor || !hexColor) return;
 
       const sel = window.getSelection();
       if (!sel || sel.rangeCount === 0) return;
       const range = sel.getRangeAt(0);
       if (!editor.contains(range.commonAncestorContainer)) return;
 
-      // Falls der Cursor ohne Markierung mitten in einer Farbe steht -> diese Farbe komplett entfernen
+      // Wenn Cursor ohne Auswahl in einer Markierung steht -> bei derselben Farbe entfernen, sonst umfärben
       if (range.collapsed) {
-        const ancestor = getAncestorHighlightSpanWithColor(range.commonAncestorContainer, colorKey, editor);
+        const ancestor = getAncestorHighlightSpan(range.commonAncestorContainer, editor);
         if (ancestor) {
-          unwrapElementPreservingChildren(ancestor);
+          if (ancestor.dataset.hlColor === colorKey) {
+            unwrapElementPreservingChildren(ancestor);
+          } else {
+            ancestor.dataset.hlColor = colorKey;
+            ancestor.style.backgroundColor = hexColor;
+          }
           editor.normalize();
           handleFullNoteEdit();
         }
@@ -2376,32 +2368,47 @@
       const textNodes = getSelectedTextNodesInEditor(range, editor);
       if (textNodes.length === 0) return;
 
-      // Prüfen, ob ALLE ausgewählten Textstücke bereits genau diese Farbe tragen
-      const allHaveThisColor = textNodes.every(tn => !!getAncestorHighlightSpanWithColor(tn, colorKey, editor));
+      // Prüfen, ob die gesamte Auswahl bereits exakt diese Farbe hat
+      const allSameColor = textNodes.every(tn => {
+        const hl = getAncestorHighlightSpan(tn, editor);
+        return hl && hl.dataset.hlColor === colorKey;
+      });
 
-      if (allHaveThisColor) {
-        // Genau diese Farbe aus den ausgewählten Textstücken entfernen (andere überlappende Farben bleiben erhalten!)
+      if (allSameColor) {
+        // Nochmal auf dieselbe Farbe geklickt -> Farbe entfernen
         textNodes.forEach(tn => {
-          const matchingSpan = getAncestorHighlightSpanWithColor(tn, colorKey, editor);
-          if (matchingSpan) {
-            unwrapElementPreservingChildren(matchingSpan);
-          }
+          const hl = getAncestorHighlightSpan(tn, editor);
+          if (hl) unwrapElementPreservingChildren(hl);
         });
       } else {
-        // Jedes ausgewählte Textstück sauber inline ummanteln (überlappt & mischt sich mit vorhandenen Farben!)
+        // Alte Markierungen an dieser Stelle erst auflösen und einheitlich neu setzen (immer identische Umrandung!)
         textNodes.forEach(tn => {
-          if (getAncestorHighlightSpanWithColor(tn, colorKey, editor)) return;
+          let existing = getAncestorHighlightSpan(tn, editor);
+          while (existing) {
+            unwrapElementPreservingChildren(existing);
+            existing = getAncestorHighlightSpan(tn, editor);
+          }
           const hlSpan = document.createElement('span');
           hlSpan.className = 'nook-hl';
           hlSpan.dataset.hlColor = colorKey;
-          hlSpan.style.backgroundColor = rgba;
+          hlSpan.style.backgroundColor = hexColor;
           tn.parentNode.insertBefore(hlSpan, tn);
           hlSpan.appendChild(tn);
         });
       }
 
+      // Auswahl auf den bearbeiteten Text erhalten, damit erneutes Klicken sofort umschaltet!
+      const newRange = document.createRange();
+      const firstNode = textNodes[0];
+      const lastNode = textNodes[textNodes.length - 1];
+      if (firstNode && lastNode && editor.contains(firstNode) && editor.contains(lastNode)) {
+        newRange.setStartBefore(firstNode.parentElement.classList.contains('nook-hl') ? firstNode.parentElement : firstNode);
+        newRange.setEndAfter(lastNode.parentElement.classList.contains('nook-hl') ? lastNode.parentElement : lastNode);
+        sel.removeAllRanges();
+        sel.addRange(newRange);
+      }
+
       editor.normalize();
-      sel.removeAllRanges();
       handleFullNoteEdit();
     }
 
@@ -2414,15 +2421,10 @@
       if (!editor.contains(range.commonAncestorContainer)) return;
 
       if (range.collapsed) {
-        let curr = range.commonAncestorContainer.nodeType === 3
-          ? range.commonAncestorContainer.parentElement
-          : range.commonAncestorContainer;
-        while (curr && curr !== editor) {
-          const nextParent = curr.parentElement;
-          if (curr.classList && curr.classList.contains('nook-hl')) {
-            unwrapElementPreservingChildren(curr);
-          }
-          curr = nextParent;
+        let ancestor = getAncestorHighlightSpan(range.commonAncestorContainer, editor);
+        while (ancestor) {
+          unwrapElementPreservingChildren(ancestor);
+          ancestor = getAncestorHighlightSpan(range.commonAncestorContainer, editor);
         }
         editor.normalize();
         handleFullNoteEdit();
@@ -2431,48 +2433,12 @@
 
       const textNodes = getSelectedTextNodesInEditor(range, editor);
       textNodes.forEach(tn => {
-        let curr = tn.parentElement;
-        while (curr && curr !== editor) {
-          const nextParent = curr.parentElement;
-          if (curr.classList && (curr.classList.contains('nook-hl') || curr.getAttribute('style')?.includes('background'))) {
-            unwrapElementPreservingChildren(curr);
-          }
-          curr = nextParent;
+        let existing = getAncestorHighlightSpan(tn, editor);
+        while (existing) {
+          unwrapElementPreservingChildren(existing);
+          existing = getAncestorHighlightSpan(tn, editor);
         }
       });
-
-      editor.normalize();
-      sel.removeAllRanges();
-      handleFullNoteEdit();
-    }
-
-    function removePastelHighlight() {
-      const editor = document.getElementById('fullNoteEditor');
-      if (!editor) return;
-      const sel = window.getSelection();
-      if (!sel || sel.rangeCount === 0) return;
-      const range = sel.getRangeAt(0);
-      if (!editor.contains(range.commonAncestorContainer)) return;
-
-      // Alle übergeordneten Marker-Spans rund um den Cursor/Auswahl auflösen
-      let curr = range.commonAncestorContainer.nodeType === 3
-        ? range.commonAncestorContainer.parentElement
-        : range.commonAncestorContainer;
-      while (curr && curr !== editor) {
-        const nextParent = curr.parentElement;
-        if (curr.classList && curr.classList.contains('nook-hl')) {
-          unwrapElementPreservingChildren(curr);
-        }
-        curr = nextParent;
-      }
-
-      // Auch innerhalb einer Auswahl liegende Marker-Spans auflösen
-      if (!range.collapsed) {
-        const frag = range.extractContents();
-        frag.querySelectorAll('.nook-hl').forEach(s => unwrapElementPreservingChildren(s));
-        frag.querySelectorAll('span[style*="background"]').forEach(s => unwrapElementPreservingChildren(s));
-        range.insertNode(frag);
-      }
 
       editor.normalize();
       handleFullNoteEdit();
@@ -2928,13 +2894,11 @@
     }
 
     function setupPwaAssets() {
-      // Transparentes Favicon für Browser-Tabs (ohne quadratischen Hintergrund)
       const favCanvas = document.createElement('canvas');
       favCanvas.width = 256;
       favCanvas.height = 256;
       const favCtx = favCanvas.getContext('2d');
 
-      // App-Icon für Homescreen / PWA
       const appCanvas = document.createElement('canvas');
       appCanvas.width = 512;
       appCanvas.height = 512;
@@ -2970,11 +2934,9 @@
       const url = URL.createObjectURL(svgBlob);
 
       img.onload = () => {
-        // Transparentes Favicon ohne Hintergrundkasten
         favCtx.clearRect(0, 0, 256, 256);
         favCtx.drawImage(img, 4, 26, 248, 198);
 
-        // App-Icon für Homescreen
         appCtx.drawImage(img, 46, 88, 420, 336);
         URL.revokeObjectURL(url);
 
