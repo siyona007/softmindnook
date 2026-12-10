@@ -107,12 +107,18 @@
       color: #9C8E86;
     }
     /* Inline Pastell-Marker: niemals Umbruch, überlappt & mischt Farben sauber */
-    #fullNoteEditor .nook-hl {
-      display: inline;
-      padding: 0.05em 0.18em;
+    #fullNoteEditor .nook-hl,
+    #fullNoteEditor span[style*="background"] {
+      display: inline !important;
+      padding: 0.05em 0.16em;
       border-radius: 4px;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
+    }
+    /* Repariert alte gespeicherte inline-block-Fragmente aus vorherigen Markierungen */
+    #fullNoteEditor div[style*="inline"],
+    #fullNoteEditor span[style*="inline-block"] {
+      display: inline !important;
     }
   </style>
 </head>
@@ -1943,10 +1949,28 @@
       renderFullNoteMoodChips(note);
 
       document.getElementById('fullNoteTitleInput').value = note.title || '';
-      document.getElementById('fullNoteEditor').innerHTML = note.content || '';
+      const editorEl = document.getElementById('fullNoteEditor');
+      editorEl.innerHTML = sanitizeNoteEditorHtml(note.content || '');
 
       updateBreadcrumbAndTimestamp(note);
       renderSidebarTree();
+    }
+
+    function sanitizeNoteEditorHtml(rawHtml) {
+      if (!rawHtml) return '';
+      const temp = document.createElement('div');
+      temp.innerHTML = rawHtml;
+      // Alte versehentlich gespeicherte inline-block-Divs/Spans wieder in normalen Inline-Text umwandeln
+      temp.querySelectorAll('[style*="inline-block"], font').forEach(el => {
+        if (el.tagName === 'FONT') {
+          const span = document.createElement('span');
+          span.innerHTML = el.innerHTML;
+          el.replaceWith(span);
+        } else {
+          el.style.display = 'inline';
+        }
+      });
+      return temp.innerHTML;
     }
 
     function renderFullNoteMoodChips(note) {
@@ -2349,37 +2373,6 @@
       }
 
       editor.normalize();
-      handleFullNoteEdit();
-    }
-
-    function insertChecklistItem() {
-      const editor = document.getElementById('fullNoteEditor');
-      editor.focus();
-      document.execCommand(
-        'insertHTML',
-        false,
-        '<div class="flex items-center gap-2 my-1"><input type="checkbox" class="rounded accent-[#3C2A21]" /><span>Aufgabe...</span></div>'
-      );
-      handleFullNoteEdit();
-    }
-
-    function applyPastelHighlight(hexColor) {
-      const editor = document.getElementById('fullNoteEditor');
-      editor.focus();
-      document.execCommand('styleWithCSS', false, true);
-      if (!document.execCommand('hiliteColor', false, hexColor)) {
-        document.execCommand('backColor', false, hexColor);
-      }
-      handleFullNoteEdit();
-    }
-
-    function removePastelHighlight() {
-      const editor = document.getElementById('fullNoteEditor');
-      editor.focus();
-      document.execCommand('styleWithCSS', false, true);
-      if (!document.execCommand('hiliteColor', false, 'transparent')) {
-        document.execCommand('backColor', false, 'transparent');
-      }
       handleFullNoteEdit();
     }
 
