@@ -112,13 +112,13 @@
       display: inline !important;
       padding: 0.05em 0.16em;
       border-radius: 4px;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
-    /* Repariert alte gespeicherte inline-block-Fragmente aus vorherigen Markierungen */
+    /* Repariert alte gespeicherte inline-block- oder Spalten-Fragmente */
     #fullNoteEditor div[style*="inline"],
     #fullNoteEditor span[style*="inline-block"] {
       display: inline !important;
+    }
+    #fullNoteEditor div:not(.nook-check-row) {
+      display: block !important;
     }
   </style>
 </head>
@@ -1960,14 +1960,19 @@
       if (!rawHtml) return '';
       const temp = document.createElement('div');
       temp.innerHTML = rawHtml;
-      // Alte versehentlich gespeicherte inline-block-Divs/Spans wieder in normalen Inline-Text umwandeln
-      temp.querySelectorAll('[style*="inline-block"], font').forEach(el => {
+      // Alte versehentlich gespeicherte inline-block-, flex- oder Tabellen-Fragmente wieder in normalen Text umwandeln
+      temp.querySelectorAll('[style*="inline-block"], [style*="flex"], font, table, tbody, tr, td').forEach(el => {
+        if (el.classList && el.classList.contains('nook-check-row')) return;
         if (el.tagName === 'FONT') {
           const span = document.createElement('span');
           span.innerHTML = el.innerHTML;
           el.replaceWith(span);
+        } else if (el.tagName === 'TABLE' || el.tagName === 'TBODY' || el.tagName === 'TR' || el.tagName === 'TD') {
+          const p = document.createElement('p');
+          p.innerHTML = el.innerHTML;
+          el.replaceWith(p);
         } else {
-          el.style.display = 'inline';
+          el.style.display = el.tagName === 'SPAN' ? 'inline' : 'block';
         }
       });
       return temp.innerHTML;
@@ -2292,6 +2297,61 @@
       parent.removeChild(el);
     }
 
+    // Sammelt alle einzelnen Text-Knoten innerhalb einer Auswahl (zerschneidet niemals Absätze!)
+    function getSelectedTextNodesInEditor(range, editor) {
+      if (range.collapsed) return [];
+
+      // Wenn Start und Ende im selben Textknoten liegen, nur den ausgewählten Teil abschneiden
+      if (range.startContainer === range.endContainer && range.startContainer.nodeType === 3) {
+        let textNode = range.startContainer;
+        if (range.endOffset < textNode.length) {
+          textNode.splitText(range.endOffset);
+        }
+        if (range.startOffset > 0) {
+          textNode = textNode.splitText(range.startOffset);
+        }
+        return textNode.nodeValue ? [textNode] : [];
+      }
+
+      const nodes = [];
+      const walker = document.createTreeWalker(
+        editor,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !range.intersectsNode(node)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      let curr;
+      while ((curr = walker.nextNode())) {
+        nodes.push(curr);
+      }
+
+      const finalNodes = [];
+      nodes.forEach((node, idx) => {
+        let target = node;
+        const isStart = target === range.startContainer;
+        const isEnd = target === range.endContainer;
+
+        if (isEnd && range.endOffset < target.length) {
+          target.splitText(range.endOffset);
+        }
+        if (isStart && range.startOffset > 0) {
+          target = target.splitText(range.startOffset);
+        }
+        if (target.nodeValue && target.nodeValue.length > 0) {
+          finalNodes.push(target);
+        }
+      });
+
+      return finalNodes;
+    }
+
     function togglePastelHighlight(colorKey) {
       const editor = document.getElementById('fullNoteEditor');
       const rgba = PASTEL_HIGHLIGHT_COLORS[colorKey];
@@ -2302,45 +2362,87 @@
       const range = sel.getRangeAt(0);
       if (!editor.contains(range.commonAncestorContainer)) return;
 
-      // 1. Prüfen, ob die Auswahl bereits mit GENAU dieser Farbe markiert ist -> dann Farbe entfernen (Toggle)
-      const sameColorAncestor = getAncestorHighlightSpanWithColor(range.commonAncestorContainer, colorKey, editor);
-      if (sameColorAncestor) {
-        const selectedStr = range.toString().trim();
-        const spanStr = sameColorAncestor.textContent.trim();
-        if (!selectedStr || selectedStr === spanStr) {
-          unwrapElementPreservingChildren(sameColorAncestor);
+      // Falls der Cursor ohne Markierung mitten in einer Farbe steht -> diese Farbe komplett entfernen
+      if (range.collapsed) {
+        const ancestor = getAncestorHighlightSpanWithColor(range.commonAncestorContainer, colorKey, editor);
+        if (ancestor) {
+          unwrapElementPreservingChildren(ancestor);
           editor.normalize();
           handleFullNoteEdit();
-          return;
         }
+        return;
       }
 
-      if (range.collapsed) return;
+      const textNodes = getSelectedTextNodesInEditor(range, editor);
+      if (textNodes.length === 0) return;
 
-      // Falls innerhalb der Auswahl bereits Spans genau derselben Farbe liegen, diese entfernen
-      const fragment = range.extractContents();
-      const innerSameSpans = fragment.querySelectorAll(`.nook-hl[data-hl-color="${colorKey}"]`);
-      if (innerSameSpans.length > 0 && fragment.textContent.trim() === Array.from(innerSameSpans).map(s => s.textContent).join('').trim()) {
-        innerSameSpans.forEach(s => unwrapElementPreservingChildren(s));
-        range.insertNode(fragment);
+      // Prüfen, ob ALLE ausgewählten Textstücke bereits genau diese Farbe tragen
+      const allHaveThisColor = textNodes.every(tn => !!getAncestorHighlightSpanWithColor(tn, colorKey, editor));
+
+      if (allHaveThisColor) {
+        // Genau diese Farbe aus den ausgewählten Textstücken entfernen (andere überlappende Farben bleiben erhalten!)
+        textNodes.forEach(tn => {
+          const matchingSpan = getAncestorHighlightSpanWithColor(tn, colorKey, editor);
+          if (matchingSpan) {
+            unwrapElementPreservingChildren(matchingSpan);
+          }
+        });
+      } else {
+        // Jedes ausgewählte Textstück sauber inline ummanteln (überlappt & mischt sich mit vorhandenen Farben!)
+        textNodes.forEach(tn => {
+          if (getAncestorHighlightSpanWithColor(tn, colorKey, editor)) return;
+          const hlSpan = document.createElement('span');
+          hlSpan.className = 'nook-hl';
+          hlSpan.dataset.hlColor = colorKey;
+          hlSpan.style.backgroundColor = rgba;
+          tn.parentNode.insertBefore(hlSpan, tn);
+          hlSpan.appendChild(tn);
+        });
+      }
+
+      editor.normalize();
+      sel.removeAllRanges();
+      handleFullNoteEdit();
+    }
+
+    function removePastelHighlight() {
+      const editor = document.getElementById('fullNoteEditor');
+      if (!editor) return;
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      const range = sel.getRangeAt(0);
+      if (!editor.contains(range.commonAncestorContainer)) return;
+
+      if (range.collapsed) {
+        let curr = range.commonAncestorContainer.nodeType === 3
+          ? range.commonAncestorContainer.parentElement
+          : range.commonAncestorContainer;
+        while (curr && curr !== editor) {
+          const nextParent = curr.parentElement;
+          if (curr.classList && curr.classList.contains('nook-hl')) {
+            unwrapElementPreservingChildren(curr);
+          }
+          curr = nextParent;
+        }
         editor.normalize();
         handleFullNoteEdit();
         return;
       }
 
-      // 2. Ansonsten als reines inline-<span> einfügen (überlappt & mischt sich mit darunterliegenden Farben!)
-      const hlSpan = document.createElement('span');
-      hlSpan.className = 'nook-hl';
-      hlSpan.dataset.hlColor = colorKey;
-      hlSpan.style.backgroundColor = rgba;
-      hlSpan.appendChild(fragment);
+      const textNodes = getSelectedTextNodesInEditor(range, editor);
+      textNodes.forEach(tn => {
+        let curr = tn.parentElement;
+        while (curr && curr !== editor) {
+          const nextParent = curr.parentElement;
+          if (curr.classList && (curr.classList.contains('nook-hl') || curr.getAttribute('style')?.includes('background'))) {
+            unwrapElementPreservingChildren(curr);
+          }
+          curr = nextParent;
+        }
+      });
 
-      range.insertNode(hlSpan);
+      editor.normalize();
       sel.removeAllRanges();
-      const newRange = document.createRange();
-      newRange.selectNodeContents(hlSpan);
-      sel.addRange(newRange);
-
       handleFullNoteEdit();
     }
 
