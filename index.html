@@ -921,7 +921,13 @@
     let supabaseClient = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === 'function') {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        });
       }
     } catch (err) {
       console.error('Supabase Init Fehler:', err);
@@ -1183,6 +1189,9 @@
 
     function translateSupabaseAuthError(err) {
       const msg = (err && err.message ? err.message : '').toLowerCase();
+      if (msg.includes('failed to fetch') || msg.includes('networkerror') || msg.includes('load failed')) {
+        return 'Verbindung zu Supabase blockiert („Failed to fetch“). Tipp: Schalte oben rechts im Browser den Adblocker / Brave Shields (roter Löwe) für diese Seite aus und versuche es erneut.';
+      }
       if (msg.includes('invalid login credentials')) return 'E-Mail-Adresse oder Passwort stimmt nicht. Bitte prüfe deine Eingabe.';
       if (msg.includes('email not confirmed')) return 'Deine E-Mail-Adresse wurde noch nicht bestätigt. Bitte klicke zuerst auf den Link in deiner Bestätigungs-Mail.';
       if (msg.includes('user already registered')) return 'Für diese E-Mail-Adresse existiert bereits ein Konto. Bitte melde dich an.';
