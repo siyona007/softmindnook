@@ -61,6 +61,59 @@
       color: #B8AEA6;
       pointer-events: none;
     }
+    /* Einheitliche, ruhige Absätze, Stichpunkte & Checklisten im Editor */
+    #fullNoteEditor p,
+    #fullNoteEditor div {
+      margin: 0 0 0.35rem 0;
+      line-height: 1.65;
+    }
+    #fullNoteEditor h3 {
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 500;
+      font-size: 1.3rem;
+      margin: 0.9rem 0 0.4rem 0;
+      color: #3C2A21;
+    }
+    #fullNoteEditor ul {
+      list-style-type: disc;
+      padding-left: 1.35rem;
+      margin: 0.25rem 0 0.5rem 0;
+    }
+    #fullNoteEditor li {
+      margin: 0 0 0.25rem 0;
+      line-height: 1.65;
+    }
+    #fullNoteEditor .nook-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin: 0 0 0.3rem 0;
+      line-height: 1.65;
+    }
+    #fullNoteEditor .nook-check-row input[type="checkbox"] {
+      margin-top: 0.32rem;
+      width: 15px;
+      height: 15px;
+      accent-color: #3C2A21;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    #fullNoteEditor .nook-check-text {
+      flex: 1;
+      min-width: 0;
+    }
+    #fullNoteEditor .nook-check-row.is-checked .nook-check-text {
+      text-decoration: line-through;
+      color: #9C8E86;
+    }
+    /* Inline Pastell-Marker: niemals Umbruch, überlappt & mischt Farben sauber */
+    #fullNoteEditor .nook-hl {
+      display: inline;
+      padding: 0.05em 0.18em;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row selection:bg-[#FDEAE3] selection:text-[#3C2A21]">
@@ -581,66 +634,79 @@
       <div class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 lg:px-12 py-7 sm:py-10 flex flex-col">
 
         <!-- Metadaten-Zeile -->
-        <div class="flex flex-wrap items-center gap-2.5 pb-5 border-b border-[#EAE6E1]">
-          <div class="flex items-center gap-1.5 bg-[#F3F2F0] px-3 py-1.5 rounded-[12px]">
-            <span class="text-[11px] text-[#8C7D75]">Ordner:</span>
-            <select id="fullNoteFolderSelect" onchange="handleFullNoteMetaChange()"
-              class="bg-transparent text-xs font-medium text-[#3C2A21] focus:outline-none">
-              <option value="">Ohne Ordner (Oberste Ebene)</option>
-            </select>
+        <div class="flex flex-col gap-2.5 pb-4 border-b border-[#EAE6E1]">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5 bg-[#F3F2F0] px-3 py-1.5 rounded-[12px]">
+                <span class="text-[11px] text-[#8C7D75]">Ordner:</span>
+                <select id="fullNoteFolderSelect" onchange="handleFullNoteMetaChange()"
+                  class="bg-transparent text-xs font-medium text-[#3C2A21] focus:outline-none">
+                  <option value="">Ohne Ordner (Oberste Ebene)</option>
+                </select>
+              </div>
+
+              <button type="button" onclick="toggleFullNoteMoodDrawer()" id="toggleMoodDrawerBtn"
+                class="nook-transition flex items-center gap-1.5 bg-[#FDEAE3]/85 hover:bg-[#FDEAE3] px-3 py-1.5 rounded-[12px] text-xs font-medium text-[#3C2A21]">
+                <span>Stimmungen</span>
+                <span id="selectedMoodCountBadge" class="px-1.5 py-0.2 rounded-full bg-white/85 text-[10px] text-[#594338]">0</span>
+                <span id="moodDrawerChevron" class="text-[10px] text-[#8C7D75]">▾</span>
+              </button>
+            </div>
+
+            <span id="fullNoteUpdatedAt" class="text-xs text-[#8C7D75]">
+              Zuletzt bearbeitet: Heute
+            </span>
           </div>
 
-          <div class="flex items-center gap-1.5 bg-[#FDEAE3]/80 px-3 py-1.5 rounded-[12px]">
-            <span class="text-[11px] text-[#8C7D75]">Stimmungen:</span>
-            <div id="fullNoteMoodChips" class="flex flex-wrap items-center gap-1">
+          <!-- Aktive Stimmungen kompakt sichtbar + ausklappbare Auswahl -->
+          <div id="activeMoodSummaryRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+          <div id="fullNoteMoodDrawer" class="hidden rounded-[16px] bg-[#FDEAE3]/55 p-3 border border-[#FDEAE3]">
+            <div id="fullNoteMoodChips" class="flex flex-wrap items-center gap-1.5">
               <!-- Mehrfachauswahl der Stimmungen in der Vollbild-Notiz -->
             </div>
           </div>
-
-          <span id="fullNoteUpdatedAt" class="text-xs text-[#8C7D75] sm:ml-auto">
-            Zuletzt bearbeitet: Heute
-          </span>
         </div>
 
         <!-- Dezente Formatierungsleiste -->
         <div class="flex flex-wrap items-center gap-1.5 py-3 border-b border-[#EAE6E1]/70">
-          <button type="button" onclick="execEditorCmd('bold')" title="Fett"
+          <button type="button" onmousedown="event.preventDefault(); execEditorCmd('bold')" title="Fett"
             class="nook-transition px-2.5 py-1 rounded-[9px] hover:bg-[#F3F2F0] text-xs font-bold text-[#3C2A21]">
             B
           </button>
-          <button type="button" onclick="execEditorCmd('italic')" title="Kursiv"
+          <button type="button" onmousedown="event.preventDefault(); execEditorCmd('italic')" title="Kursiv"
             class="nook-transition px-2.5 py-1 rounded-[9px] hover:bg-[#F3F2F0] text-xs italic font-serifLogo text-[#3C2A21]">
             I
           </button>
-          <button type="button" onclick="insertSubheading()" title="Zwischenüberschrift"
+          <button type="button" onmousedown="event.preventDefault(); insertSubheading()" title="Zwischenüberschrift"
             class="nook-transition px-2.5 py-1 rounded-[9px] hover:bg-[#F3F2F0] text-xs font-medium text-[#3C2A21]">
             Überschrift
           </button>
-          <button type="button" onclick="execEditorCmd('insertUnorderedList')" title="Aufzählung"
+          <button type="button" onmousedown="event.preventDefault(); toggleBulletList()" title="Stichpunkte"
             class="nook-transition px-2.5 py-1 rounded-[9px] hover:bg-[#F3F2F0] text-xs text-[#3C2A21]">
             • Liste
           </button>
-          <button type="button" onclick="insertChecklistItem()" title="Checkliste / Aufgabe einfügen"
+          <button type="button" onmousedown="event.preventDefault(); insertChecklistItem()" title="Checkliste / Aufgabe einfügen"
             class="nook-transition px-2.5 py-1 rounded-[9px] bg-[#EAE6F3]/70 hover:bg-[#EAE6F3] text-xs font-medium text-[#3C2A21]">
             ☑ Checkliste
           </button>
 
-          <!-- Pastell-Textmarker Leiste -->
-          <div class="flex items-center gap-1 ml-1 pl-2 border-l border-[#EAE6E1]" title="Text mit Pastellfarbe markieren">
+          <!-- Pastell-Textmarker Leiste (Klick = an/aus, zweite Farbe = überlappt & mischt) -->
+          <div class="flex items-center gap-1 ml-1 pl-2 border-l border-[#EAE6E1]" title="Markieren (nochmal klicken zum Entfernen, 2. Farbe mischt sich)">
             <span class="text-[11px] text-[#8C7D75] mr-0.5">Marker:</span>
-            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#FAD2E1')" title="Pastell Pink"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('pink')" title="Pastell Pink (klicken zum Umschalten/Mischen)"
               class="nook-transition w-5 h-5 rounded-full bg-[#FAD2E1] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#CFE4FA')" title="Pastell Blau"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('blue')" title="Pastell Blau (klicken zum Umschalten/Mischen)"
               class="nook-transition w-5 h-5 rounded-full bg-[#CFE4FA] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#FFF0B3')" title="Pastell Gelb"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('yellow')" title="Pastell Gelb (klicken zum Umschalten/Mischen)"
               class="nook-transition w-5 h-5 rounded-full bg-[#FFF0B3] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#D4F0DC')" title="Pastell Grün"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('green')" title="Pastell Grün (klicken zum Umschalten/Mischen)"
               class="nook-transition w-5 h-5 rounded-full bg-[#D4F0DC] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#E5D9F8')" title="Pastell Lila"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('purple')" title="Pastell Lila (klicken zum Umschalten/Mischen)"
               class="nook-transition w-5 h-5 rounded-full bg-[#E5D9F8] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); applyPastelHighlight('#FAD4D4')" title="Pastell Rot"
+            <button type="button" onmousedown="event.preventDefault(); togglePastelHighlight('red')" title="Pastell Rot (klicken zum Umschalten/Mischen)"
               class="nook-transition w-5 h-5 rounded-full bg-[#FAD4D4] border border-[#3C2A21]/15 hover:scale-110"></button>
-            <button type="button" onmousedown="event.preventDefault(); removePastelHighlight()" title="Markierung entfernen"
+            <button type="button" onmousedown="event.preventDefault(); removePastelHighlight()" title="Alle Markierungen in Auswahl entfernen"
               class="nook-transition px-1.5 py-0.5 rounded-[7px] hover:bg-[#F3F2F0] text-[10px] text-[#8C7D75]">
               ✕
             </button>
@@ -652,7 +718,7 @@
           class="mt-6 w-full bg-transparent font-urbanist-500 text-2xl sm:text-4xl text-[#3C2A21] placeholder-[#C4BCB4] focus:outline-none" />
 
         <!-- Großzügiger Editor-Bereich -->
-        <div id="fullNoteEditor" contenteditable="true" oninput="handleFullNoteEdit()"
+        <div id="fullNoteEditor" contenteditable="true" oninput="handleFullNoteEdit()" onkeydown="handleEditorKeydown(event)" onchange="handleEditorCheckboxChange(event)"
           data-placeholder="Schreibe hier deine Gedanken, Lernnotizen oder Pläne auf..."
           class="mt-5 flex-1 min-h-[380px] text-[15px] sm:text-base leading-relaxed text-[#3C2A21] focus:outline-none pb-16">
         </div>
@@ -900,7 +966,7 @@
     let renameTarget = null;
     let autoSaveDebounceTimer = null;
     let lastSupabaseErrorDetail = '';
-
+    let isMoodDrawerOpen = false;
     const DEFAULT_AREAS = [
       {
         id: 'area-diary',
@@ -1885,22 +1951,54 @@
 
     function renderFullNoteMoodChips(note) {
       const container = document.getElementById('fullNoteMoodChips');
+      const summaryRow = document.getElementById('activeMoodSummaryRow');
+      const badge = document.getElementById('selectedMoodCountBadge');
       if (!container || !note) return;
       const activeMoods = parseMoodList(note.mood);
+
+      if (badge) {
+        badge.textContent = String(activeMoods.length);
+      }
+
+      if (summaryRow) {
+        if (activeMoods.length === 0) {
+          summaryRow.innerHTML = `<span class="text-[11px] text-[#A99C95]">Keine Stimmung ausgewählt – klicke auf „Stimmungen“, um welche hinzuzufügen.</span>`;
+        } else {
+          summaryRow.innerHTML = activeMoods.map(mood => `
+            <button type="button" onclick="toggleFullNoteMood('${escapeHtml(mood)}')" title="Klicken zum Entfernen"
+              class="nook-transition inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#3C2A21] text-white text-[11px] font-medium hover:bg-[#523B30]">
+              <span>${escapeHtml(mood)}</span>
+              <span class="opacity-75 text-[10px]">✕</span>
+            </button>
+          `).join('');
+        }
+      }
 
       container.innerHTML = MOOD_OPTIONS.map(mood => {
         const isSelected = activeMoods.includes(mood);
         return `
           <button type="button" onclick="toggleFullNoteMood('${escapeHtml(mood)}')"
-            class="nook-transition px-2 py-0.5 rounded-full text-[11px] font-medium ${
+            class="nook-transition px-2.5 py-1 rounded-full text-[11px] font-medium ${
               isSelected
-                ? 'bg-[#3C2A21] text-white'
-                : 'bg-white/80 hover:bg-white text-[#594338]'
+                ? 'bg-[#3C2A21] text-white shadow-sm'
+                : 'bg-white/90 hover:bg-white text-[#594338]'
             }">
             ${escapeHtml(mood)}
           </button>
         `;
       }).join('');
+    }
+
+    function toggleFullNoteMoodDrawer() {
+      isMoodDrawerOpen = !isMoodDrawerOpen;
+      const drawer = document.getElementById('fullNoteMoodDrawer');
+      const chevron = document.getElementById('moodDrawerChevron');
+      if (drawer) {
+        drawer.classList.toggle('hidden', !isMoodDrawerOpen);
+      }
+      if (chevron) {
+        chevron.textContent = isMoodDrawerOpen ? '▴' : '▾';
+      }
     }
 
     async function toggleFullNoteMood(mood) {
@@ -1918,6 +2016,7 @@
 
       renderFullNoteMoodChips(note);
       updateBreadcrumbAndTimestamp(note);
+      renderRecentNotes();
       await upsertNoteToSupabase(note);
     }
 
@@ -1985,8 +2084,271 @@
     }
 
     function insertSubheading() {
-      document.getElementById('fullNoteEditor').focus();
-      document.execCommand('formatBlock', false, '<h3>');
+      const editor = document.getElementById('fullNoteEditor');
+      editor.focus();
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        const anchorNode = sel.anchorNode;
+        const el = anchorNode && anchorNode.nodeType === 3 ? anchorNode.parentElement : anchorNode;
+        const currentH3 = el ? el.closest('h3') : null;
+        if (currentH3 && editor.contains(currentH3)) {
+          document.execCommand('formatBlock', false, 'p');
+          handleFullNoteEdit();
+          return;
+        }
+      }
+      document.execCommand('formatBlock', false, 'h3');
+      handleFullNoteEdit();
+    }
+
+    function toggleBulletList() {
+      const editor = document.getElementById('fullNoteEditor');
+      editor.focus();
+      const sel = window.getSelection();
+      // Falls Cursor aktuell in einer Checklisten-Zeile steht, sauber in Stichpunkt umwandeln
+      if (sel && sel.rangeCount > 0) {
+        const node = sel.anchorNode;
+        const el = node && node.nodeType === 3 ? node.parentElement : node;
+        const checkRow = el ? el.closest('.nook-check-row') : null;
+        if (checkRow && editor.contains(checkRow)) {
+          const textVal = checkRow.querySelector('.nook-check-text')?.textContent || '';
+          const ul = document.createElement('ul');
+          const li = document.createElement('li');
+          li.textContent = textVal;
+          ul.appendChild(li);
+          checkRow.replaceWith(ul);
+          placeCaretAtEnd(li);
+          handleFullNoteEdit();
+          return;
+        }
+      }
+      document.execCommand('insertUnorderedList', false, null);
+      handleFullNoteEdit();
+    }
+
+    function createChecklistRowElement(initialText = '') {
+      const row = document.createElement('div');
+      row.className = 'nook-check-row';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+
+      const span = document.createElement('span');
+      span.className = 'nook-check-text';
+      span.textContent = initialText;
+
+      row.appendChild(cb);
+      row.appendChild(span);
+      return row;
+    }
+
+    function placeCaretAtEnd(el) {
+      const range = document.createRange();
+      const sel = window.getSelection();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function insertChecklistItem() {
+      const editor = document.getElementById('fullNoteEditor');
+      editor.focus();
+      const sel = window.getSelection();
+
+      if (sel && sel.rangeCount > 0) {
+        const range = sel.getRangeAt(0);
+        const node = range.startContainer;
+        const el = node.nodeType === 3 ? node.parentElement : node;
+        const existingRow = el ? el.closest('.nook-check-row') : null;
+
+        // Wenn Cursor schon in einer Checklisten-Zeile ist -> direkt darunter neue Zeile einfügen
+        if (existingRow && editor.contains(existingRow)) {
+          const newRow = createChecklistRowElement('');
+          existingRow.after(newRow);
+          placeCaretAtEnd(newRow.querySelector('.nook-check-text'));
+          handleFullNoteEdit();
+          return;
+        }
+
+        // Wenn Cursor in einem normalen Absatz/Zeile ist -> diese Zeile in Checkliste umwandeln
+        const block = el ? el.closest('p, div, li') : null;
+        if (block && block !== editor && editor.contains(block)) {
+          const text = block.textContent.trim();
+          const newRow = createChecklistRowElement(text);
+          block.replaceWith(newRow);
+          placeCaretAtEnd(newRow.querySelector('.nook-check-text'));
+          handleFullNoteEdit();
+          return;
+        }
+      }
+
+      const newRow = createChecklistRowElement('');
+      editor.appendChild(newRow);
+      placeCaretAtEnd(newRow.querySelector('.nook-check-text'));
+      handleFullNoteEdit();
+    }
+
+    function handleEditorKeydown(e) {
+      if (e.key !== 'Enter' || e.shiftKey) return;
+      const editor = document.getElementById('fullNoteEditor');
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+
+      const node = sel.anchorNode;
+      const el = node && node.nodeType === 3 ? node.parentElement : node;
+      const checkRow = el ? el.closest('.nook-check-row') : null;
+
+      if (checkRow && editor.contains(checkRow)) {
+        e.preventDefault();
+        const textSpan = checkRow.querySelector('.nook-check-text');
+        const currentText = (textSpan ? textSpan.textContent : checkRow.textContent).trim();
+
+        // Wenn die Checklisten-Zeile leer ist, beendet Enter die Checkliste sauber mit einem normalen Absatz
+        if (!currentText) {
+          const p = document.createElement('p');
+          p.innerHTML = '<br>';
+          checkRow.replaceWith(p);
+          placeCaretAtEnd(p);
+          handleFullNoteEdit();
+          return;
+        }
+
+        // Ansonsten nächste Checklisten-Zeile mit identischem Abstand erzeugen
+        const nextRow = createChecklistRowElement('');
+        checkRow.after(nextRow);
+        placeCaretAtEnd(nextRow.querySelector('.nook-check-text'));
+        handleFullNoteEdit();
+      }
+    }
+
+    function handleEditorCheckboxChange(e) {
+      const target = e.target;
+      if (target && target.matches('input[type="checkbox"]')) {
+        if (target.checked) {
+          target.setAttribute('checked', 'checked');
+        } else {
+          target.removeAttribute('checked');
+        }
+        const row = target.closest('.nook-check-row');
+        if (row) {
+          row.classList.toggle('is-checked', target.checked);
+        }
+        handleFullNoteEdit();
+      }
+    }
+
+    // Pastell-Farbpalette mit echter Transparenz zum Überlappen & Mischen (Inline, niemals Absatz!)
+    const PASTEL_HIGHLIGHT_COLORS = {
+      pink: 'rgba(250, 178, 206, 0.52)',
+      blue: 'rgba(173, 212, 250, 0.55)',
+      yellow: 'rgba(255, 232, 133, 0.62)',
+      green: 'rgba(178, 235, 194, 0.55)',
+      purple: 'rgba(208, 188, 248, 0.55)',
+      red: 'rgba(248, 178, 178, 0.55)'
+    };
+
+    function getAncestorHighlightSpanWithColor(node, colorKey, editor) {
+      let curr = node && node.nodeType === 3 ? node.parentElement : node;
+      while (curr && curr !== editor) {
+        if (curr.classList && curr.classList.contains('nook-hl') && curr.dataset.hlColor === colorKey) {
+          return curr;
+        }
+        curr = curr.parentElement;
+      }
+      return null;
+    }
+
+    function unwrapElementPreservingChildren(el) {
+      const parent = el.parentNode;
+      if (!parent) return;
+      while (el.firstChild) {
+        parent.insertBefore(el.firstChild, el);
+      }
+      parent.removeChild(el);
+    }
+
+    function togglePastelHighlight(colorKey) {
+      const editor = document.getElementById('fullNoteEditor');
+      const rgba = PASTEL_HIGHLIGHT_COLORS[colorKey];
+      if (!editor || !rgba) return;
+
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      const range = sel.getRangeAt(0);
+      if (!editor.contains(range.commonAncestorContainer)) return;
+
+      // 1. Prüfen, ob die Auswahl bereits mit GENAU dieser Farbe markiert ist -> dann Farbe entfernen (Toggle)
+      const sameColorAncestor = getAncestorHighlightSpanWithColor(range.commonAncestorContainer, colorKey, editor);
+      if (sameColorAncestor) {
+        const selectedStr = range.toString().trim();
+        const spanStr = sameColorAncestor.textContent.trim();
+        if (!selectedStr || selectedStr === spanStr) {
+          unwrapElementPreservingChildren(sameColorAncestor);
+          editor.normalize();
+          handleFullNoteEdit();
+          return;
+        }
+      }
+
+      if (range.collapsed) return;
+
+      // Falls innerhalb der Auswahl bereits Spans genau derselben Farbe liegen, diese entfernen
+      const fragment = range.extractContents();
+      const innerSameSpans = fragment.querySelectorAll(`.nook-hl[data-hl-color="${colorKey}"]`);
+      if (innerSameSpans.length > 0 && fragment.textContent.trim() === Array.from(innerSameSpans).map(s => s.textContent).join('').trim()) {
+        innerSameSpans.forEach(s => unwrapElementPreservingChildren(s));
+        range.insertNode(fragment);
+        editor.normalize();
+        handleFullNoteEdit();
+        return;
+      }
+
+      // 2. Ansonsten als reines inline-<span> einfügen (überlappt & mischt sich mit darunterliegenden Farben!)
+      const hlSpan = document.createElement('span');
+      hlSpan.className = 'nook-hl';
+      hlSpan.dataset.hlColor = colorKey;
+      hlSpan.style.backgroundColor = rgba;
+      hlSpan.appendChild(fragment);
+
+      range.insertNode(hlSpan);
+      sel.removeAllRanges();
+      const newRange = document.createRange();
+      newRange.selectNodeContents(hlSpan);
+      sel.addRange(newRange);
+
+      handleFullNoteEdit();
+    }
+
+    function removePastelHighlight() {
+      const editor = document.getElementById('fullNoteEditor');
+      if (!editor) return;
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      const range = sel.getRangeAt(0);
+      if (!editor.contains(range.commonAncestorContainer)) return;
+
+      // Alle übergeordneten Marker-Spans rund um den Cursor/Auswahl auflösen
+      let curr = range.commonAncestorContainer.nodeType === 3
+        ? range.commonAncestorContainer.parentElement
+        : range.commonAncestorContainer;
+      while (curr && curr !== editor) {
+        const nextParent = curr.parentElement;
+        if (curr.classList && curr.classList.contains('nook-hl')) {
+          unwrapElementPreservingChildren(curr);
+        }
+        curr = nextParent;
+      }
+
+      // Auch innerhalb einer Auswahl liegende Marker-Spans auflösen
+      if (!range.collapsed) {
+        const frag = range.extractContents();
+        frag.querySelectorAll('.nook-hl').forEach(s => unwrapElementPreservingChildren(s));
+        frag.querySelectorAll('span[style*="background"]').forEach(s => unwrapElementPreservingChildren(s));
+        range.insertNode(frag);
+      }
+
+      editor.normalize();
       handleFullNoteEdit();
     }
 
